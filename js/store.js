@@ -1,0 +1,105 @@
+/* Shared helpers: cart (saved in the visitor's browser), prices, WhatsApp links. */
+(function () {
+  var G = window.GOOFY;
+  var KEY = "goofy_cart_v1";
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+  }
+  function write(items) {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("goofy:cart"));
+  }
+
+  var Store = {
+    esc: function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    },
+    price: function (n) {
+      if (n == null) return I18N.t("price.request");
+      var num = n.toLocaleString("en-US");
+      // "EGP" in English, "ج.م" in Arabic (other currencies are shown as written in config.js)
+      return G.currency === "EGP" ? I18N.t("price.cur", { n: num }) : num + " " + G.currency;
+    },
+    // Text in the visitor's language: loc(product, "name") uses nameAr on the Arabic site.
+    loc: function (obj, field) { return I18N.loc(obj, field); },
+    // Phone numbers stay left-to-right inside Arabic text.
+    num: function (n) { return '<bdi dir="ltr">' + Store.esc(n) + "</bdi>"; },
+    product: function (id) {
+      return window.GOOFY_PRODUCTS.filter(function (p) { return p.id === id; })[0];
+    },
+    petName: function (pet) { return I18N.t(pet === "cats" ? "pet.cats" : (pet === "both" ? "pet.both" : "pet.dogs")); },
+    // true when a product is for the chosen pet ("both" products show under dogs and cats)
+    isFor: function (p, pet) { return !pet || p.pet === pet || p.pet === "both"; },
+    catName: function (pet, slug) {
+      var list = window.GOOFY_CATEGORIES[pet === "both" ? "dogs" : pet] || [];
+      var hit = list.filter(function (c) { return c.slug === slug; })[0];
+      return hit ? I18N.loc(hit, "name") : slug;
+    },
+    cart: function () {
+      // Drop items whose product no longer exists.
+      return read().filter(function (i) { return Store.product(i.id); });
+    },
+    count: function () {
+      return Store.cart().reduce(function (n, i) { return n + i.qty; }, 0);
+    },
+    add: function (id, qty) {
+      var items = read();
+      var hit = items.filter(function (i) { return i.id === id; })[0];
+      if (hit) { hit.qty += qty || 1; } else { items.push({ id: id, qty: qty || 1 }); }
+      write(items);
+    },
+    setQty: function (id, qty) {
+      var items = read();
+      items.forEach(function (i) { if (i.id === id) { i.qty = qty; } });
+      write(items.filter(function (i) { return i.qty > 0; }));
+    },
+    remove: function (id) {
+      write(read().filter(function (i) { return i.id !== id; }));
+    },
+    clear: function () { write([]); },
+    total: function () {
+      var unknown = false;
+      var sum = Store.cart().reduce(function (n, i) {
+        var p = Store.product(i.id);
+        if (p.price == null) { unknown = true; return n; }
+        return n + p.price * i.qty;
+      }, 0);
+      return { sum: sum, unknown: unknown };
+    },
+    // Brands taken from the product list. Skips empty names.
+    brands: function () {
+      var map = {};
+      window.GOOFY_PRODUCTS.forEach(function (p) {
+        var b = (p.brand || "").trim();
+        if (!b || !(window.GOOFY_BRAND_LOGOS || {})[b]) return;
+        if (!map[b]) map[b] = { name: b, count: 0, dogs: 0, cats: 0 };
+        map[b].count++;
+        if (p.pet === "both") { map[b].dogs++; map[b].cats++; } else { map[b][p.pet]++; }
+      });
+      return Object.keys(map).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return map[k]; });
+    },
+    brandUrl: function (name) { return "shop.html?brand=" + encodeURIComponent(name); },
+    brandLogo: function (name) {
+      var f = (window.GOOFY_BRAND_LOGOS || {})[name];
+      return f ? "assets/brands/" + f : "";
+    },
+    waReady: function () { return !/X/i.test(G.whatsapp); },
+    waLink: function (text) {
+      return "https://wa.me/" + G.whatsapp + "?text=" + encodeURIComponent(text);
+    },
+    placeholder: function (label) {
+      return '<div class="ph" role="img" aria-label="' + Store.esc(I18N.t("photo.aria")) + '">' + Store.esc(label || I18N.t("photo")) + "</div>";
+    },
+    photo: function (p) {
+      if (p.image) {
+        return '<img src="assets/products/' + Store.esc(p.image) + '" alt="' + Store.esc(I18N.loc(p, "name")) + '" loading="lazy">';
+      }
+      return Store.placeholder();
+    }
+  };
+
+  window.Store = Store;
+})();

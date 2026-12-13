@@ -1,0 +1,366 @@
+/* ============================================================
+   LANGUAGES (English and Arabic)
+   Every sentence the site shows is in the list below as
+     "key": ["English text", "Arabic text"],
+   To change a sentence, edit it here. Placeholders like {n} are filled in by the site.
+   Product, category and service names live in products.js and config.js.
+   ============================================================ */
+(function () {
+  var G = window.GOOFY || {};
+  var KEY = "goofy_lang";
+
+  var D = {
+    /* ---- shared: header, footer, buttons ---- */
+    "skip": ["Skip to content", "تخطَّ إلى المحتوى"],
+    "top.open": ["Open {h}", "نعمل {h}"],
+    "top.wa": ["WhatsApp: {n}", "واتساب: {n}"],
+    "top.nonum": ["[YOUR NUMBER]", "[رقمك]"],
+    "lang.other": ["العربية", "English"],
+    "lang.aria": ["Switch to Arabic", "Switch to English"],
+    "brand.sub": ["PET SHOP", "PET SHOP"],
+    "menu": ["Menu", "القائمة"],
+    "nav.dogs": ["Dogs", "الكلاب"],
+    "nav.cats": ["Cats", "القطط"],
+    "nav.brands": ["Brands", "الماركات"],
+    "nav.book": ["Book a Visit", "احجز زيارة"],
+    "nav.contact": ["Contact", "تواصل معنا"],
+    "search.label": ["Search products", "ابحث عن منتجات"],
+    "search.ph": ["Search food, toys, litter...", "ابحث عن طعام، ألعاب، رمل القطط..."],
+    "cart.aria": ["Cart", "السلة"],
+    "foot.shop": ["Shop", "المتجر"],
+    "foot.visits": ["Home visits", "الزيارات المنزلية"],
+    "foot.help": ["Help", "مساعدة"],
+    "foot.contact": ["Contact", "تواصل معنا"],
+    "foot.cart": ["Cart", "السلة"],
+    "foot.about": ["About the vets", "عن الأطباء"],
+    "foot.faq": ["FAQ", "الأسئلة الشائعة"],
+    "foot.shipping": ["Shipping", "الشحن"],
+    "foot.returns": ["Returns", "الاسترجاع"],
+    "foot.privacy": ["Privacy", "الخصوصية"],
+    "foot.hours": ["Hours: {h}", "مواعيد العمل: {h}"],
+    "foot.note": ["Product information is general and does not replace a vet visit.", "معلومات المنتجات عامة ولا تغني عن زيارة الطبيب البيطري."],
+    "wa.aria": ["Chat with us on WhatsApp", "تواصل معنا على واتساب"],
+    "wa.label": ["WhatsApp", "واتساب"],
+    "wa.hello": ["Hello Goofy Pet Shop, I have a question.", "مرحبًا Goofy Pet Shop، عندي استفسار."],
+    "home": ["Home", "الرئيسية"],
+    "dog.shop": ["Shop for Dogs", "تسوق للكلاب"],
+    "cat.shop": ["Shop for Cats", "تسوق للقطط"],
+    "pet.dogs": ["Dogs", "الكلاب"],
+    "pet.cats": ["Cats", "القطط"],
+    "pet.both": ["Dogs & Cats", "الكلاب والقطط"],
+
+    /* ---- product cards and prices ---- */
+    "card.add": ["Add to cart", "أضف إلى السلة"],
+    "card.fav.add": ["Add to favorites", "أضف إلى المفضلة"],
+    "card.fav.remove": ["Remove from favorites", "أزل من المفضلة"],
+    "card.rating.none": ["No ratings yet", "لا توجد تقييمات بعد"],
+    "card.oos": ["Out of stock", "غير متوفر"],
+    "card.sample": ["Sample", "عينة"],
+    "toast.added": ["Added to cart", "تمت الإضافة إلى السلة"],
+    "toast.fav.added": ["Added to favorites", "تمت الإضافة إلى المفضلة"],
+    "toast.fav.removed": ["Removed from favorites", "تمت الإزالة من المفضلة"],
+    "price.request": ["Price on request", "السعر عند الطلب"],
+    "price.from": ["from {p}", "ابتداءً من {p}"],
+    "price.cur": ["{n} EGP", "{n} ج.م"],
+    "photo": ["Product photo", "صورة المنتج"],
+    "photo.aria": ["Product photo placeholder", "مكان صورة المنتج"],
+    "count.one": ["{n} product", "منتج واحد"],
+    "count.many": ["{n} products", "{n} منتجات"],
+    "count.two": ["{n} products", "منتجان"],
+    "count.big": ["{n} products", "{n} منتجًا"],
+
+    /* ---- page titles (browser tab) ---- */
+    "t.home": ["Goofy Pet Shop | Food, treats, toys and more for dogs and cats", "Goofy Pet Shop | طعام ومكافآت وألعاب وأكثر للكلاب والقطط"],
+    "t.shop": ["Shop for dogs and cats | Goofy Pet Shop", "تسوق للكلاب والقطط | Goofy Pet Shop"],
+    "t.product": ["Product | Goofy Pet Shop", "منتج | Goofy Pet Shop"],
+    "t.cart": ["Your cart | Goofy Pet Shop", "سلتك | Goofy Pet Shop"],
+    "t.book": ["Book a visit | Goofy Pet Shop", "احجز زيارة | Goofy Pet Shop"],
+    "t.brands": ["Brands | Goofy Pet Shop", "الماركات | Goofy Pet Shop"],
+    "t.about": ["About the vets | Goofy Pet Shop", "عن الأطباء | Goofy Pet Shop"],
+    "t.faq": ["FAQ | Goofy Pet Shop", "الأسئلة الشائعة | Goofy Pet Shop"],
+    "t.policies": ["Shipping, returns and privacy | Goofy Pet Shop", "الشحن والاسترجاع والخصوصية | Goofy Pet Shop"],
+    "d.home": ["Online pet shop for dog and cat food, treats, supplements, grooming, healthcare products, toys, accessories and cat litter, delivered to your home.", "متجر أونلاين لطعام ومكافآت ومنتجات عناية وألعاب وإكسسوارات وأسرّة ورمل للكلاب والقطط، يصلك إلى باب منزلك."],
+    "d.shop": ["Dog and cat food, treats, supplements, grooming, healthcare products, toys, accessories and cat litter from Goofy Pet Shop.", "طعام ومكافآت ومنتجات عناية وألعاب وإكسسوارات وأسرّة ورمل للكلاب والقطط من Goofy Pet Shop."],
+    "d.book": ["Book a veterinarian to visit your home for a check-up, vaccination, deworming or grooming. Request a time on WhatsApp.", "احجز طبيبًا بيطريًا ليزور منزلك للكشف أو التطعيم أو جرعة الديدان أو الاستحمام. اطلب الموعد عبر واتساب."],
+    "d.brands": ["Browse pet food, treats, toys, accessories and more by brand at Goofy Pet Shop.", "تصفح طعام ومكافآت وألعاب وإكسسوارات وأكثر حسب الماركة في Goofy Pet Shop."],
+
+    /* ---- home page ---- */
+    "home.eyebrow": ["ONLINE PET SHOP", "متجر الحيوانات الأليفة أونلاين"],
+    "home.h1": ["Who are we shopping for today?", "لمن نتسوق اليوم؟"],
+    "home.lead": ["Pick your pet, pick a category, done. Food, treats, toys and care products, delivered to your home.", "اختر حيوانك الأليف ثم القسم، وانتهى الأمر. طعام ومكافآت وألعاب ومنتجات عناية تصلك إلى باب منزلك."],
+    "home.logo": ["Goofy Pet Shop logo: a cartoon dog in a vet coat holding a stethoscope", "شعار Goofy Pet Shop: كلب كرتوني يرتدي معطف طبيب بيطري ويحمل سماعة"],
+    "home.bypet": ["Shop by pet", "تسوق حسب الحيوان"],
+    "home.seeall.dogs": ["See all dog products", "عرض كل منتجات الكلاب"],
+    "home.seeall.cats": ["See all cat products", "عرض كل منتجات القطط"],
+    "home.bybrand": ["Brands", "الماركات"],
+    "home.allbrands": ["See all brands", "عرض كل الماركات"],
+    "home.visit.h": ["A vet visit at home", "زيارة طبيب بيطري إلى منزلك"],
+    "home.visit.cta": ["Book a Visit", "احجز زيارة"],
+    "home.visit.p": ["Our veterinarians come to you. Choose a service and a time that suits you.", "أطباؤنا البيطريون يأتون إليك. اختر الخدمة والموعد المناسب لك."],
+    "home.visit.btn": ["Book a visit", "احجز زيارة"],
+    "home.popular": ["Popular right now", "الأكثر طلبًا الآن"],
+    "hs.aria": ["Highlights", "أبرز العروض"],
+    "hs.prev": ["Previous", "السابق"],
+    "hs.next": ["Next", "التالي"],
+    "hs2.eyebrow": ["PROTECT THEM", "احمِ حيوانك"],
+    "hs2.h": ["Fleas and ticks? We have you covered.", "براغيث وقراد؟ عندنا الحل."],
+    "hs2.p": ["Trusted brands for dogs and cats. Ask us on WhatsApp which one suits your pet.", "ماركات موثوقة للكلاب والقطط. اسألنا على واتساب عن المناسب لحيوانك."],
+    "hs2.btn": ["Shop protection", "تسوق منتجات الحماية"],
+    "hs3.eyebrow": ["HOME VISITS", "زيارات منزلية"],
+    "hs3.h": ["A vet visit at your door.", "زيارة طبيب بيطري لباب بيتك."],
+    "hs3.p": ["Vaccination, deworming, grooming and check-ups, done at home by our veterinarians.", "التطعيمات، وطرد الديدان، والعناية، والكشف العام في منزلك على يد أطبائنا البيطريين."],
+    // Launch slides. The discount (25% / first 10 visits) is in hs5.* - change the text here if the offer changes.
+    "hs4.script": ["Goofy Pet Shop", "Goofy Pet Shop"],
+    "hs4.h": ["We're live!", "انطلقنا رسميًا!"],
+    "hs4.p": ["Everything your pet needs, at your door.", "كل ما يحتاجه حيوانك الأليف، لباب بيتك."],
+    "hs4.card": ["Where would you like to start?", "من أين تحب أن تبدأ؟"],
+    "hs5.script": ["Launch offer", "عرض الإطلاق"],
+    "hs5.h": ["Home visits", "زيارات منزلية"],
+    "hs5.p": ["Vaccination, deworming, grooming and check-ups, done at home by our vets.", "التطعيمات وطرد الديدان والعناية والكشف العام في منزلك على يد أطبائنا."],
+    "hs5.eyebrow": ["ENJOY", "استمتع بـ"],
+    "hs5.pct": ["25%", "25%"],
+    "hs5.off": ["OFF", "خصم"],
+    "hs5.sub": ["on our first 10 home visits", "على أول 10 زيارات منزلية"],
+    "hs5.pill": ["Limited slots available!", "الأماكن محدودة!"],
+    "hs5.btn": ["Book yours now", "احجز الآن"],
+    "hs6.script": ["Trusted brands", "ماركات موثوقة"],
+    "hs6.h": ["Picked by vets", "اختيار الأطباء"],
+    "hs6.p": ["Food, healthcare and grooming products chosen by our veterinarians.", "أغذية ومنتجات رعاية وعناية اختارها أطباؤنا البيطريون."],
+    "hs6.btn": ["Shop all brands", "تسوق كل الماركات"],
+    "home.best": ["Best sellers", "الأكثر مبيعًا"],
+    "home.new": ["Just arrived", "وصل حديثًا"],
+    "home.tick": ["Flea and tick protection", "الحماية من البراغيث والقراد"],
+    "mq.pause": ["Pause scrolling", "إيقاف الحركة"],
+    "mq.play": ["Resume scrolling", "تشغيل الحركة"],
+    "mq.left": ["Scroll products left", "تحريك المنتجات لليسار"],
+    "mq.right": ["Scroll products right", "تحريك المنتجات لليمين"],
+
+    /* ---- shop page ---- */
+    "shop.title": ["Shop", "المتجر"],
+    "shop.h.both": ["{pet}: {cat}", "{pet}: {cat}"],
+    "shop.h.all.dogs": ["Everything for dogs", "كل شيء للكلاب"],
+    "shop.h.all.cats": ["Everything for cats", "كل شيء للقطط"],
+    "shop.h.q": ["Results for \"{q}\"", "نتائج البحث عن \"{q}\""],
+    "shop.t.dogs": ["Shop for dogs | Goofy Pet Shop", "تسوق للكلاب | Goofy Pet Shop"],
+    "shop.t.cats": ["Shop for cats | Goofy Pet Shop", "تسوق للقطط | Goofy Pet Shop"],
+    "shop.brandcrumb": ["Brands", "الماركات"],
+    "shop.all.dogs": ["All dogs", "كل الكلاب"],
+    "shop.all.cats": ["All cats", "كل القطط"],
+    "shop.list.all": ["All products", "كل المنتجات"],
+    "shop.list.dogs": ["All dog products", "كل منتجات الكلاب"],
+    "shop.list.cats": ["All cat products", "كل منتجات القطط"],
+    "shop.soon": ["Coming soon", "قريبًا"],
+    "shop.help.dogs": ["Not sure what your dog needs?", "لست متأكدًا مما يحتاجه كلبك؟"],
+    "shop.help.cats": ["Not sure what your cat needs?", "لست متأكدًا مما تحتاجه قطتك؟"],
+    "shop.help.p": ["Ask one of our vets on WhatsApp.", "اسأل أحد أطبائنا على واتساب."],
+    "shop.help.btn": ["Chat with us", "تحدث معنا"],
+    "shop.help.msg": ["Hello Goofy Pet Shop, I need help choosing a product.", "مرحبًا Goofy Pet Shop، أحتاج مساعدة في اختيار منتج."],
+    "shop.search.label": ["Search in this list", "ابحث في هذه القائمة"],
+    "shop.search.ph": ["Search products", "ابحث عن منتجات"],
+    "shop.brand.label": ["Brand", "الماركة"],
+    "shop.brand.all": ["All brands", "كل الماركات"],
+    "shop.sort.label": ["Sort", "الترتيب"],
+    "shop.sort.default": ["Sort: Default", "الترتيب: الافتراضي"],
+    "shop.sort.low": ["Price: low to high", "السعر: من الأقل إلى الأعلى"],
+    "shop.sort.high": ["Price: high to low", "السعر: من الأعلى إلى الأقل"],
+    "shop.sort.name": ["Name A to Z", "الاسم أبجديًا"],
+    "shop.empty.h": ["Nothing here yet", "لا يوجد شيء هنا بعد"],
+    "shop.empty.p": ["We are adding products. Ask us on WhatsApp and we will check what we can get for you.", "نضيف منتجات جديدة. اسألنا على واتساب وسنتحقق مما يمكننا توفيره لك."],
+    "shop.empty.btn": ["Ask on WhatsApp", "اسأل على واتساب"],
+    "shop.empty.msg": ["Hello Goofy Pet Shop, I am looking for a product.", "مرحبًا Goofy Pet Shop، أبحث عن منتج."],
+
+    /* ---- product page ---- */
+    "prod.description": ["Description", "الوصف"],
+    "prod.related": ["You may also like", "قد يعجبك أيضًا"],
+    "prod.glance": ["At a glance", "نظرة سريعة"],
+    "prod.for": ["For", "مناسب لـ"],
+    "prod.category": ["Category", "الفئة"],
+    "prod.brand": ["Brand", "الماركة"],
+    "prod.size": ["Pack size", "حجم العبوة"],
+    "prod.label.note": ["Check the package for complete product information and usage instructions.", "راجع العبوة للاطلاع على معلومات المنتج كاملة وتعليمات الاستخدام."],
+    "prod.missing": ["We could not find that product", "لم نجد هذا المنتج"],
+    "prod.removed": ["It may have been removed.", "ربما تمت إزالته."],
+    "prod.back": ["Back to the shop", "العودة إلى المتجر"],
+    "prod.sample": ["This is a sample product for the demo. Delete it in js/products.js before launch.", "هذا منتج تجريبي للعرض فقط. احذفه من ملف js/products.js قبل الإطلاق."],
+    "prod.vet": ["For health questions about your pet, talk to a veterinarian first. This product does not replace a vet visit.", "لأي استفسار صحي عن حيوانك الأليف، استشر طبيبًا بيطريًا أولًا. هذا المنتج لا يغني عن زيارة الطبيب البيطري."],
+    "prod.dec": ["Decrease quantity", "تقليل الكمية"],
+    "prod.inc": ["Increase quantity", "زيادة الكمية"],
+    "prod.oos": ["Out of stock. Ask us on WhatsApp when it will be back.", "غير متوفر حاليًا. اسألنا على واتساب عن موعد توفره."],
+    "prod.more": ["More in {cat}", "المزيد من {cat}"],
+
+    /* ---- cart ---- */
+    "cart.h": ["Your cart", "سلتك"],
+    "cart.crumb": ["Cart", "السلة"],
+    "cart.empty": ["Your cart is empty", "سلتك فارغة"],
+    "cart.empty.p": ["Pick your pet to start shopping.", "اختر حيوانك الأليف لتبدأ التسوق."],
+    "cart.remove": ["Remove", "إزالة"],
+    "cart.clear": ["Clear cart", "إفراغ السلة"],
+    "cart.clear.confirm": ["Clear all items from your cart?", "هل تريد حذف كل المنتجات من السلة؟"],
+    "cart.stock": ["Out of stock. Remove this item to continue.", "المنتج غير متوفر. احذفه للمتابعة."],
+    "cart.err.stock": ["Your cart contains an out-of-stock item. Remove it before sending your order.", "تحتوي السلة على منتج غير متوفر. احذفه قبل إرسال الطلب."],
+    "cart.dec": ["Decrease quantity of {n}", "تقليل كمية {n}"],
+    "cart.inc": ["Increase quantity of {n}", "زيادة كمية {n}"],
+    "cart.keep": ["Keep shopping", "متابعة التسوق"],
+    "cart.send.h": ["Send your order", "أرسل طلبك"],
+    "cart.total": ["Total", "الإجمالي"],
+    "cart.unknown": ["Some items have no price yet. We will confirm the final total with you.", "بعض المنتجات ليس لها سعر بعد. سنؤكد معك الإجمالي النهائي."],
+    "cart.delivery": ["Delivery:", "التوصيل:"],
+    "cart.payment": ["Payment:", "الدفع:"],
+    "f.name": ["Your name", "اسمك"],
+    "f.phone": ["Phone number", "رقم الهاتف"],
+    "f.addr": ["Delivery address", "عنوان التوصيل"],
+    "f.note": ["Notes (optional)", "ملاحظات (اختياري)"],
+    "cart.btn": ["Send order on WhatsApp", "أرسل الطلب عبر واتساب"],
+    "cart.fine": ["Your order opens in WhatsApp for you to review and send. It is confirmed once we reply. We only use your details to deliver your order.", "يفتح طلبك في واتساب لتراجعه وترسله. يتم تأكيده بعد ردنا عليك. نستخدم بياناتك فقط لتوصيل طلبك."],
+    "cart.err.fill": ["Please fill in your name, phone number and address.", "من فضلك اكتب اسمك ورقم هاتفك وعنوانك."],
+    "err.nowa": ["The shop WhatsApp number is not set yet (see js/config.js).", "رقم واتساب المتجر لم يُضبط بعد (راجع js/config.js)."],
+    "msg.order": ["New order - Goofy Pet Shop", "طلب جديد - Goofy Pet Shop"],
+    "msg.total": ["Total: ", "الإجمالي: "],
+    "msg.plus": [" (+ items on request)", " (+ منتجات بسعر عند الطلب)"],
+    "msg.name": ["Name: ", "الاسم: "],
+    "msg.phone": ["Phone: ", "الهاتف: "],
+    "msg.addr": ["Address: ", "العنوان: "],
+    "msg.notes": ["Notes: ", "ملاحظات: "],
+    "msg.onreq": ["price on request", "السعر عند الطلب"],
+
+    /* ---- book a visit ---- */
+    "book.crumb": ["Book a visit", "احجز زيارة"],
+    "book.h": ["Book a visit", "احجز زيارة"],
+    "book.p": ["Our veterinarians come to your home. Tell us what your pet needs and we will confirm the day and time on WhatsApp.", "أطباؤنا البيطريون يأتون إلى منزلك. أخبرنا بما يحتاجه حيوانك الأليف وسنؤكد اليوم والموعد على واتساب."],
+    "book.services": ["Services", "الخدمات"],
+    "book.pet": ["Pet", "الحيوان"],
+    "book.dog": ["Dog", "كلب"],
+    "book.cat": ["Cat", "قطة"],
+    "book.other": ["Other", "آخر"],
+    "book.petname": ["Pet name", "اسم الحيوان"],
+    "book.date": ["Preferred date", "التاريخ المفضل"],
+    "book.time": ["Preferred time", "الوقت المفضل"],
+    "book.area": ["Your address or area", "عنوانك أو منطقتك"],
+    "book.note": ["Anything we should know? (optional)", "هل هناك شيء تود إخبارنا به؟ (اختياري)"],
+    "book.btn": ["Request visit on WhatsApp", "اطلب الزيارة عبر واتساب"],
+    "book.fine": ["Your request opens in WhatsApp for you to review and send. It is not confirmed until we reply. For an emergency, contact an emergency vet clinic near you straight away.", "يفتح طلبك في واتساب لتراجعه وترسله. لا يتم تأكيده إلا بعد ردنا عليك. في الحالات الطارئة، تواصل فورًا مع أقرب عيادة بيطرية للطوارئ."],
+    "book.how": ["How it works", "كيف تتم الخدمة"],
+    "book.s1": ["Send your request.", "أرسل طلبك."],
+    "book.s2": ["We confirm a time on WhatsApp.", "نؤكد معك الموعد على واتساب."],
+    "book.s3": ["A vet visits your home.", "يزور الطبيب البيطري منزلك."],
+    "book.s4": ["We remind you when the next vaccine or deworming is due.", "نذكّرك بموعد التطعيم أو جرعة الديدان القادمة."],
+    "book.err.svc": ["Please choose at least one service.", "من فضلك اختر خدمة واحدة على الأقل."],
+    "book.err.fill": ["Please fill in your name, phone number and address or area.", "من فضلك اكتب اسمك ورقم هاتفك وعنوانك أو منطقتك."],
+    "book.svc.req": ["(price on request)", "(السعر عند الطلب)"],
+    "book.svc.from": ["(from {p})", "(ابتداءً من {p})"],
+    "msg.visit": ["Visit request - Goofy Pet Shop", "طلب زيارة - Goofy Pet Shop"],
+    "msg.services": ["Services: ", "الخدمات: "],
+    "msg.pet": ["Pet: ", "الحيوان: "],
+    "msg.pref": ["Preferred: ", "الموعد المفضل: "],
+    "msg.anydate": ["any date", "أي تاريخ"],
+    "msg.area": ["Address or area: ", "العنوان أو المنطقة: "],
+
+    /* ---- brands page ---- */
+    "brands.crumb": ["Brands", "الماركات"],
+    "brands.h": ["Brands", "الماركات"],
+    "brands.p": ["Pick a brand to see all its products for dogs and cats.", "اختر ماركة لترى كل منتجاتها للكلاب والقطط."],
+    "brands.jump": ["Jump to letter", "انتقل إلى حرف"],
+    "brands.soon": ["Brands are coming soon", "الماركات قريبًا"],
+    "brands.soon.p": ["Browse by pet in the meantime.", "تصفح حسب الحيوان في هذه الأثناء."],
+    "brands.dogs": ["{n} for dogs", "{n} للكلاب"],
+    "brands.cats": ["{n} for cats", "{n} للقطط"],
+
+    /* ---- about page (short parts; the long text is written in about.html) ---- */
+    "about.shopdogs": ["Shop for Dogs", "تسوق للكلاب"]
+  };
+
+  /* ---------- language choice ---------- */
+  function pick() {
+    var forced = null;
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "ar" || q === "en") forced = q;
+    } catch (e) {}
+    if (forced) { try { localStorage.setItem(KEY, forced); } catch (e) {} return forced; }
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === "ar" || saved === "en") return saved;
+    } catch (e) {}
+    var d = G.defaultLang || "auto";
+    if (d === "ar" || d === "en") return d;
+    var nav = (navigator.language || "en").toLowerCase();
+    return nav.indexOf("ar") === 0 ? "ar" : "en";
+  }
+
+  var lang = pick();
+  var isAr = lang === "ar";
+  var root = document.documentElement;
+  root.lang = lang;
+  root.dir = isAr ? "rtl" : "ltr";
+
+  // Arabic fonts are only downloaded for Arabic visitors.
+  if (isAr && document.head) {
+    var f = document.createElement("link");
+    f.rel = "stylesheet";
+    f.href = "https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Cairo:wght@400;600;700&display=swap";
+    document.head.appendChild(f);
+  }
+
+  function t(key, vars) {
+    var e = D[key];
+    var s = e ? e[isAr ? 1 : 0] : key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
+    }
+    return s;
+  }
+
+  // Picks the Arabic field (name + "Ar") when the site is in Arabic and it exists.
+  function loc(obj, field) {
+    if (!obj) return "";
+    if (isAr && obj[field + "Ar"]) return obj[field + "Ar"];
+    return obj[field] == null ? "" : obj[field];
+  }
+
+  function products(n) {
+    if (!isAr) return t(n === 1 ? "count.one" : "count.many", { n: n });
+    if (n === 1) return t("count.one");
+    if (n === 2) return t("count.two");
+    return n <= 10 ? t("count.many", { n: n }) : t("count.big", { n: n });
+  }
+
+  function setLang(next) {
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has("lang")) {
+        u.searchParams.delete("lang");
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    location.reload();
+  }
+
+  function apply() {
+    var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    all("[data-i18n]", function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    all("[data-i18n-ph]", function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    all("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    all("[data-i18n-alt]", function (el) { el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
+    // Long text written twice in the page: <div class="l-en"> and <div class="l-ar">.
+    // Only the visible language keeps its anchor ids (so #shipping links work).
+    all(".l-" + lang + " [data-id]", function (el) { el.id = el.getAttribute("data-id"); });
+    var body = document.body;
+    var tk = body && body.getAttribute("data-title");
+    if (tk) document.title = t(tk);
+    var dk = body && body.getAttribute("data-desc");
+    if (dk) {
+      var m = document.querySelector('meta[name="description"]');
+      if (m) m.setAttribute("content", t(dk));
+    }
+    if (location.hash) {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView();
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  else apply();
+
+  window.I18N = { lang: lang, isAr: isAr, t: t, loc: loc, products: products, setLang: setLang, apply: apply };
+})();

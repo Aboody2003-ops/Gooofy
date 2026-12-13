@@ -1,0 +1,71 @@
+# Goofy Pet Shop website (draft v4)
+
+A simple pet shop website with no server and no monthly platform fee. Customers pick Dogs or Cats (or a brand), then a category, add products to a cart, and send their order on WhatsApp. They can also request a home visit from a vet, which is also sent on WhatsApp.
+
+## What is in the folder
+
+| File | What it is |
+|---|---|
+| `index.html` | Home page |
+| `shop.html` | Dogs / Cats shop, categories, search, sorting |
+| `product.html` | One product page |
+| `brands.html` | Brands (built automatically from your product list) |
+| `cart.html` | Cart and "Send order on WhatsApp" |
+| `book.html` | Book a Visit (home visit request sent on WhatsApp) |
+| `about.html`, `faq.html`, `policies.html` | Info pages |
+| `js/config.js` | **Your settings** (WhatsApp number, currency, opening hours, visit services and time slots, delivery and payment text) |
+| `js/i18n.js` | **All the website sentences in English and Arabic** (edit the Arabic wording here) |
+| `js/products.js` | **Your product list** (the only place you add products) |
+| `css/style.css` | Colors and look (taken from the logo) |
+| `assets/` | Logo files (goofy-logo.png is the header logo, favicon.png the tab icon). Put product photos in `assets/products/` and brand logos in `assets/brands/` |
+
+## English and Arabic
+
+Every page has a language button at the top ("العربية" / "English"). Arabic switches the whole site to right-to-left. The choice is remembered on the visitor's phone. You can also send a link that opens in Arabic by adding `?lang=ar`, for example `https://goofypetshop.com/?lang=ar`.
+
+- Which language a first-time visitor sees: `defaultLang` in `js/config.js` (`"auto"` follows their phone, `"ar"` or `"en"` forces one).
+- Product names, descriptions and sizes: add `nameAr`, `descAr`, `sizeAr` next to the English ones in `js/products.js`. If you skip them, the English text shows on the Arabic site.
+- Opening hours, delivery and payment text, service names and visit times also have Arabic versions in `js/config.js` (the lines ending in `Ar`).
+- Menu, buttons and messages: `js/i18n.js`. The FAQ, policies and About pages have the English and Arabic text side by side in each HTML file.
+- WhatsApp orders and visit requests are written in the language the customer is using.
+- The shop name "Goofy Pet Shop" always stays in English, in both languages. The Arabic is simple standard Arabic written by Claude. Please have an Arabic speaker on the team read it, and tell us if you prefer Egyptian dialect for any part.
+
+## Before launch: things to do
+
+1. Open `js/config.js` and set `whatsapp` (digits only, for example `201001234567`), the currency, and the delivery and payment notes. Opening hours are set to "Every day, 2 PM to 10 PM". Also set the visit services and prices in `services` (prices show as "Price on request" until you enter a number), and check the three visit time slots.
+2. Open `js/products.js` and add your real products by copying a product block.
+3. Add product photos to `assets/products/` and write the file name in each product's `image` field.
+4. Fill in the `[BRACKETS]` in `about.html`, `faq.html` and `policies.html`.
+5. Fill in the `[AREAS WE COVER]` answer in `faq.html`. Have a vet review every product with `vetReview: true` (medicines, supplements, anything with a health claim), and confirm local rules about selling veterinary products and advertising. Have a professional check the policy pages.
+
+## How to add a product
+
+Copy this block into `js/products.js`, add a comma after the previous block, and edit it:
+
+```js
+{ id: "dog-dry-001", pet: "dogs", cat: "dry-food", name: "Product name", brand: "Brand",
+  price: 450, size: "2 kg", desc: "One or two sentences.", image: "dog-dry-001.jpg",
+  stock: true, vetReview: false, sample: false },
+```
+
+**Brands:** type the brand the same way for every product of that brand (for example `"Royal Canin"`). The Brands page, the home page brand list and the brand filter on the shop page are built from this automatically. To show a logo instead of a letter, put the file in `assets/brands/` and add a line to `GOOFY_BRAND_LOGOS` in `js/products.js`.
+
+Categories you can use for `cat`: `dry-food`, `wet-food`, `treats`, `supplements` (shown as "Healthcare"), `grooming`, `toys`, `accessories`, and `litter` (cats only). Set `stock: false` to show "Out of stock".
+
+## How to publish (free, about 5 minutes)
+
+**Easiest: Netlify Drop.** Go to app.netlify.com/drop, drag the whole `goofy-site` folder onto the page, and you get a live link. Later you can connect your own domain name. To update the site, drag the folder again.
+
+**Alternative: GitHub Pages or Cloudflare Pages**, both free.
+
+## Test it on your computer
+
+Open `index.html` by double-clicking it. Everything works offline except the Google fonts (the site falls back to a standard font).
+
+## Good to know (limits of this version)
+
+- The cart is saved in each customer's own browser. There is no online payment and no stock counter; you confirm orders and payment on WhatsApp. When order volume grows, the same design can move to Shopify or WooCommerce.
+- The product list is in a file, so only someone comfortable editing text should change it. If you prefer a dashboard for adding products, Shopify is the better choice.
+- Visit requests are not confirmed until you reply. The form has no calendar of free slots, so you check your own schedule before confirming.
+- Keep product photos small (under about 200 KB each) so the site stays fast and within Netlify's free plan.
+- All `[BRACKETS]` are placeholders, not real information.

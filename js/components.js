@@ -1,0 +1,164 @@
+/* Header, footer, WhatsApp button, cart counter, product cards.
+   Every page has <div id="site-header"></div> and <div id="site-footer"></div>. */
+(function () {
+  var G = window.GOOFY, S = window.Store, T = window.I18N.t, C = window.GOOFY_CATEGORIES, ICONS = window.GOOFY_ICONS;
+  var page = document.body.getAttribute("data-page") || "";
+
+  function icon(slug, size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[slug] || "") + "</svg>";
+  }
+
+  function subLinks(pet) {
+    return C[pet].map(function (c) {
+      return '<a href="shop.html?pet=' + pet + "&amp;cat=" + c.slug + '">' + S.esc(S.loc(c, "name")) + "</a>";
+    }).join("");
+  }
+
+  function waNum() { return S.waReady() ? S.num("+" + G.whatsapp) : S.esc(T("top.nonum")); }
+  function hoursText() { return S.loc(G, "hours"); }
+  var FAV_KEY = "goofy_favorites_v1";
+  function favorites() {
+    try { var ids = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); return Array.isArray(ids) ? ids : []; }
+    catch (_) { return []; }
+  }
+
+  function header() {
+    var cls = function (name) { return page === name ? ' aria-current="page"' : ""; };
+    var e = S.esc;
+    var openText = window.I18N.isAr ? hoursText() : hoursText().charAt(0).toLowerCase() + hoursText().slice(1);
+    return '' +
+      '<a class="skip" href="#main">' + e(T("skip")) + '</a>' +
+      '<div class="topbar"><div class="wrap topbar-in">' +
+        '<span class="topbar-info"><span>' + e(T("top.open", { h: openText })) + '</span>' +
+        '<span>' + T("top.wa", { n: waNum() }) + '</span></span>' +
+        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
+      '</div></div>' +
+      '<header class="site-header"><div class="wrap hdr">' +
+        '<a class="brand" href="index.html"><img src="assets/goofy-logo.png" alt="" width="58" height="58">' +
+          '<span class="brand-text"><span class="brand-name">' + "Goofy" + '</span><span class="brand-sub">' + e(T("brand.sub")) + '</span></span></a>' +
+        '<button class="menu-btn" aria-expanded="false" aria-controls="nav"><span>' + e(T("menu")) + '</span></button>' +
+        '<nav id="nav" class="nav" aria-label="Main">' +
+          '<div class="has-sub"><a class="pill" href="shop.html?pet=dogs"' + cls("dogs") + '>' + e(T("nav.dogs")) + '</a><div class="sub">' + subLinks("dogs") + '</div></div>' +
+          '<div class="has-sub"><a class="pill" href="shop.html?pet=cats"' + cls("cats") + '>' + e(T("nav.cats")) + '</a><div class="sub">' + subLinks("cats") + '</div></div>' +
+          '<a class="plain" href="brands.html"' + cls("brands") + '>' + e(T("nav.brands")) + '</a>' +
+          '<a class="plain" href="book.html"' + cls("book") + '>' + e(T("nav.book")) + '</a>' +
+          '<a class="plain" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + e(T("nav.contact")) + '</a>' +
+        '</nav>' +
+        '<form class="search" action="shop.html" method="get" role="search">' +
+          '<label class="sr" for="hq">' + e(T("search.label")) + '</label>' +
+          '<input id="hq" name="q" type="search" placeholder="' + e(T("search.ph")) + '">' +
+        '</form>' +
+        '<a class="cart-btn" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
+          '<span class="count" data-cart-count>0</span></a>' +
+      '</div></header>';
+  }
+
+  function footer() {
+    var e = S.esc;
+    return '' +
+      '<footer class="site-footer" id="contact"><div class="wrap foot">' +
+        '<div class="foot-col wide"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="about.html">' + e(T("foot.about")) + '</a><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.contact")) + '</b>' +
+          '<a href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + T("top.wa", { n: waNum() }) + '</a>' +
+          '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span></div>' +
+      '</div><div class="wrap foot-bottom">&copy; ' + new Date().getFullYear() + ' ' + e(S.loc(G, "name")) + '. ' + e(T("foot.note")) + '</div></footer>' +
+      '<a class="wa-float" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener" aria-label="' + e(T("wa.aria")) + '">' +
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.7a3.5 3.5 0 0 1-1.7-1.7l.7-.8-1-2z"/></svg>' +
+        '<span>' + e(T("wa.label")) + '</span></a>' +
+      '<a class="cart-float" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
+        '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
+        '<span class="count" data-cart-count>0</span></a>' +
+      '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
+  }
+
+  var C2 = {
+    icon: icon,
+    card: function (p) {
+      var link = "product.html?id=" + encodeURIComponent(p.id);
+      var ctx = new URLSearchParams(location.search).get("pet");
+      var saved = favorites().indexOf(p.id) !== -1;
+      if (p.pet === "both" && (ctx === "dogs" || ctx === "cats")) link += "&pet=" + ctx;
+      return '' +
+        '<article class="card">' +
+          '<div class="card-media"><a class="card-img" href="' + link + '">' + S.photo(p) + (p.sample ? '<span class="badge">' + S.esc(T("card.sample")) + '</span>' : "") + '</a>' +
+            '<button type="button" class="card-fav' + (saved ? ' is-active' : '') + '" data-fav="' + S.esc(p.id) + '" aria-label="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" title="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></button>' +
+            (p.stock ? '<button type="button" class="add" data-add="' + S.esc(p.id) + '" aria-label="' + S.esc(T("card.add")) + '" title="' + S.esc(T("card.add")) + '"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') +
+          '</div>' +
+          '<span class="card-brand">' + S.esc(p.brand || "") + '</span>' +
+          '<a class="card-name" href="' + link + '">' + S.esc(S.loc(p, "name")) + '</a>' +
+          '<div class="card-rating" aria-label="' + S.esc(T("card.rating.none")) + '"><span aria-hidden="true">☆☆☆☆☆</span><small>' + S.esc(T("card.rating.none")) + '</small></div>' +
+          (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size")) + '</span>' : '') +
+          '<div class="card-foot"><span class="price ' + (p.price == null ? "ask" : "has") + '">' + S.esc(S.price(p.price)) + '</span>' +
+            (!p.stock ? '<span class="oos">' + S.esc(T("card.oos")) + '</span>' : '') +
+          '</div>' +
+        '</article>';
+    },
+    toast: function (msg) {
+      var t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(C2._t);
+      C2._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+  };
+  window.Components = C2;
+
+  function updateCount() {
+    var n = S.count();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cart-count]"), function (el) {
+      el.textContent = n;
+      el.hidden = n === 0;
+    });
+  }
+
+  function init() {
+    var h = document.getElementById("site-header");
+    var f = document.getElementById("site-footer");
+    if (h) h.innerHTML = header();
+    if (f) f.innerHTML = footer();
+    updateCount();
+
+    var lb = document.getElementById("lang-btn");
+    if (lb) lb.addEventListener("click", function () { window.I18N.setLang(window.I18N.isAr ? "en" : "ar"); });
+
+    var btn = document.querySelector(".menu-btn");
+    var nav = document.getElementById("nav");
+    if (btn && nav) {
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      var fav = e.target.closest ? e.target.closest("[data-fav]") : null;
+      if (fav) {
+        var id = fav.getAttribute("data-fav"), ids = favorites(), index = ids.indexOf(id), saved;
+        if (index === -1) { ids.push(id); saved = true; } else { ids.splice(index, 1); saved = false; }
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(ids)); } catch (_) {}
+        fav.classList.toggle("is-active", saved);
+        fav.setAttribute("aria-pressed", saved ? "true" : "false");
+        fav.setAttribute("aria-label", T(saved ? "card.fav.remove" : "card.fav.add"));
+        fav.setAttribute("title", T(saved ? "card.fav.remove" : "card.fav.add"));
+        C2.toast(T(saved ? "toast.fav.added" : "toast.fav.removed"));
+        return;
+      }
+      var b = e.target.closest ? e.target.closest("[data-add]") : null;
+      if (!b) return;
+      S.add(b.getAttribute("data-add"), 1);
+      C2.toast(T("toast.added"));
+    });
+    document.addEventListener("goofy:cart", updateCount);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

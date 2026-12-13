@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goofy Pet Shop | Food, treats, toys and more for dogs and cats</title>
+<meta name="description" content="Online pet shop for dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter, delivered to your home.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="home" data-title="t.home" data-desc="d.home">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="hero-car" aria-roledescription="carousel" data-i18n-aria="hs.aria" aria-label="Highlights">
+    <div class="hs-view" id="hs-view" tabindex="0">
+      <!-- Launch slides (dark style). To remove one, delete its whole <div class="hs-slide ..."> block. -->
+      <div class="hs-slide hs-dark hs-4">
+        <div class="wrap hero-in hd">
+          <div class="hero-text">
+            <span class="hd-script" data-i18n="hs4.script">Goofy Pet Shop</span>
+            <h1 class="h1like hd-title" data-i18n="hs4.h">We're live!</h1>
+            <p data-i18n="hs4.p">Everything your pet needs, at your door.</p>
+          </div>
+          <div class="hd-card hd-butter">
+            <div class="hd-eyebrow" data-i18n="hs4.card">Where would you like to start?</div>
+            <a class="btn big dark" href="shop.html?pet=dogs" data-i18n="dog.shop">Shop for Dogs</a>
+            <a class="btn big dark" href="shop.html?pet=cats" data-i18n="cat.shop">Shop for Cats</a>
+            <a class="btn big ghost" href="book.html" data-i18n="home.visit.cta">Book a Visit</a>
+          </div>
+        </div>
+      </div>
+      <div class="hs-slide hs-dark hs-5">
+        <div class="wrap hero-in hd">
+          <div class="hero-text">
+            <span class="hd-script" data-i18n="hs5.script">Launch offer</span>
+            <h2 class="h1like hd-title" data-i18n="hs5.h">Home visits</h2>
+            <p data-i18n="hs5.p">Vaccination, deworming, grooming and check-ups, done at home by our vets.</p>
+          </div>
+          <div class="hd-card hd-maroon">
+            <div class="hd-eyebrow" data-i18n="hs5.eyebrow">ENJOY</div>
+            <div class="hd-big"><span data-i18n="hs5.pct">25%</span> <span data-i18n="hs5.off">OFF</span></div>
+            <div class="hd-sub" data-i18n="hs5.sub">on our first 10 home visits</div>
+            <span class="hd-pill" data-i18n="hs5.pill">Limited slots available!</span>
+            <a class="btn big cream" href="book.html" data-i18n="hs5.btn">Book yours now</a>
+          </div>
+        </div>
+      </div>
+      <div class="hs-slide hs-dark hs-6">
+        <div class="wrap hero-in hd">
+          <div class="hero-text">
+            <span class="hd-script" data-i18n="hs6.script">Trusted brands</span>
+            <h2 class="h1like hd-title" data-i18n="hs6.h">Picked by vets</h2>
+            <p data-i18n="hs6.p">Food, healthcare and grooming products chosen by our veterinarians.</p>
+          </div>
+          <div class="hd-card hd-mint">
+            <div class="hd-logos">
+              <img src="assets/brands/royal-canin.svg" alt="Royal Canin" loading="lazy">
+              <img src="assets/brands/virbac.png" alt="Virbac" loading="lazy">
+              <img src="assets/brands/zoetis.png" alt="Zoetis" loading="lazy">
+              <img src="assets/brands/bravecto.png" alt="Bravecto" loading="lazy">
+              <img src="assets/brands/forvet.png" alt="Forvet" loading="lazy">
+              <img src="assets/brands/vetplus.png" alt="VetPlus" loading="lazy">
+            </div>
+            <a class="btn big dark" href="brands.html" data-i18n="hs6.btn">Shop all brands</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hs-bar"><div class="wrap hs-bar-in">
+      <div class="hs-dots" id="hs-dots"></div>
+      <div class="hs-ctrl"><button type="button" class="hs-arrow hs-left" id="hs-left" data-i18n-aria="hs.prev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hs-arrow hs-right" id="hs-right" data-i18n-aria="hs.next" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="wrap stack">
+      <div class="mq-head"><h2 data-i18n="home.best">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-best" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-best" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="mq" id="mq-best"></div>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap stack">
+      <div class="mq-head"><h2 data-i18n="home.tick">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="mq" id="mq-tick"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack">
+      <div class="mq-head"><h2 data-i18n="home.new">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-new" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-new" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="mq" id="mq-new"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <div class="band-text">
+          <h2 data-i18n="home.visit.h">A vet visit at home</h2>
+          <p data-i18n="home.visit.p">Our veterinarians come to you. Choose a service and a time that suits you.</p>
+          <div><a class="btn yellow" href="book.html" data-i18n="home.visit.btn">Book a visit</a></div>
+        </div>
+        <div class="band-cards" id="band-cards"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack">
+      <h2 data-i18n="home.bypet">Shop by pet</h2>
+      <div class="pets" id="pets"></div>
+    </div>
+  </section>
+  <section class="section tint" id="brands-section" hidden>
+    <div class="wrap stack">
+      <div class="section-head"><h2 data-i18n="home.bybrand">Shop by brand</h2><a class="link-more" href="brands.html" data-i18n="home.allbrands">See all brands</a></div>
+      <div class="brand-logo-list" id="brand-chips"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script>
+(function () {
+  var S = window.Store, G = window.GOOFY, C = window.GOOFY_CATEGORIES, T = window.I18N.t;
+
+  // Shop by pet panels
+  var html = ["dogs", "cats"].map(function (pet) {
+    var links = C[pet].map(function (c) {
+      return '<a href="shop.html?pet=' + pet + '&amp;cat=' + c.slug + '">' + S.esc(S.loc(c, "name")) + '</a>';
+    }).join("");
+    return '<div class="pet-panel ' + pet + '"><div class="pet-panel-head"><h3>' + S.petName(pet) + '</h3>' +
+      '<a class="link-more" href="shop.html?pet=' + pet + '">' + S.esc(T("home.seeall." + pet)) + '</a></div>' +
+      '<div class="cat-list">' + links + '</div></div>';
+  }).join("");
+  document.getElementById("pets").innerHTML = html;
+
+
+  // Brand chips (up to 12)
+  var brands = S.brands();
+  if (brands.length) {
+    document.getElementById("brand-chips").innerHTML = brands.slice(0, 12).map(function (b) {
+      var logo = S.brandLogo(b.name);
+      return '<a class="home-brand-logo" href="' + S.brandUrl(b.name) + '" aria-label="' + S.esc(b.name) + '" title="' + S.esc(b.name) + '"><img src="' + S.esc(logo) + '" alt="' + S.esc(b.name) + ' logo" loading="lazy"></a>';
+    }).join("");
+    document.getElementById("brands-section").hidden = false;
+  }
+
+  // Services band
+  document.getElementById("band-cards").innerHTML = G.services.map(function (s) {
+    return '<div class="band-card"><b>' + S.esc(S.loc(s, "name")) + '</b></div>';
+  }).join("");
+
+  // Product rows stay still until the visitor scrolls them.
+  var PL = window.GOOFY_PRODUCTS.filter(function (p) { return p.stock && !p.sample; });
+  function byIds(ids) {
+    return ids.map(function (id) { return S.product(id); }).filter(function (p) { return p && p.stock; });
+  }
+  function strip(id, items) {
+    var el = document.getElementById(id);
+    if (!items.length) { el.closest("section").hidden = true; return; }
+    el.innerHTML = items.map(window.Components.card).join("");
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mq-target="' + id + '"]'), function (btn) {
+      btn.addEventListener("click", function () {
+        var direction = btn.getAttribute("data-mq-scroll") === "left" ? -1 : 1;
+        el.scrollBy({ left: direction * Math.max(250, Math.round(el.clientWidth * 0.8)), behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+    });
+  }
+  var best = byIds(G.bestSellers || []);
+  strip("mq-best", best.length ? best : PL.slice(0, 8));
+  var tickIds = ["bravecto-1000", "virbac-effitix-10-20", "zoetis-simparica-trio-22-44lb", "zoetis-revolution-cat", "future-quinorin-spot-on-cat-1", "future-quinorin-spot-on-medium-dogs-1", "future-quinorin-spray-both-1", "zoetis-revolution-dog-20-40lb"];
+  strip("mq-tick", byIds(tickIds));
+  // Newest products (the last ones added), one card per photo
+  var seen = {}, fresh = [];
+  for (var i = PL.length - 1; i >= 0 && fresh.length < 10; i--) {
+    if (!seen[PL[i].image]) { seen[PL[i].image] = 1; fresh.push(PL[i]); }
+  }
+  strip("mq-new", fresh);
+})();
+
+// Hero carousel: swipe, arrows, dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
+(function () {
+  var view = document.getElementById("hs-view");
+  var slides = view.querySelectorAll(".hs-slide"), dots = document.getElementById("hs-dots");
+  var rtl = document.documentElement.dir === "rtl", cur = 0, hold = false, timer;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  dots.innerHTML = Array.prototype.map.call(slides, function (_, i) { return '<button type="button" aria-label="' + (i + 1) + '"></button>'; }).join("");
+  var dbtn = dots.children;
+  function mark(i) { cur = i; Array.prototype.forEach.call(dbtn, function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); }); }
+  function go(i) {
+    i = (i + slides.length) % slides.length;
+    view.scrollTo({ left: (rtl ? -1 : 1) * i * view.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    mark(i);
+  }
+  Array.prototype.forEach.call(dbtn, function (b, k) { b.addEventListener("click", function () { hold = true; go(k); }); });
+  // physical arrows: the left arrow goes back on the English site and forward on the Arabic site
+  document.getElementById("hs-left").addEventListener("click", function () { hold = true; go(cur + (rtl ? 1 : -1)); });
+  document.getElementById("hs-right").addEventListener("click", function () { hold = true; go(cur + (rtl ? -1 : 1)); });
+  var st; view.addEventListener("scroll", function () {
+    clearTimeout(st); st = setTimeout(function () {
+      var w = view.clientWidth; mark(Math.min(slides.length - 1, Math.round(Math.abs(view.scrollLeft) / w)));
+    }, 80);
+  });
+  view.addEventListener("pointerdown", function () { hold = true; });
+  var box = view.parentNode;
+  box.addEventListener("mouseenter", function () { hold = true; });
+  box.addEventListener("mouseleave", function () { hold = false; });
+  box.addEventListener("focusin", function () { hold = true; });
+  box.addEventListener("focusout", function () { hold = false; });
+  mark(0);
+  if (!reduce) timer = setInterval(function () { if (!hold && !document.hidden) go(cur + 1); }, 6000);
+})();
+</script>
+</body>
+</html>

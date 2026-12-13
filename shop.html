@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop for dogs and cats | Goofy Pet Shop</title>
+<meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="shop" data-desc="d.shop">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap stack" style="padding-bottom:56px">
+    <nav class="crumbs" aria-label="Breadcrumb" id="crumbs"></nav>
+    <div class="shop-head">
+      <h1 id="title">Shop</h1>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="toolbar" id="toolbar">
+      <h2 id="list-title"></h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label class="sr" for="s-q" data-i18n="shop.search.label">Search in this list</label>
+        <input id="s-q" type="search" placeholder="Search products" data-i18n-ph="shop.search.ph">
+        <label class="sr" for="s-brand" data-i18n="shop.brand.label">Brand</label>
+        <select id="s-brand"></select>
+        <label class="sr" for="s-sort" data-i18n="shop.sort.label">Sort</label>
+        <select id="s-sort">
+          <option value="" data-i18n="shop.sort.default">Sort: Default</option>
+          <option value="low" data-i18n="shop.sort.low">Price: low to high</option>
+          <option value="high" data-i18n="shop.sort.high">Price: high to low</option>
+          <option value="name" data-i18n="shop.sort.name">Name A to Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script>
+(function () {
+  var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
+  var params = new URLSearchParams(location.search);
+  var pet = params.get("pet");
+  if (pet !== "dogs" && pet !== "cats") pet = "";
+  var cat = params.get("cat") || "";
+  if (pet && cat && !C[pet].some(function (c) { return c.slug === cat; })) cat = "";
+  var q = (params.get("q") || "").trim();
+  var brand = (params.get("brand") || "").trim();
+  if (brand && !P.some(function (p) { return p.brand === brand; })) brand = "";
+
+  function url(next) {
+    var p = [];
+    if (next.pet) p.push("pet=" + next.pet);
+    if (next.cat) p.push("cat=" + next.cat);
+    if (next.brand) p.push("brand=" + encodeURIComponent(next.brand));
+    return "shop.html" + (p.length ? "?" + p.join("&amp;") : "");
+  }
+
+  // Page title and breadcrumb
+  var petLabel = pet ? S.petName(pet) : "";
+  var catLabel = pet && cat ? S.catName(pet, cat) : "";
+  var heading = catLabel ? T("shop.h.both", { pet: petLabel, cat: catLabel }) : (pet ? T("shop.h.all." + pet) : (q ? T("shop.h.q", { q: q }) : T("shop.title")));
+  if (brand && !pet) heading = brand;
+  document.getElementById("title").textContent = heading;
+  var shopName = S.loc(window.GOOFY, "name");
+  document.title = catLabel ? petLabel + " " + catLabel + " | " + shopName
+    : (brand && !pet ? brand + " | " + shopName : (pet ? T("shop.t." + pet) : T("t.shop")));
+  var crumbs = '<a href="index.html">' + S.esc(T("home")) + '</a>';
+  if (brand && !pet) crumbs += ' &nbsp;/&nbsp; <a href="brands.html">' + S.esc(T("shop.brandcrumb")) + '</a> &nbsp;/&nbsp; <b>' + S.esc(brand) + '</b>';
+  if (pet) crumbs += ' &nbsp;/&nbsp; ' + (cat ? '<a href="' + url({ pet: pet }) + '">' + petLabel + '</a>' : '<b>' + petLabel + '</b>');
+  if (catLabel) crumbs += ' &nbsp;/&nbsp; <b>' + S.esc(catLabel) + '</b>';
+  document.getElementById("crumbs").innerHTML = crumbs;
+
+  // Dogs / Cats tabs (step 1)
+  document.getElementById("tabs").innerHTML = ["dogs", "cats"].map(function (p) {
+    return '<a class="tab" href="' + url({ pet: p, brand: brand }) + '"' + (pet === p ? ' aria-current="true"' : "") + '>' + S.petName(p) + '</a>';
+  }).join("");
+
+  // Category pills (step 2)
+  var catsEl = document.getElementById("cats");
+  if (pet) {
+    catsEl.innerHTML = '<a class="chip" href="' + url({ pet: pet }) + '"' + (!cat ? ' aria-current="true"' : "") + '>' + S.esc(T("shop.all." + pet)) + '</a>' +
+      C[pet].map(function (c) {
+        return '<a class="chip" href="' + url({ pet: pet, cat: c.slug }) + '"' + (cat === c.slug ? ' aria-current="true"' : "") + '>' + S.esc(S.loc(c, "name")) + '</a>';
+      }).join("");
+  } else {
+    catsEl.hidden = true;
+  }
+
+  // Product list
+  var qInput = document.getElementById("s-q");
+  var sortSel = document.getElementById("s-sort");
+  var brandSel = document.getElementById("s-brand");
+  qInput.value = q;
+
+  // Brand filter: brands that exist in the current pet / category
+  var scope = P.filter(function (p) { return S.isFor(p, pet) && (!cat || p.cat === cat); });
+  var seen = {};
+  scope.forEach(function (p) { if (p.brand) seen[p.brand] = true; });
+  var names = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
+  brandSel.innerHTML = '<option value="">' + S.esc(T("shop.brand.all")) + '</option>' + names.map(function (n) {
+    return '<option value="' + S.esc(n) + '">' + S.esc(n) + '</option>';
+  }).join("");
+  brandSel.value = brand;
+  if (names.length < 2 && !brand) brandSel.hidden = true;
+
+  function render() {
+    var term = qInput.value.trim().toLowerCase();
+    var list = P.filter(function (p) {
+      if (!S.isFor(p, pet)) return false;
+      if (cat && p.cat !== cat) return false;
+      if (brandSel.value && p.brand !== brandSel.value) return false;
+      if (term) {
+        var hay = [p.name, p.nameAr, p.brand, p.desc, p.descAr, S.catName(p.pet, p.cat)].join(" ").toLowerCase();
+        if (hay.indexOf(term) === -1) return false;
+      }
+      return true;
+    });
+    var s = sortSel.value;
+    if (s === "low") list.sort(function (a, b) { return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price); });
+    if (s === "high") list.sort(function (a, b) { return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
+    if (s === "name") list.sort(function (a, b) { return S.loc(a, "name").localeCompare(S.loc(b, "name"), I18N.lang); });
+
+    var grid = document.getElementById("grid");
+    var base = cat ? catLabel : (pet ? T("shop.list." + pet) : T("shop.list.all"));
+    if (brandSel.value) base = brandSel.value + (cat || pet ? ": " + base : "");
+    document.getElementById("list-title").textContent = base + " (" + list.length + ")";
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>' + S.esc(T("shop.empty.h")) + '</h3><p class="muted">' + S.esc(T("shop.empty.p")) + '</p>' +
+        '<a class="btn" href="' + S.waLink(T("shop.empty.msg")) + '" target="_blank" rel="noopener">' + S.esc(T("shop.empty.btn")) + '</a></div>';
+      return;
+    }
+    grid.innerHTML = list.map(Cmp.card).join("");
+  }
+  qInput.addEventListener("input", render);
+  sortSel.addEventListener("change", render);
+  brandSel.addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>

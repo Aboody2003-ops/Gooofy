@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brands | Goofy Pet Shop</title>
+<meta name="description" content="Browse pet food, treats, toys, accessories and more by brand at Goofy Pet Shop.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="brands" data-title="t.brands" data-desc="d.brands">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap stack" style="padding-bottom:56px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home">Home</a> &nbsp;/&nbsp; <b data-i18n="brands.crumb">Brands</b></nav>
+    <h1 data-i18n="brands.h">Brands</h1>
+    <p class="muted" style="max-width:40em;margin:0" data-i18n="brands.p">Pick a brand to see all its products for dogs and cats.</p>
+    <div class="brand-jump" id="jump" aria-label="Jump to letter" data-i18n-aria="brands.jump"></div>
+    <div class="brand-grid" id="brands"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script>
+(function () {
+  var S = window.Store, T = window.I18N.t;
+  var list = S.brands();
+  var el = document.getElementById("brands");
+  if (!list.length) {
+    el.outerHTML = '<div class="empty"><h2>' + S.esc(T("brands.soon")) + '</h2><p class="muted">' + S.esc(T("brands.soon.p")) + '</p>' +
+      '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="shop.html?pet=dogs">' + S.esc(T("dog.shop")) + '</a><a class="btn yellow" href="shop.html?pet=cats">' + S.esc(T("cat.shop")) + '</a></div></div>';
+    document.getElementById("jump").hidden = true;
+    return;
+  }
+
+  var letters = {};
+  el.innerHTML = list.map(function (b) {
+    var first = b.name.replace(/[^A-Za-z0-9؀-ۿ]/g, "").charAt(0).toUpperCase() || "#";
+    var anchor = "";
+    if (!letters[first]) { letters[first] = true; anchor = ' id="letter-' + S.esc(first) + '"'; }
+    var logo = S.brandLogo(b.name);
+    var mark = logo
+      ? '<span class="brand-mark logo-clean"><img src="' + S.esc(logo) + '" alt="" loading="lazy"></span>'
+      : '<span class="brand-mark letter" aria-hidden="true">' + S.esc(first) + '</span>';
+    var parts = [];
+    if (b.dogs) parts.push(T("brands.dogs", { n: b.dogs }));
+    if (b.cats) parts.push(T("brands.cats", { n: b.cats }));
+    return '<a class="brand-tile"' + anchor + ' href="' + S.brandUrl(b.name) + '">' + mark +
+      '<span class="tile-name">' + S.esc(b.name) + '</span>' +
+      '<span class="tile-count">' + S.esc(I18N.products(b.count) + " · " + parts.join(I18N.isAr ? "، " : ", ")) + '</span></a>';
+  }).join("");
+
+  var jump = document.getElementById("jump");
+  if (list.length > 12) {
+    jump.innerHTML = Object.keys(letters).map(function (l) { return '<a class="chip" href="#letter-' + S.esc(l) + '">' + S.esc(l) + '</a>'; }).join("");
+  } else {
+    jump.hidden = true;
+  }
+})();
+</script>
+</body>
+</html>

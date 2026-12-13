@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit | Goofy Pet Shop</title>
+<meta name="description" content="Book a veterinarian to visit your home for a check-up, vaccination, deworming or grooming. Request a time on WhatsApp.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="book" data-title="t.book" data-desc="d.book">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home">Home</a> &nbsp;/&nbsp; <b data-i18n="book.crumb">Book a visit</b></nav>
+    <div class="two-col">
+      <div class="main-col">
+        <div class="card-box">
+          <h1 style="font-size:2.4rem;margin-bottom:8px" data-i18n="book.h">Book a visit</h1>
+          <p class="muted" data-i18n="book.p">Our veterinarians come to your home. Tell us what your pet needs and we will confirm the day and time on WhatsApp.</p>
+          <form class="form" id="book" novalidate>
+            <fieldset class="field">
+              <legend data-i18n="book.services">Services</legend>
+              <div class="checks" id="svc-checks"></div>
+            </fieldset>
+            <div class="row2">
+              <div class="field"><label for="b-species" data-i18n="book.pet">Pet</label>
+                <select id="b-species"><option data-i18n="book.dog">Dog</option><option data-i18n="book.cat">Cat</option><option data-i18n="book.other">Other</option></select></div>
+              <div class="field"><label for="b-pet" data-i18n="book.petname">Pet name</label><input id="b-pet" autocomplete="off"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="b-date" data-i18n="book.date">Preferred date</label><input id="b-date" type="date"></div>
+              <div class="field"><label for="b-time" data-i18n="book.time">Preferred time</label><select id="b-time"></select></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="b-name" data-i18n="f.name">Your name</label><input id="b-name" autocomplete="name" required></div>
+              <div class="field"><label for="b-phone" data-i18n="f.phone">Phone number</label><input id="b-phone" type="tel" autocomplete="tel" required></div>
+            </div>
+            <div class="field"><label for="b-area" data-i18n="book.area">Your address or area</label><input id="b-area" autocomplete="off" required></div>
+            <div class="field"><label for="b-note" data-i18n="book.note">Anything we should know? (optional)</label><textarea id="b-note"></textarea></div>
+            <div class="err" id="b-err" role="alert"></div>
+            <button class="btn green big" type="submit" data-i18n="book.btn">Request visit on WhatsApp</button>
+            <p class="muted" style="font-size:.9rem;margin:0" data-i18n="book.fine">Your request opens in WhatsApp for you to review and send. It is not confirmed until we reply. For an emergency, contact an emergency vet clinic near you straight away.</p>
+          </form>
+        </div>
+      </div>
+      <aside class="side-col">
+        <div class="card-box">
+          <h2 style="font-size:1.4rem;margin-bottom:10px" data-i18n="book.how">How it works</h2>
+          <ol style="padding-inline-start:1.2em;margin:0">
+            <li data-i18n="book.s1">Send your request.</li>
+            <li data-i18n="book.s2">We confirm a time on WhatsApp.</li>
+            <li data-i18n="book.s3">A vet visits your home.</li>
+            <li data-i18n="book.s4">We remind you when the next vaccine or deworming is due.</li>
+          </ol>
+        </div>
+        <div class="card-box">
+          <h2 style="font-size:1.4rem;margin-bottom:10px" data-i18n="book.services">Services</h2>
+          <ul id="svc-list" style="padding-inline-start:1.2em;margin:0"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script>
+(function () {
+  var S = window.Store, G = window.GOOFY, T = window.I18N.t;
+
+  document.getElementById("svc-checks").innerHTML = G.services.map(function (s) {
+    return '<label class="check"><input type="checkbox" name="svc" value="' + S.esc(S.loc(s, "name")) + '"> ' + S.esc(S.loc(s, "name")) + '</label>';
+  }).join("");
+  document.getElementById("svc-list").innerHTML = G.services.map(function (s) {
+    return "<li>" + S.esc(S.loc(s, "name")) + " <span class=\"muted\">" + S.esc(s.price == null ? T("book.svc.req") : T("book.svc.from", { p: S.price(s.price) })) + "</span></li>";
+  }).join("");
+  document.getElementById("b-time").innerHTML = G.visitSlots.map(function (t) {
+    return "<option>" + S.esc(I18N.isAr ? t.ar : t.en) + "</option>";
+  }).join("");
+
+  var d = new Date();
+  var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  document.getElementById("b-date").min = iso;
+
+  document.getElementById("book").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var svcs = Array.prototype.map.call(document.querySelectorAll('input[name="svc"]:checked'), function (c) { return c.value; });
+    var err = document.getElementById("b-err");
+    if (!svcs.length) { err.textContent = T("book.err.svc"); return; }
+    if (!v("b-name") || !v("b-phone") || !v("b-area")) { err.textContent = T("book.err.fill"); return; }
+    if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
+    err.textContent = "";
+
+    var msg = T("msg.visit") + "\n\n" + T("msg.services") + svcs.join(I18N.isAr ? "، " : ", ") +
+      "\n" + T("msg.pet") + v("b-species") + (v("b-pet") ? " (" + v("b-pet") + ")" : "") +
+      "\n" + T("msg.pref") + (v("b-date") || T("msg.anydate")) + (I18N.isAr ? "، " : ", ") + v("b-time") +
+      "\n\n" + T("msg.name") + v("b-name") + "\n" + T("msg.phone") + v("b-phone") + "\n" + T("msg.area") + v("b-area") +
+      (v("b-note") ? "\n" + T("msg.notes") + v("b-note") : "");
+    window.open(S.waLink(msg), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
