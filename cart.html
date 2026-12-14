@@ -63,7 +63,6 @@
       '<form class="summary form" id="order" novalidate>' +
         '<h2 style="font-size:1.6rem">' + S.esc(T("cart.send.h")) + '</h2>' +
         '<div class="sum-line"><span>' + S.esc(T("cart.total")) + '</span><span>' + S.esc(S.price(t.sum)) + '</span></div>' +
-        (t.unknown ? '<div class="notice">' + S.esc(T("cart.unknown")) + '</div>' : "") +
         '<div class="notice"><b>' + S.esc(T("cart.delivery")) + '</b> ' + S.esc(S.loc(G, "deliveryNote")) + '<br><b>' + S.esc(T("cart.payment")) + '</b> ' + S.esc(S.loc(G, "paymentNote")) + '</div>' +
         '<div class="field"><label for="o-name">' + S.esc(T("f.name")) + '</label><input id="o-name" autocomplete="name" required></div>' +
         '<div class="field"><label for="o-phone">' + S.esc(T("f.phone")) + '</label><input id="o-phone" type="tel" autocomplete="tel" required></div>' +

@@ -77,15 +77,22 @@
   var relatedHtml = related.length
     ? '<section class="prod-related" aria-labelledby="prod-related-title"><h2 id="prod-related-title">' + S.esc(T("prod.related")) + '</h2><div class="grid">' + related.map(window.Components.card).join("") + '</div></section>'
     : "";
+  var variants = p.variantGroup ? window.GOOFY_PRODUCTS.filter(function (item) { return item.variantGroup === p.variantGroup; }) : [];
+  var variantsHtml = variants.length > 1
+    ? '<section class="product-variants" aria-label="' + (I18N.isAr ? 'الأحجام المتاحة' : 'Available sizes') + '"><b>' + (I18N.isAr ? 'الأحجام المتاحة' : 'Available sizes') + '</b><div class="variant-options">' + variants.map(function (item) {
+        var active = item.id === p.id;
+        return '<a class="variant-option' + (active ? ' active' : '') + '"' + (active ? ' aria-current="true"' : '') + ' href="product.html?id=' + encodeURIComponent(item.id) + '">' + S.esc(S.loc(item, 'size')) + '</a>';
+      }).join('') + '</div></section>'
+    : '';
   var qty = 1;
   el.innerHTML = '<div class="prod"><div class="prod-img">' + S.photo(p) + galleryHtml + '</div>' +
     '<div class="prod-info">' +
       '<span class="card-tag">' + S.esc(S.petName(p.pet) + " · " + S.catName(p.pet, p.cat)) + '</span>' +
       '<h1 class="prod-title">' + S.esc(pname) + '</h1>' +
       '<span class="muted">' + S.esc(p.brand || "") + '</span>' +
+      variantsHtml +
       '<span class="prod-price' + (p.price == null ? ' ask' : '') + '">' + S.esc(S.price(p.price)) + '</span>' +
       (S.loc(p, "short") ? '<p class="p-short">' + S.esc(S.loc(p, "short")) + '</p>' : "") +
-      (p.sample ? '<div class="notice">' + S.esc(T("prod.sample")) + '</div>' : "") +
       (p.stock
         ? '<div class="prod-buy-controls">' +
             '<button class="btn prod-add" id="add" type="button">' + S.esc(T("card.add")) + '</button>' +

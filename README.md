@@ -12,7 +12,7 @@ A simple pet shop website with no server and no monthly platform fee. Customers 
 | `brands.html` | Brands (built automatically from your product list) |
 | `cart.html` | Cart and "Send order on WhatsApp" |
 | `book.html` | Book a Visit (home visit request sent on WhatsApp) |
-| `about.html`, `faq.html`, `policies.html` | Info pages |
+| `faq.html`, `policies.html` | Info pages |
 | `js/config.js` | **Your settings** (WhatsApp number, currency, opening hours, visit services and time slots, delivery and payment text) |
 | `js/i18n.js` | **All the website sentences in English and Arabic** (edit the Arabic wording here) |
 | `js/products.js` | **Your product list** (the only place you add products) |
@@ -35,7 +35,7 @@ Every page has a language button at the top ("العربية" / "English"). Arab
 1. Open `js/config.js` and set `whatsapp` (digits only, for example `201001234567`), the currency, and the delivery and payment notes. Opening hours are set to "Every day, 2 PM to 10 PM". Also set the visit services and prices in `services` (prices show as "Price on request" until you enter a number), and check the three visit time slots.
 2. Open `js/products.js` and add your real products by copying a product block.
 3. Add product photos to `assets/products/` and write the file name in each product's `image` field.
-4. Fill in the `[BRACKETS]` in `about.html`, `faq.html` and `policies.html`.
+4. Check the delivery, returns and payment wording in `faq.html`, `policies.html` and `js/config.js`.
 5. Fill in the `[AREAS WE COVER]` answer in `faq.html`. Have a vet review every product with `vetReview: true` (medicines, supplements, anything with a health claim), and confirm local rules about selling veterinary products and advertising. Have a professional check the policy pages.
 
 ## How to add a product

@@ -1,7 +1,7 @@
 /* ============================================================
    GOOFY PET SHOP - SETTINGS
    Change the values below. You do not need to touch any other file
-   for these. Anything in [BRACKETS] still needs your real info.
+   for these.
    ============================================================ */
 window.GOOFY = {
   name: "Goofy Pet Shop",
@@ -45,8 +45,8 @@ window.GOOFY = {
 
   // Delivery and payment text shown in the cart. Edit to match reality.
   // (English text, then the same text in Arabic ending in "Ar".)
-  deliveryNote: "[DELIVERY INFO, e.g. delivery areas, fees, time]",
-  deliveryNoteAr: "[معلومات التوصيل، مثل المناطق والرسوم والمدة]",
-  paymentNote: "[PAYMENT METHODS, e.g. cash on delivery, card, wallet]",
-  paymentNoteAr: "[طرق الدفع، مثل الدفع عند الاستلام أو البطاقة أو المحفظة]"
+  deliveryNote: "All Cairo. Delivery fees and time are estimated and confirmed with your order.",
+  deliveryNoteAr: "كل القاهرة. رسوم التوصيل ومدته تقديرية ونؤكدها معك مع الطلب.",
+  paymentNote: "Cash on delivery or mobile wallet.",
+  paymentNoteAr: "الدفع عند الاستلام أو بالمحفظة الإلكترونية."
 };

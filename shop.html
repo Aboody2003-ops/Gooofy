@@ -130,9 +130,15 @@
       return true;
     });
     var s = sortSel.value;
-    if (s === "low") list.sort(function (a, b) { return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price); });
-    if (s === "high") list.sort(function (a, b) { return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
-    if (s === "name") list.sort(function (a, b) { return S.loc(a, "name").localeCompare(S.loc(b, "name"), I18N.lang); });
+    // Keep available products first and out-of-stock products at the bottom,
+    // regardless of the selected price/name sort.
+    list.sort(function (a, b) {
+      if (!!a.stock !== !!b.stock) return a.stock ? -1 : 1;
+      if (s === "low") return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price);
+      if (s === "high") return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price);
+      if (s === "name") return S.loc(a, "name").localeCompare(S.loc(b, "name"), I18N.lang);
+      return 0;
+    });
 
     var grid = document.getElementById("grid");
     var base = cat ? catLabel : (pet ? T("shop.list." + pet) : T("shop.list.all"));

@@ -25,11 +25,10 @@
   function header() {
     var cls = function (name) { return page === name ? ' aria-current="page"' : ""; };
     var e = S.esc;
-    var openText = window.I18N.isAr ? hoursText() : hoursText().charAt(0).toLowerCase() + hoursText().slice(1);
     return '' +
       '<a class="skip" href="#main">' + e(T("skip")) + '</a>' +
       '<div class="topbar"><div class="wrap topbar-in">' +
-        '<span class="topbar-info"><span>' + e(T("top.open", { h: openText })) + '</span>' +
+        '<span class="topbar-info"><span>' + e(T("top.open")) + '</span><span>' + e(T("top.deliver")) + '</span>' +
         '<span>' + T("top.wa", { n: waNum() }) + '</span></span>' +
         '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
       '</div></div>' +
@@ -61,7 +60,7 @@
         '<div class="foot-col wide"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></div>' +
         '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
-        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="about.html">' + e(T("foot.about")) + '</a><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.contact")) + '</b>' +
           '<a href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + T("top.wa", { n: waNum() }) + '</a>' +
           '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span></div>' +
@@ -84,7 +83,7 @@
       if (p.pet === "both" && (ctx === "dogs" || ctx === "cats")) link += "&pet=" + ctx;
       return '' +
         '<article class="card">' +
-          '<div class="card-media"><a class="card-img" href="' + link + '">' + S.photo(p) + (p.sample ? '<span class="badge">' + S.esc(T("card.sample")) + '</span>' : "") + '</a>' +
+          '<div class="card-media"><a class="card-img" href="' + link + '">' + S.photo(p) + '</a>' +
             '<button type="button" class="card-fav' + (saved ? ' is-active' : '') + '" data-fav="' + S.esc(p.id) + '" aria-label="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" title="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></button>' +
             (p.stock ? '<button type="button" class="add" data-add="' + S.esc(p.id) + '" aria-label="' + S.esc(T("card.add")) + '" title="' + S.esc(T("card.add")) + '"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') +
           '</div>' +
