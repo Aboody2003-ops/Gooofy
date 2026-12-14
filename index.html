@@ -74,7 +74,6 @@
     </div>
     <div class="hs-bar"><div class="wrap hs-bar-in">
       <div class="hs-dots" id="hs-dots"></div>
-      <div class="hs-ctrl"><button type="button" class="hs-arrow hs-left" id="hs-left" data-i18n-aria="hs.prev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hs-arrow hs-right" id="hs-right" data-i18n-aria="hs.next" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div></div>
   </section>
   <section class="section">
@@ -83,18 +82,19 @@
       <div class="mq" id="mq-best"></div>
     </div>
   </section>
-  <section class="section tint">
-    <div class="wrap stack">
-      <div class="mq-head"><h2 data-i18n="home.tick">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-      <div class="mq" id="mq-tick"></div>
-    </div>
-  </section>
   <section class="section">
     <div class="wrap stack">
       <div class="mq-head"><h2 data-i18n="home.new">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-new" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-new" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <div class="mq" id="mq-new"></div>
     </div>
   </section>
+  <section class="section tint">
+    <div class="wrap stack">
+      <div class="mq-head"><h2 data-i18n="home.tick">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="mq" id="mq-tick"></div>
+    </div>
+  </section>
+  
   <section class="section">
     <div class="wrap">
       <div class="band">
@@ -185,7 +185,7 @@
   strip("mq-new", fresh);
 })();
 
-// Hero carousel: swipe, arrows, dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
+// Hero carousel: swipe and dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
 (function () {
   var view = document.getElementById("hs-view");
   var slides = view.querySelectorAll(".hs-slide"), dots = document.getElementById("hs-dots");
@@ -200,9 +200,6 @@
     mark(i);
   }
   Array.prototype.forEach.call(dbtn, function (b, k) { b.addEventListener("click", function () { hold = true; go(k); }); });
-  // physical arrows: the left arrow goes back on the English site and forward on the Arabic site
-  document.getElementById("hs-left").addEventListener("click", function () { hold = true; go(cur + (rtl ? 1 : -1)); });
-  document.getElementById("hs-right").addEventListener("click", function () { hold = true; go(cur + (rtl ? -1 : 1)); });
   var st; view.addEventListener("scroll", function () {
     clearTimeout(st); st = setTimeout(function () {
       var w = view.clientWidth; mark(Math.min(slides.length - 1, Math.round(Math.abs(view.scrollLeft) / w)));
