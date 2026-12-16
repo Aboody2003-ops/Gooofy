@@ -33,7 +33,7 @@
         '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
       '</div></div>' +
       '<header class="site-header"><div class="wrap hdr">' +
-        '<a class="brand" href="index.html"><img src="assets/goofy-logo.png" alt="" width="58" height="58">' +
+        '<a class="brand" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="58" height="58">' +
           '<span class="brand-text"><span class="brand-name">' + "Goofy" + '</span><span class="brand-sub">' + e(T("brand.sub")) + '</span></span></a>' +
         '<button class="menu-btn" aria-expanded="false" aria-controls="nav"><span>' + e(T("menu")) + '</span></button>' +
         '<nav id="nav" class="nav" aria-label="Main">' +

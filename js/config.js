@@ -23,8 +23,8 @@ window.GOOFY = {
   currency: "EGP",
 
   // Opening hours shown in the footer.
-  hours: "Every day, 2 PM to 10 PM",
-  hoursAr: "كل يوم من 2 ظهرًا إلى 10 مساءً",
+  hours: "Open every day",
+  hoursAr: "نعمل كل يوم",
 
   // Home-visit services shown on the Book a Visit page and the home page.
   // Set price to a number when you decide it, e.g. price: 300.

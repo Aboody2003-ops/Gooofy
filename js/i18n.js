@@ -37,7 +37,7 @@
     "foot.shipping": ["Shipping", "الشحن"],
     "foot.returns": ["Returns", "الاسترجاع"],
     "foot.privacy": ["Privacy", "الخصوصية"],
-    "foot.hours": ["Hours: {h}", "مواعيد العمل: {h}"],
+    "foot.hours": ["{h}", "{h}"],
     "foot.note": ["Product information is general and does not replace a vet visit.", "معلومات المنتجات عامة ولا تغني عن زيارة الطبيب البيطري."],
     "wa.aria": ["Chat with us on WhatsApp", "تواصل معنا على واتساب"],
     "wa.label": ["WhatsApp", "واتساب"],

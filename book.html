@@ -39,10 +39,10 @@
               <div class="field"><label for="b-time" data-i18n="book.time">Preferred time</label><select id="b-time"></select></div>
             </div>
             <div class="row2">
-              <div class="field"><label for="b-name" data-i18n="f.name">Your name</label><input id="b-name" autocomplete="name" required></div>
-              <div class="field"><label for="b-phone" data-i18n="f.phone">Phone number</label><input id="b-phone" type="tel" autocomplete="tel" required></div>
+              <div class="field"><label for="b-name" data-i18n="f.name">Your name</label><input id="b-name" autocomplete="name"></div>
+              <div class="field"><label for="b-phone" data-i18n="f.phone">Phone number</label><input id="b-phone" type="tel" autocomplete="tel"></div>
             </div>
-            <div class="field"><label for="b-area" data-i18n="book.area">Your address or area</label><input id="b-area" autocomplete="off" required></div>
+            <div class="field"><label for="b-area" data-i18n="book.area">Your address or area</label><input id="b-area" autocomplete="off"></div>
             <div class="field"><label for="b-note" data-i18n="book.note">Anything we should know? (optional)</label><textarea id="b-note"></textarea></div>
             <div class="err" id="b-err" role="alert"></div>
             <button class="btn green big" type="submit" data-i18n="book.btn">Request visit on WhatsApp</button>
@@ -82,7 +82,7 @@
     return '<label class="check"><input type="checkbox" name="svc" value="' + S.esc(S.loc(s, "name")) + '"> ' + S.esc(S.loc(s, "name")) + '</label>';
   }).join("");
   document.getElementById("svc-list").innerHTML = G.services.map(function (s) {
-    return "<li>" + S.esc(S.loc(s, "name")) + " <span class=\"muted\">" + S.esc(s.price == null ? T("book.svc.req") : T("book.svc.from", { p: S.price(s.price) })) + "</span></li>";
+    return "<li>" + S.esc(S.loc(s, "name")) + (s.price == null ? "" : " <span class=\"muted\">" + S.esc(T("book.svc.from", { p: S.price(s.price) })) + "</span>") + "</li>";
   }).join("");
   document.getElementById("b-time").innerHTML = G.visitSlots.map(function (t) {
     return "<option>" + S.esc(I18N.isAr ? t.ar : t.en) + "</option>";
@@ -97,16 +97,14 @@
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var svcs = Array.prototype.map.call(document.querySelectorAll('input[name="svc"]:checked'), function (c) { return c.value; });
     var err = document.getElementById("b-err");
-    if (!svcs.length) { err.textContent = T("book.err.svc"); return; }
-    if (!v("b-name") || !v("b-phone") || !v("b-area")) { err.textContent = T("book.err.fill"); return; }
     if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
     err.textContent = "";
 
-    var msg = T("msg.visit") + "\n\n" + T("msg.services") + svcs.join(I18N.isAr ? "، " : ", ") +
-      "\n" + T("msg.pet") + v("b-species") + (v("b-pet") ? " (" + v("b-pet") + ")" : "") +
+    var msg = T("msg.visit") + "\n\n" + (svcs.length ? T("msg.services") + svcs.join(I18N.isAr ? "، " : ", ") + "\n" : "") +
+      T("msg.pet") + v("b-species") + (v("b-pet") ? " (" + v("b-pet") + ")" : "") +
       "\n" + T("msg.pref") + (v("b-date") || T("msg.anydate")) + (I18N.isAr ? "، " : ", ") + v("b-time") +
-      "\n\n" + T("msg.name") + v("b-name") + "\n" + T("msg.phone") + v("b-phone") + "\n" + T("msg.area") + v("b-area") +
-      (v("b-note") ? "\n" + T("msg.notes") + v("b-note") : "");
+      "\n" + (v("b-name") ? "\n" + T("msg.name") + v("b-name") : "") + (v("b-phone") ? "\n" + T("msg.phone") + v("b-phone") : "") +
+      (v("b-area") ? "\n" + T("msg.area") + v("b-area") : "") + (v("b-note") ? "\n" + T("msg.notes") + v("b-note") : "");
     window.open(S.waLink(msg), "_blank", "noopener");
   });
 })();

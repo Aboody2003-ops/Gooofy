@@ -285,6 +285,8 @@ html[dir=rtl] .card-media .add { right: auto; left: 8px; }
 .crumbs a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .crumbs b { color: var(--ink); }
 .shop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.brand-shop-logo { display: block; width: auto; max-width: min(82vw, 320px); max-height: 92px; object-fit: contain; object-position: left center; }
+html[dir="rtl"] .brand-shop-logo { object-position: right center; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 6px; }
 .toolbar h2 { font-size: 1.35rem; }
 .toolbar select, .toolbar input { height: 44px; border: 1.5px solid var(--line-2); border-radius: var(--r-ctl); padding: 0 14px; font: 1rem var(--body); background: #fff; color: var(--ink); }

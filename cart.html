@@ -64,9 +64,9 @@
         '<h2 style="font-size:1.6rem">' + S.esc(T("cart.send.h")) + '</h2>' +
         '<div class="sum-line"><span>' + S.esc(T("cart.total")) + '</span><span>' + S.esc(S.price(t.sum)) + '</span></div>' +
         '<div class="notice"><b>' + S.esc(T("cart.delivery")) + '</b> ' + S.esc(S.loc(G, "deliveryNote")) + '<br><b>' + S.esc(T("cart.payment")) + '</b> ' + S.esc(S.loc(G, "paymentNote")) + '</div>' +
-        '<div class="field"><label for="o-name">' + S.esc(T("f.name")) + '</label><input id="o-name" autocomplete="name" required></div>' +
-        '<div class="field"><label for="o-phone">' + S.esc(T("f.phone")) + '</label><input id="o-phone" type="tel" autocomplete="tel" required></div>' +
-        '<div class="field"><label for="o-addr">' + S.esc(T("f.addr")) + '</label><textarea id="o-addr" autocomplete="street-address" required></textarea></div>' +
+        '<div class="field"><label for="o-name">' + S.esc(T("f.name")) + '</label><input id="o-name" autocomplete="name"></div>' +
+        '<div class="field"><label for="o-phone">' + S.esc(T("f.phone")) + '</label><input id="o-phone" type="tel" autocomplete="tel"></div>' +
+        '<div class="field"><label for="o-addr">' + S.esc(T("f.addr")) + '</label><textarea id="o-addr" autocomplete="street-address"></textarea></div>' +
         '<div class="field"><label for="o-note">' + S.esc(T("f.note")) + '</label><textarea id="o-note"></textarea></div>' +
         '<div class="err" id="o-err" role="alert"></div>' +
         '<button class="btn green" type="submit">' + S.esc(T("cart.btn")) + '</button>' +
@@ -83,7 +83,6 @@
     var addr = document.getElementById("o-addr").value.trim();
     var note = document.getElementById("o-note").value.trim();
     var err = document.getElementById("o-err");
-    if (!name || !phone || !addr) { err.textContent = T("cart.err.fill"); return; }
     if (S.cart().some(function (i) { var p = S.product(i.id); return !p || !p.stock; })) { err.textContent = T("cart.err.stock"); return; }
     if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
     err.textContent = "";
@@ -94,7 +93,7 @@
       return i.qty + " x " + S.loc(p, "name") + (p.size ? " (" + S.loc(p, "size") + ")" : "") + " - " + (p.price == null ? T("msg.onreq") : S.price(p.price * i.qty));
     });
     var msg = T("msg.order") + "\n\n" + lines.join("\n") + "\n\n" + T("msg.total") + S.price(t.sum) + (t.unknown ? T("msg.plus") : "") +
-      "\n\n" + T("msg.name") + name + "\n" + T("msg.phone") + phone + "\n" + T("msg.addr") + addr + (note ? "\n" + T("msg.notes") + note : "");
+      "\n" + (name ? "\n" + T("msg.name") + name : "") + (phone ? "\n" + T("msg.phone") + phone : "") + (addr ? "\n" + T("msg.addr") + addr : "") + (note ? "\n" + T("msg.notes") + note : "");
     window.open(S.waLink(msg), "_blank", "noopener");
   }
 

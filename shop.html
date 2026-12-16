@@ -74,7 +74,13 @@
   var catLabel = pet && cat ? S.catName(pet, cat) : "";
   var heading = catLabel ? T("shop.h.both", { pet: petLabel, cat: catLabel }) : (pet ? T("shop.h.all." + pet) : (q ? T("shop.h.q", { q: q }) : T("shop.title")));
   if (brand && !pet) heading = brand;
-  document.getElementById("title").textContent = heading;
+  var titleEl = document.getElementById("title");
+  var brandLogo = brand && !pet ? S.brandLogo(brand) : "";
+  if (brandLogo) {
+    titleEl.innerHTML = '<img class="brand-shop-logo" src="' + S.esc(brandLogo) + '" alt="' + S.esc(brand) + '">';
+  } else {
+    titleEl.textContent = heading;
+  }
   var shopName = S.loc(window.GOOFY, "name");
   document.title = catLabel ? petLabel + " " + catLabel + " | " + shopName
     : (brand && !pet ? brand + " | " + shopName : (pet ? T("shop.t." + pet) : T("t.shop")));
