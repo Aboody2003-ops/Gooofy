@@ -26,6 +26,7 @@
 <div id="site-footer"></div>
 
 <script src="js/products.js"></script>
+<script src="js/product-highlights.js"></script>
 <script src="js/store.js"></script>
 <script src="js/components.js"></script>
 <script>
@@ -64,11 +65,24 @@
     '<p class="prod-label-note">' + S.esc(T("prod.label.note")) + '</p>' +
   '</section>';
   var galleryImages = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
-  var galleryHtml = galleryImages.length > 1
-    ? '<div class="prod-thumbs" role="group" aria-label="Product images">' + galleryImages.map(function (src, index) {
-        return '<button class="prod-thumb' + (index === 0 ? ' active' : '') + '" type="button" data-product-image="' + S.esc(src) + '" aria-label="View product image ' + (index + 1) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="assets/products/' + S.esc(src) + '" alt="" loading="lazy"></button>';
-      }).join("") + '</div>'
-    : "";  var related = window.GOOFY_PRODUCTS.filter(function (item) {
+  var isAr = I18N.isAr;
+  var saved = false;
+  try { saved = (JSON.parse(localStorage.getItem("goofy_favorites_v1") || "[]") || []).indexOf(p.id) !== -1; } catch (_) {}
+  var heart = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>';
+  var productFacts = [S.petName(p.pet), sizeLabel || p.brand, S.catName(p.pet, p.cat)].filter(Boolean);
+  var englishHighlights = window.GoofyHighlights.get(p, false);
+  var highlights = window.GoofyHighlights.get(p, isAr);
+  var usedHighlightIcons = {};
+  var highlightsHtml = '<div class="prod-highlights">' + highlights.map(function (label, i) {
+    return '<div class="prod-highlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + window.GoofyHighlights.icon(englishHighlights[i], p, usedHighlightIcons) + '</svg><span>' + S.esc(label) + '</span></div>';
+  }).join("") + '</div>';
+  var thumbsHtml = galleryImages.length ? '<div class="prod-thumbs" role="group" aria-label="' + (isAr ? 'صور المنتج' : 'Product images') + '">' + galleryImages.map(function (src, index) {
+    return '<button class="prod-thumb' + (index === 0 ? ' active' : '') + '" type="button" data-product-image="' + S.esc(src) + '" aria-label="' + (isAr ? 'عرض الصورة ' : 'View image ') + (index + 1) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="assets/products/' + S.esc(src) + '" alt="" loading="lazy"></button>';
+  }).join("") + '</div>' : '';
+  var galleryHtml = '<div class="prod-gallery"><div class="prod-gallery-stage"><div class="prod-img">' + S.photo(p) +
+    (p.stock ? '<span class="prod-stock-badge">' + (isAr ? 'متوفر' : 'In stock') + '</span>' : '') +
+    '<button type="button" class="card-fav' + (saved ? ' is-active' : '') + '" data-fav="' + S.esc(p.id) + '" aria-label="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + heart + '</button></div>' + highlightsHtml + '</div>' + thumbsHtml + '</div>';
+  var related = window.GOOFY_PRODUCTS.filter(function (item) {
     return item.id !== p.id && S.isFor(item, linkPet);
   }).sort(function (a, b) {
     function rank(item) { return (item.cat === p.cat ? 0 : 100) + (item.brand === p.brand ? 0 : 10); }
@@ -85,24 +99,27 @@
       }).join('') + '</div></section>'
     : '';
   var qty = 1;
-  el.innerHTML = '<div class="prod"><div class="prod-img">' + S.photo(p) + galleryHtml + '</div>' +
+  el.innerHTML = '<div class="prod">' + galleryHtml +
     '<div class="prod-info">' +
-      '<span class="card-tag">' + S.esc(S.petName(p.pet) + " · " + S.catName(p.pet, p.cat)) + '</span>' +
+      (p.brand ? '<a class="prod-brand" href="shop.html?brand=' + encodeURIComponent(p.brand) + '">' + S.esc(p.brand) + '</a>' : '') +
+      '<div class="prod-rating"><span aria-hidden="true">☆☆☆☆☆</span><small>' + S.esc(T("card.rating.none")) + '</small></div>' +
       '<h1 class="prod-title">' + S.esc(pname) + '</h1>' +
-      '<span class="muted">' + S.esc(p.brand || "") + '</span>' +
-      variantsHtml +
       '<span class="prod-price' + (p.price == null ? ' ask' : '') + '">' + S.esc(S.price(p.price)) + '</span>' +
+      '<div class="prod-tags">' + productFacts.map(function (label) { return '<span>' + S.esc(label) + '</span>'; }).join("") + '</div>' +
+      variantsHtml +
+      (p.stock ? '<div class="prod-buy-controls"><button class="btn prod-add" id="add" type="button">' + S.esc(T("card.add")) + '</button>' +
+        '<div class="prod-secondary-actions"><div class="qty"><button type="button" id="minus" aria-label="' + S.esc(T("prod.dec")) + '">&minus;</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="' + S.esc(T("prod.inc")) + '">+</button></div>' +
+        '<a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div></div>'
+        : '<span class="oos">' + S.esc(T("prod.oos")) + '</span>') +
       (S.loc(p, "short") ? '<p class="p-short">' + S.esc(S.loc(p, "short")) + '</p>' : "") +
-      (p.stock
-        ? '<div class="prod-buy-controls">' +
-            '<button class="btn prod-add" id="add" type="button">' + S.esc(T("card.add")) + '</button>' +
-            '<div class="prod-secondary-actions"><div class="qty"><button type="button" id="minus" aria-label="' + S.esc(T("prod.dec")) + '">&minus;</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="' + S.esc(T("prod.inc")) + '">+</button></div>' +
-            '<a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div>' +
-          '</div>'
-        : '<span class="oos">' + S.esc(T("prod.oos")) + '</span><div><a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div>') +
-      glanceHtml +
-    '</div></div>' + detailsHtml + relatedHtml;
+      glanceHtml + '</div></div>' + detailsHtml + relatedHtml;
 
+  var buyControls = document.querySelector(".prod-buy-controls");
+  if (buyControls && "IntersectionObserver" in window && window.matchMedia("(max-width: 760px)").matches) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle("product-buy-visible", entries[0].isIntersecting);
+    }).observe(buyControls);
+  }
   if (galleryImages.length > 1) {
     var mainImage = document.querySelector(".prod-img > img");
     document.querySelectorAll(".prod-thumb").forEach(function (button) {

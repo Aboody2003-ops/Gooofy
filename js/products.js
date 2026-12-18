@@ -281,7 +281,44 @@ window.GOOFY_PRODUCTS = [
   { id: "kiki-cat-mountain-fresh-5l", variantGroup: "kiki-cat-mountain-fresh", pet: "cats", cat: "litter", name: "Kiki Cat Mountain Fresh Scented Litter", brand: "Kiki Cat", price: 175, size: "5 L", sizeAr: "5 لتر", desc: "Scented cat litter. Check the pack for use and disposal instructions.", image: "kiki-cat-mountain-fresh-5l.png", stock: true, vetReview: false, sample: false },
   { id: "kiki-cat-mountain-fresh-10l", variantGroup: "kiki-cat-mountain-fresh", pet: "cats", cat: "litter", name: "Kiki Cat Mountain Fresh Scented Litter", brand: "Kiki Cat", price: 290, size: "10 L", sizeAr: "10 لتر", desc: "Scented cat litter. Check the pack for use and disposal instructions.", image: "kiki-cat-mountain-fresh-10l.avif", stock: true, vetReview: false, sample: false },
   { id: "kiki-cat-natura-5l", variantGroup: "kiki-cat-natura", pet: "cats", cat: "litter", name: "Kiki Cat Natura Scented Litter", brand: "Kiki Cat", price: 150, size: "5 L", sizeAr: "5 لتر", desc: "Scented cat litter. Check the pack for use and disposal instructions.", image: "kiki-cat-natura-5l.png", stock: true, vetReview: false, sample: false },
+
+
 ];
+
+/* Royal Canin descriptions adapted from the supplied catalog. */
+(function () {
+  var copy = {
+    digestive: ["A highly digestible, energy-dense diet that supports digestive health in cats experiencing stomach upset or diarrhea, helping them regain energy and appetite. Use under veterinary supervision.", "غذاء عالي الطاقة وسهل الهضم لدعم صحة الجهاز الهضمي لدى القطط التي تعاني من اضطراب المعدة أو الإسهال، ومساعدتها على استعادة النشاط والشهية. يُستخدم تحت إشراف طبيب بيطري.", "Highly digestible nutrition to support cats with digestive upset or diarrhea. Use under veterinary supervision.", "غذاء سهل الهضم لدعم القطط عند اضطراب الهضم أو الإسهال. يُستخدم تحت إشراف طبيب بيطري."],
+    fibre: ["A fibre-rich therapeutic diet designed to promote smooth bowel movements and gently support cats struggling with constipation. Use under veterinary supervision.", "غذاء علاجي غني بالألياف، صُمم لتعزيز حركة الأمعاء بسلاسة ودعم القطط التي تعاني من الإمساك. يُستخدم تحت إشراف طبيب بيطري.", "A fibre-rich diet to support smoother bowel movements in cats with constipation. Use under veterinary supervision.", "غذاء غني بالألياف لدعم حركة أمعاء أكثر انتظامًا لدى القطط المصابة بالإمساك. يُستخدم تحت إشراف طبيب بيطري."],
+    renal: ["A specialized formula with low phosphorus to support kidney function and reduce kidney workload, with high palatability to encourage eating. Use under veterinary supervision.", "تركيبة متخصصة منخفضة الفوسفور لدعم وظائف الكلى وتقليل العبء عليها، مع مذاق مستساغ لتشجيع القط على تناول الطعام. تُستخدم تحت إشراف طبيب بيطري.", "Low-phosphorus nutrition to support kidney function and encourage eating. Use under veterinary supervision.", "غذاء منخفض الفوسفور لدعم وظائف الكلى وتشجيع القط على تناول الطعام. يُستخدم تحت إشراف طبيب بيطري."],
+    hepatic: ["A therapeutic diet that supports liver function and eases liver workload through tailored protein, mineral, and antioxidant levels. Use under veterinary supervision.", "غذاء علاجي يدعم وظائف الكبد ويساعد على تخفيف العبء عليه من خلال مستويات مخصصة من البروتين والمعادن ومضادات الأكسدة. يُستخدم تحت إشراف طبيب بيطري.", "Tailored nutrition to support liver function. Use under veterinary supervision.", "غذاء بتركيبة مخصصة لدعم وظائف الكبد. يُستخدم تحت إشراف طبيب بيطري."],
+    urinarySo: ["A therapeutic diet formulated to support urinary tract health. It helps dissolve struvite stones and reduce the risk of stone recurrence by diluting the urine. Use under veterinary supervision.", "غذاء علاجي لدعم صحة المسالك البولية. يساعد على إذابة حصوات الستروفيت وتقليل خطر تكرارها من خلال تخفيف تركيز البول. يُستخدم تحت إشراف طبيب بيطري.", "Helps dissolve struvite stones and reduce recurrence risk. Use under veterinary supervision.", "يساعد على إذابة حصوات الستروفيت وتقليل خطر عودتها. يُستخدم تحت إشراف طبيب بيطري."],
+    satiety: ["Rich in fibre and protein to help cats lose excess weight safely while maintaining muscle mass and feeling fuller for longer. Use under veterinary supervision.", "غذاء غني بالألياف والبروتين لمساعدة القطط على التخلص من الوزن الزائد بأمان مع الحفاظ على الكتلة العضلية والشعور بالشبع مدة أطول. يُستخدم تحت إشراف طبيب بيطري.", "Fibre- and protein-rich nutrition to support safe weight loss while maintaining muscle. Use under veterinary supervision.", "غذاء غني بالألياف والبروتين لدعم إنقاص الوزن بأمان مع الحفاظ على العضلات. يُستخدم تحت إشراف طبيب بيطري."],
+    hairball: ["A balanced everyday diet enriched with natural fibres to help reduce hairball formation and support the natural passage of swallowed hair through the digestive tract.", "غذاء يومي متوازن غني بالألياف الطبيعية للمساعدة في الحد من تكوّن كرات الشعر ودعم مرور الشعر المبتلع بشكل طبيعي عبر الجهاز الهضمي.", "Everyday nutrition with natural fibres to help manage hairballs and support their passage through the digestive tract.", "غذاء يومي بألياف طبيعية للمساعدة في الحد من كرات الشعر ودعم مرورها عبر الجهاز الهضمي."],
+    urinaryCare: ["A daily preventive diet for healthy adult cats that helps maintain mineral balance and support urinary health. It is not a replacement for therapeutic Urinary S/O diets when stones are present.", "غذاء وقائي يومي للقطط البالغة السليمة، يساعد على الحفاظ على توازن المعادن ودعم صحة المسالك البولية. لا يحل محل أنظمة Urinary S/O العلاجية عند وجود حصوات.", "Daily nutrition to help maintain mineral balance and support urinary health; not a therapeutic urinary diet.", "غذاء يومي للمساعدة في الحفاظ على توازن المعادن ودعم صحة المسالك البولية؛ وليس نظامًا علاجيًا للمسالك البولية."],
+    sterilised: ["Daily nutrition tailored for neutered cats or those prone to weight gain, featuring controlled calories to maintain an ideal weight and support urinary health.", "غذاء يومي مخصص للقطط المعقمة أو المعرضة لزيادة الوزن، بسعرات مضبوطة للمساعدة في الحفاظ على وزن مثالي ودعم صحة المسالك البولية.", "Controlled-calorie nutrition for sterilised cats or cats prone to weight gain, supporting ideal weight and urinary health.", "غذاء بسعرات مضبوطة للقطط المعقمة أو المعرضة لزيادة الوزن، لدعم الوزن المثالي وصحة المسالك البولية."],
+    recovery: ["An energy-dense, easily digestible wet diet designed for pets recovering from surgery or illness. Its soft texture allows easy hand or syringe feeding. Use under veterinary supervision.", "غذاء رطب عالي الطاقة وسهل الهضم، مخصص للحيوانات الأليفة خلال التعافي من الجراحة أو المرض. قوامه الطري يسهّل تقديمه باليد أو بالسرنجة. يُستخدم تحت إشراف طبيب بيطري.", "Energy-dense, easily digestible mousse for pets recovering from surgery or illness. Use under veterinary supervision.", "موس عالي الطاقة وسهل الهضم للحيوانات المتعافية بعد الجراحة أو المرض. يُستخدم تحت إشراف طبيب بيطري."]
+  };
+  var groups = {
+    digestive: ["royal-canin-cat-gastrointestinal", "royal-canin-gastrointestinal-2kg", "royal-canin-gastrointestinal-kitten-can"],
+    fibre: ["royal-canin-git-fibre-400g", "royal-canin-git-fibre-2kg"],
+    renal: ["royal-canin-cat-renal", "royal-canin-renal-chicken-wet", "royal-canin-renal-fish-wet"],
+    hepatic: ["royal-canin-cat-hepatic"],
+    urinarySo: ["royal-canin-urinary-so-2kg", "royal-canin-urinary-so-loaf", "royal-canin-urinary-so-gravy"],
+    satiety: ["royal-canin-satiety-wet"],
+    hairball: ["royal-canin-hairball-wet", "royal-canin-hairball-2kg"],
+    urinaryCare: ["royal-canin-urinary-care-400g", "royal-canin-urinary-care-2kg", "royal-canin-urinary-care-wet"],
+    sterilised: ["royal-canin-sterilised-37-400g", "royal-canin-sterilised-37-2kg"],
+    recovery: ["royal-canin-recovery-100g"]
+  };
+  Object.keys(groups).forEach(function (key) {
+    groups[key].forEach(function (id) {
+      var p = window.GOOFY_PRODUCTS.filter(function (item) { return item.id === id; })[0];
+      if (p) { p.desc = copy[key][0]; p.descAr = copy[key][1]; p.short = copy[key][2]; p.shortAr = copy[key][3]; }
+    });
+  });
+})();
+
 
 /* Optional brand logos for the Brands page.
    Put the logo file in assets/brands/ and add a line: "Brand name": "file.png",
