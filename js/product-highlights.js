@@ -156,7 +156,7 @@
     if (/prevention|protect|shield/.test(text)) key='shield';
     else if (/flea|tick|lice|mosquito|fly|flies|parasite|worm|mite/.test(text)) key='insect';
     else if (/chicken|poultry/.test(text)) key='chicken';
-    else if (/salmon|tuna|fish|trout|cod|anchovy|shrimp/.test(text)) key='fish';
+    else if (/salmon|tuna|fish|trout|cod|anchovy|shrimp|krill|omega/.test(text)) key='fish';
     else if (/beef|lamb|turkey|veal|duck|liver/.test(text)) key='meat';
     else if (/cat litter/.test(text)) key='tray';
     else if (/for cats|kitten|feline|cats only|sterilised cats/.test(text)) key='cat';
@@ -179,6 +179,8 @@
   }
   function get(p, isAr) {
     var id = p.id.toLowerCase(), list;
+    // Highlights written for each product (hl / hlAr in products.js) come first.
+    if (Array.isArray(p.hl) && p.hl.length) return (isAr && Array.isArray(p.hlAr) && p.hlAr.length ? p.hlAr : p.hl).slice(0, 3);
     for (var i = 0; i < rules.length; i++) {
       if (rules[i][0].test(id)) { list = rules[i][1]; break; }
     }
