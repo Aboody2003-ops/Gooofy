@@ -27,10 +27,12 @@
     var e = S.esc;
     return '' +
       '<a class="skip" href="#main">' + e(T("skip")) + '</a>' +
-      '<div class="topbar"><div class="wrap topbar-in">' +
-        '<span class="topbar-info"><span>' + e(T("top.open")) + '</span><span>' + e(T("top.deliver")) + '</span>' +
-        '<span>' + T("top.wa", { n: waNum() }) + '</span></span>' +
-        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
+      '<div class="topbar news" role="region" aria-label="' + e(T("news.label")) + '"><div class="wrap news-in">' +
+        '<div class="news-track" data-news aria-live="off">' +
+          '<p class="news-item is-on">' + e(T("news.1")) + '</p>' +
+          '<p class="news-item"><span class="news-long">' + e(T("news.2")) + '</span><span class="news-short">' + e(T("news.2s")) + '</span></p>' +
+          '<p class="news-item">' + e(T("news.3")) + '</p>' +
+        '</div>' +
       '</div></div>' +
       '<header class="site-header"><div class="wrap hdr">' +
         '<a class="brand" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="58" height="58">' +
@@ -47,6 +49,7 @@
           '<label class="sr" for="hq">' + e(T("search.label")) + '</label>' +
           '<input id="hq" name="q" type="search" placeholder="' + e(T("search.ph")) + '">' +
         '</form>' +
+        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
         '<a class="cart-btn" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
           '<span class="count" data-cart-count>0</span></a>' +
@@ -142,6 +145,22 @@
 
     var lb = document.getElementById("lang-btn");
     if (lb) lb.addEventListener("click", function () { window.I18N.setLang(window.I18N.isAr ? "en" : "ar"); });
+
+    // News strip: one message at a time, slides sideways every 4.5 s, pauses on hover
+    var track = document.querySelector("[data-news]");
+    if (track) {
+      var items = track.querySelectorAll(".news-item"), cur = 0, paused = false;
+      track.addEventListener("mouseenter", function () { paused = true; });
+      track.addEventListener("mouseleave", function () { paused = false; });
+      if (items.length > 1) setInterval(function () {
+        if (paused || document.hidden) return;
+        var old = items[cur]; cur = (cur + 1) % items.length; var nxt = items[cur];
+        old.classList.remove("is-on"); old.classList.add("is-out");
+        nxt.classList.remove("is-out"); nxt.classList.add("is-in");
+        void nxt.offsetWidth; nxt.classList.remove("is-in"); nxt.classList.add("is-on");
+        setTimeout(function () { old.classList.remove("is-out"); }, 600);
+      }, 4500);
+    }
 
     var btn = document.querySelector(".menu-btn");
     var nav = document.getElementById("nav");

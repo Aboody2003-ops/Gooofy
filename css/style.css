@@ -906,3 +906,34 @@ html[dir="rtl"] .buddy-bubble::after, html[dir="rtl"] .book-bubble::after { left
   .pet-panel .cat-list { gap: 6px; }
   .pet-panel .link-more { white-space: nowrap; margin-top: 2px; }
 }
+/* Product cards: soft shadow + small lift on hover (Abdallah, 20 Dec) */
+.card { transition: border-color .15s, box-shadow .2s ease, transform .2s ease; }
+@media (hover: hover) {
+  .card:hover { box-shadow: 0 12px 28px rgba(21, 51, 47, .16); border-color: #CFE0DC; transform: translateY(-3px); }
+}
+/* Give the sliding product strips room so the hover shadow is not cut off */
+.mq { padding: 10px 14px 26px; margin: -10px -14px -14px; scroll-padding-inline: 14px; }
+@media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+/* News strip (top bar): one message at a time, slides sideways. Language button sits next to the cart (Abdallah, 20 Dec) */
+.news-in { display: flex; justify-content: center; align-items: center; padding-top: 0; padding-bottom: 0; }
+.news-track { position: relative; height: 36px; width: 100%; overflow: hidden; }
+.news-item { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; font: 600 .9rem var(--body); color: #fff; opacity: 0; transform: translateX(100%); transition: transform .55s ease, opacity .55s ease; }
+.news-item.is-in { transition: none; transform: translateX(100%); opacity: 0; }
+.news-item.is-on { opacity: 1; transform: none; }
+.news-item.is-out { opacity: 0; transform: translateX(-100%); }
+html[dir="rtl"] .news-item, html[dir="rtl"] .news-item.is-in { transform: translateX(-100%); }
+html[dir="rtl"] .news-item.is-on { transform: none; }
+html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
+.news-short { display: none; }
+.hdr .lang-btn { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: 600 .95rem var(--body); }
+.hdr .lang-btn:hover { background: #E6F1EE; color: var(--ink); }
+@media (min-width: 761px) { .hdr .lang-btn { margin-inline-end: -18px; } }
+@media (max-width: 760px) {
+  .hdr { gap: 12px 8px; } .menu-btn { padding: 0 12px; } .hdr .lang-btn { min-height: 44px; padding: 0 9px; font-size: .9rem; } .brand img { width: 50px; height: 50px; }
+  .news-item { font-size: .8rem; padding: 0 8px; } .news-long { display: none; } .news-short { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .news-item { transition: none !important; } }
+.news-in.wrap { max-width: none; padding-inline: 0; }
+/* Pack size on product cards: green pill with a border (Abdallah chose B, 20 Dec) */
+.card-quantity { align-self: flex-start; max-width: calc(100% - 28px); border: 1.5px solid var(--teal-logo, #4B978D); background: #E8F3F1; border-radius: 999px; padding: 3px 10px; color: #1F4F49; font-size: .8rem; font-weight: 600; line-height: 1.3; }
+@media (max-width: 640px) { .card-quantity { font-size: .72rem; padding: 2px 8px; max-width: calc(100% - 20px); } }
