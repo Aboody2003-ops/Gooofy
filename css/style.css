@@ -869,3 +869,40 @@ html[dir="rtl"] .book-bubble::after { transform: rotate(135deg); }
 .foot-social { transition: transform .15s, border-color .15s, background-color .15s; }
 .foot-col .foot-social:hover, .foot-social:hover, .foot-social:focus-visible { background: rgba(255,255,255,.08); border-color: #D5E4E0; color: #D5E4E0; transform: translateY(-2px); }
 .foot-social:active { transform: scale(.94); }
+/* Phones: the dog and bubble get their own row under "Your cart", so they never cover the title (Abdallah, 20 Dec) */
+@media (max-width: 760px) {
+  .cart-items:has(.cart-buddy) { margin-top: 88px; }
+  .buddy-bubble { max-width: 210px; }
+}
+/* Speech bubble pointer v2: a clean triangle whose lines meet the bubble border exactly (Abdallah, 20 Dec).
+   ::before = dark outline triangle, ::after = white fill triangle, both start at the bubble edge. */
+.buddy-bubble, .book-bubble { --bub-bg: #fff; }
+.buddy-bubble:hover { --bub-bg: var(--butter-l); }
+.buddy-bubble::before, .buddy-bubble::after, .book-bubble::before, .book-bubble::after {
+  content: ""; position: absolute; bottom: 10px; width: 0; height: 0; background: none; transform: none;
+  border: 0 solid transparent; border-width: 9px 0 9px 12px; inset-inline-end: auto; }
+.buddy-bubble::before, .book-bubble::before { right: -14px; border-left-color: var(--ink); }
+.buddy-bubble::after, .book-bubble::after { right: -10.7px; border-left-color: var(--bub-bg); }
+html[dir="rtl"] .buddy-bubble::before, html[dir="rtl"] .buddy-bubble::after,
+html[dir="rtl"] .book-bubble::before, html[dir="rtl"] .book-bubble::after { right: auto; border-width: 9px 12px 9px 0; transform: none; }
+html[dir="rtl"] .buddy-bubble::before, html[dir="rtl"] .book-bubble::before { left: -14px; border-right-color: var(--ink); }
+html[dir="rtl"] .buddy-bubble::after, html[dir="rtl"] .book-bubble::after { left: -10.7px; border-right-color: var(--bub-bg); }
+/* Pointer sits in the middle of the straight side, never on the rounded corner */
+.buddy-bubble, .book-bubble { border-radius: 12px; }
+.buddy-bubble::before, .buddy-bubble::after, .book-bubble::before, .book-bubble::after { top: 50%; bottom: auto; margin-top: -7px; border-width: 7px 0 7px 10px; }
+.buddy-bubble::before, .book-bubble::before { right: -12px; }
+.buddy-bubble::after, .book-bubble::after { right: -8.5px; }
+html[dir="rtl"] .buddy-bubble::before, html[dir="rtl"] .buddy-bubble::after,
+html[dir="rtl"] .book-bubble::before, html[dir="rtl"] .book-bubble::after { border-width: 7px 10px 7px 0; }
+html[dir="rtl"] .buddy-bubble::before, html[dir="rtl"] .book-bubble::before { left: -12px; }
+html[dir="rtl"] .buddy-bubble::after, html[dir="rtl"] .book-bubble::after { left: -8.5px; }
+/* Phones: Dogs and Cats stacked again, each tile landscape (wider than tall): text left, photo right (Abdallah, 20 Dec) */
+@media (max-width: 760px) {
+  .pets { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pet-panel { display: grid; grid-template-columns: minmax(0, 1fr) 40%; min-height: 0; border-radius: 22px; gap: 0; }
+  .pet-photo { order: 0; margin: 10px; margin-inline-start: 0; aspect-ratio: auto; border-radius: 16px; min-height: 180px; }
+  .pet-panel-body { padding: 18px 8px 18px 18px; padding-inline: 18px 8px; gap: 10px; }
+  .pet-panel h3 { font-size: 2rem; }
+  .pet-panel .cat-list { gap: 6px; }
+  .pet-panel .link-more { white-space: nowrap; margin-top: 2px; }
+}
