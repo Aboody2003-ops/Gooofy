@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
@@ -29,17 +29,19 @@
 
 <script src="js/products.js"></script>
 <script src="js/store.js"></script>
+<script src="js/art.js"></script>
 <script src="js/components.js"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
   var root = document.getElementById("cart-root");
 
+  var buddySeen = false;
   function draw() {
     var items = S.cart();
     if (!items.length) {
-      root.innerHTML = '<div class="empty" style="margin:24px 0 56px"><h2>' + S.esc(T("cart.empty")) + '</h2><p class="muted">' + S.esc(T("cart.empty.p")) + '</p>' +
-        '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="shop.html?pet=dogs">' + S.esc(T("dog.shop")) + '</a><a class="btn yellow" href="shop.html?pet=cats">' + S.esc(T("cat.shop")) + '</a></div></div>';
+      root.innerHTML = '<div class="empty" style="margin:24px 0 56px">' + (window.GOOFY_ART ? '<div class="empty-art">' + GOOFY_ART.svg("dogSad") + '</div>' : '') + '<h2>' + S.esc(T("cart.empty")) + '</h2><p class="muted">' + S.esc(T("cart.empty.p")) + '</p>' +
+        '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="shop.html?pet=dogs">' + S.esc(T("dog.shop")) + '</a><a class="btn" href="shop.html?pet=cats">' + S.esc(T("cat.shop")) + '</a></div></div>';
       return;
     }
 
@@ -59,7 +61,10 @@
 
     var t = S.total();
     root.innerHTML = '<div class="cart-layout">' +
-      '<div class="cart-items">' + rows + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn ghost small" href="shop.html">' + S.esc(T("cart.keep")) + '</a><button type="button" class="btn ghost small" data-clear>' + S.esc(T("cart.clear")) + '</button></div></div>' +
+      '<div class="cart-items">' +
+        // Goofy dog sitting on the line with a speech bubble (the bubble links back to the shop)
+        (window.GOOFY_ART ? '<div class="cart-buddy' + (buddySeen ? '' : ' pop') + '"><a class="buddy-bubble" href="shop.html">' + S.esc(T("cart.buddy")) + '</a><span class="buddy-dog">' + GOOFY_ART.svg("dog", true) + '</span></div>' : '') +
+        rows + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn ghost small" href="shop.html">' + S.esc(T("cart.keep")) + '</a><button type="button" class="btn ghost small" data-clear>' + S.esc(T("cart.clear")) + '</button></div></div>' +
       '<form class="summary form" id="order" novalidate>' +
         '<h2 style="font-size:1.6rem">' + S.esc(T("cart.send.h")) + '</h2>' +
         '<div class="sum-line"><span>' + S.esc(T("cart.total")) + '</span><span>' + S.esc(S.price(t.sum)) + '</span></div>' +
@@ -72,6 +77,7 @@
         '<button class="btn green" type="submit">' + S.esc(T("cart.btn")) + '</button>' +
         '<p class="muted" style="font-size:.9rem;margin:0">' + S.esc(T("cart.fine")) + '</p>' +
       '</form></div>';
+    buddySeen = true;
 
     document.getElementById("order").addEventListener("submit", send);
   }

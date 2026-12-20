@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
@@ -23,11 +23,12 @@
       <div class="hs-slide hs-dark hs-4">
         <div class="wrap hero-in hd">
           <div class="hero-text">
-            <span class="hd-script" data-i18n="hs4.script">Goofy Pet Shop</span>
+            <span class="hd-script signature" data-i18n="hs4.script">Goofy Pet Shop</span>
             <h1 class="h1like hd-title" data-i18n="hs4.h">We're live!</h1>
             <p data-i18n="hs4.p">Everything your pet needs, at your door.</p>
           </div>
-          <div class="hd-card hd-butter">
+          <div class="hd-card hd-butter has-peek">
+            <div class="peek" data-peek></div>
             <div class="hd-eyebrow" data-i18n="hs4.card">Where would you like to start?</div>
             <a class="btn big dark" href="shop.html?pet=dogs" data-i18n="dog.shop">Shop for Dogs</a>
             <a class="btn big dark" href="shop.html?pet=cats" data-i18n="cat.shop">Shop for Cats</a>
@@ -47,7 +48,7 @@
             <div class="hd-big"><span data-i18n="hs5.pct">25%</span> <span data-i18n="hs5.off">OFF</span></div>
             <div class="hd-sub" data-i18n="hs5.sub">on our first 10 home visits</div>
             <span class="hd-pill" data-i18n="hs5.pill">Limited slots available!</span>
-            <a class="btn big cream" href="book.html" data-i18n="hs5.btn">Book yours now</a>
+            <a class="btn big visit" href="book.html" data-i18n="hs5.btn">Book yours now</a>
           </div>
         </div>
       </div>
@@ -76,6 +77,22 @@
       <div class="hs-dots" id="hs-dots"></div>
     </div></div>
   </section>
+  <section class="section pets-section">
+    <div class="wrap stack">
+      <h2 data-i18n="home.h1">Who are we shopping for today?</h2>
+      <div class="pets" id="pets"></div>
+    </div>
+  </section>
+  <section class="how" aria-labelledby="how-h">
+    <div class="wrap how-in">
+      <h2 id="how-h" class="how-h" data-i18n="how.h">How ordering works</h2>
+      <ol class="how-steps">
+        <li><b data-i18n="how.1h">Fill your cart</b><span data-i18n="how.1p">Pick food, care and grooming products for your pet.</span></li>
+        <li><b data-i18n="how.2h">Send it on WhatsApp</b><span data-i18n="how.2p">Your order goes to us in one message. We confirm it with you.</span></li>
+        <li><b data-i18n="how.3h">Pay when it arrives</b><span data-i18n="how.3p">We deliver anywhere in Cairo. Pay cash or by mobile wallet.</span></li>
+      </ol>
+    </div>
+  </section>
   <section class="section">
     <div class="wrap stack">
       <div class="mq-head"><h2 data-i18n="home.best">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-best" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-best" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -101,16 +118,10 @@
         <div class="band-text">
           <h2 data-i18n="home.visit.h">A vet visit at home</h2>
           <p data-i18n="home.visit.p">Our veterinarians come to you. Choose a service and a time that suits you.</p>
-          <div><a class="btn yellow" href="book.html" data-i18n="home.visit.btn">Book a visit</a></div>
+          <div><a class="btn visit" href="book.html" data-i18n="home.visit.btn">Book a visit</a></div>
         </div>
         <div class="band-cards" id="band-cards"></div>
       </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap stack">
-      <h2 data-i18n="home.bypet">Shop by pet</h2>
-      <div class="pets" id="pets"></div>
     </div>
   </section>
   <section class="section tint" id="brands-section" hidden>
@@ -125,20 +136,26 @@
 
 <script src="js/products.js"></script>
 <script src="js/store.js"></script>
+<script src="js/art.js"></script>
 <script src="js/components.js"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, C = window.GOOFY_CATEGORIES, T = window.I18N.t;
 
-  // Shop by pet panels
+  // Shop by pet: one big tile per pet, with a real pet photo and category buttons
+  var ART = window.GOOFY_ART;
   var html = ["dogs", "cats"].map(function (pet) {
     var links = C[pet].map(function (c) {
       return '<a href="shop.html?pet=' + pet + '&amp;cat=' + c.slug + '">' + S.esc(S.loc(c, "name")) + '</a>';
     }).join("");
-    return '<div class="pet-panel ' + pet + '"><div class="pet-panel-head"><h3>' + S.petName(pet) + '</h3>' +
+    return '<div class="pet-panel ' + pet + '"><div class="pet-panel-body">' +
+      '<h3><a href="shop.html?pet=' + pet + '">' + S.petName(pet) + '</a></h3>' +
+      '<div class="cat-list">' + links + '</div>' +
       '<a class="link-more" href="shop.html?pet=' + pet + '">' + S.esc(T("home.seeall." + pet)) + '</a></div>' +
-      '<div class="cat-list">' + links + '</div></div>';
+      '<div class="pet-photo"><img src="assets/pets/' + (pet === "dogs" ? "dog-corgi.webp" : "cat-orange.webp") + '" alt="" width="640" height="768" loading="lazy"></div></div>';
   }).join("");
+  var pk = document.querySelector("[data-peek]");
+  if (pk) pk.innerHTML = ART.svg("dog", true) + ART.svg("cat", true);
   document.getElementById("pets").innerHTML = html;
 
 
@@ -176,7 +193,10 @@
   var best = byIds(G.bestSellers || []);
   strip("mq-best", best.length ? best : PL.slice(0, 8));
   var tickIds = ["bravecto-1000", "virbac-effitix-10-20", "zoetis-simparica-trio-22-44lb", "zoetis-revolution-cat", "future-quinorin-spot-on-cat-1", "future-quinorin-spot-on-medium-dogs-1", "future-quinorin-spray-both-1", "zoetis-revolution-dog-20-40lb"];
-  strip("mq-tick", byIds(tickIds));
+  // Skip products already shown in Best sellers so the two rows don't repeat
+  var bestShown = (best.length ? best : PL.slice(0, 8)).map(function (p) { return p.id; });
+  var tick = byIds(tickIds), tickFresh = tick.filter(function (p) { return bestShown.indexOf(p.id) === -1; });
+  strip("mq-tick", tickFresh.length >= 3 ? tickFresh : tick);
   // Newest products (the last ones added), one card per photo
   var seen = {}, fresh = [];
   for (var i = PL.length - 1; i >= 0 && fresh.length < 10; i--) {

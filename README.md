@@ -69,3 +69,13 @@ Open `index.html` by double-clicking it. Everything works offline except the Goo
 - Visit requests are not confirmed until you reply. The form has no calendar of free slots, so you check your own schedule before confirming.
 - Keep product photos small (under about 200 KB each) so the site stays fast and within Netlify's free plan.
 - All `[BRACKETS]` are placeholders, not real information.
+
+## Design update v5 (20 Dec 2026)
+
+- New look: friendly and playful, still clearly vets. All new styles are at the end of `css/style.css` (delete that block to go back to the old look).
+- Fonts: Fredoka for headings, big titles, buttons and prices; Figtree for reading text; Cairo for Arabic; Pacifico (Goofy signature) only for the Goofy name.
+- Goofy dog and cat drawings live in `js/art.js` (drawn for this site, free to use anywhere, including social posts).
+- Home: Dogs / Cats tiles moved up under the slider, new "How ordering works" strip, Flea and tick row no longer repeats Best sellers.
+- Stars only show once a product has real reviews: add `rating: 4.8, reviews: 12` to that product in `js/products.js`.
+- Dogs / Cats tiles use real photos in `assets/pets/` (free Unsplash License, commercial use allowed, no credit required): corgi by an Unsplash contributor (unsplash.com/photos/q4ISUQSjU9o), orange and white cat (unsplash.com/photos/m3aUz6JXrNk). Swap in your own pet photos any time with the same file names.
+- Buttons have a pressed-down 3D effect, and the desktop menu has a highlight that glides between items.

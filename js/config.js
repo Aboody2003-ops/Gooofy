@@ -19,6 +19,11 @@ window.GOOFY = {
   // Replace these with your real top sellers (ids are in js/products.js).
   bestSellers: ["royal-canin-cat-hairball", "virbac-effitix-10-20", "zoetis-simparica-trio-22-44lb", "bravecto-1000", "virbac-dog-adult-large-medium", "royal-canin-cat-digestive", "zoetis-revolution-cat", "forvet-deverm", "vetplus-synoquin-medium"],
 
+  // Social pages shown as icons in the footer. Paste the full link, e.g. "https://facebook.com/yourpage".
+  // Leave "" to hide that icon.
+  facebook: "https://www.facebook.com/profile.php?id=61561441154354",
+  instagram: "https://www.instagram.com/goofypetcare/",
+
   // Shown next to every price. (Assumption: change if you sell in another currency.)
   currency: "EGP",
 

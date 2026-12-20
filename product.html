@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Pacifico&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
@@ -102,7 +102,7 @@
   el.innerHTML = '<div class="prod">' + galleryHtml +
     '<div class="prod-info">' +
       (p.brand ? '<a class="prod-brand" href="shop.html?brand=' + encodeURIComponent(p.brand) + '">' + S.esc(p.brand) + '</a>' : '') +
-      '<div class="prod-rating"><span aria-hidden="true">☆☆☆☆☆</span><small>' + S.esc(T("card.rating.none")) + '</small></div>' +
+      (p.rating ? '<div class="prod-rating"><span aria-hidden="true">★</span><small>' + S.esc(String(p.rating)) + (p.reviews ? ' (' + S.esc(String(p.reviews)) + ')' : '') + '</small></div>' : '') +
       '<h1 class="prod-title">' + S.esc(pname) + '</h1>' +
       '<span class="prod-price' + (p.price == null ? ' ask' : '') + '">' + S.esc(S.price(p.price)) + '</span>' +
       '<div class="prod-tags">' + productFacts.map(function (label) { return '<span>' + S.esc(label) + '</span>'; }).join("") + '</div>' +

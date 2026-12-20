@@ -55,16 +55,33 @@
 
   function footer() {
     var e = S.esc;
+    var ico = {
+      wa: '<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.7a3.5 3.5 0 0 1-1.7-1.7l.7-.8-1-2z"/>',
+      fb: '<path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.5c0-.3.2-.5.5-.5z"/>',
+      ig: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/>'
+    };
+    function social(href, key, label) {
+      return '<a class="foot-social" href="' + e(href) + '" target="_blank" rel="noopener" aria-label="' + e(label) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico[key] + '</svg></a>';
+    }
+    var socials = social(S.waLink(T("wa.hello")), "wa", "WhatsApp") +
+      (G.facebook ? social(G.facebook, "fb", "Facebook") : "") +
+      (G.instagram ? social(G.instagram, "ig", "Instagram") : "");
     return '' +
       '<footer class="site-footer" id="contact"><div class="wrap foot">' +
-        '<div class="foot-col wide"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></div>' +
+        '<div class="foot-col wide"><a class="foot-logo" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="64" height="64"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></a>' +
+          '<div class="foot-socials" aria-label="' + e(T("foot.follow")) + '">' + socials + '</div></div>' +
         '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
-        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a><a href="policies.html#terms">' + e(T("foot.terms")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.contact")) + '</b>' +
           '<a href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + T("top.wa", { n: waNum() }) + '</a>' +
-          '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span></div>' +
-      '</div><div class="wrap foot-bottom">&copy; ' + new Date().getFullYear() + ' ' + e(S.loc(G, "name")) + '. ' + e(T("foot.note")) + '</div></footer>' +
+          '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span>' +
+          '<span>' + e(T("foot.area")) + '</span></div>' +
+      '</div>' +
+      '<div class="wrap foot-pay"><span class="foot-pay-label">' + e(T("foot.pay")) + '</span><span class="pay-badge">' + e(T("foot.cod")) + '</span><span class="pay-badge">' + e(T("foot.wallet")) + '</span></div>' +
+      '<div class="wrap foot-bottom"><div class="foot-legal"><span>&copy; ' + new Date().getFullYear() + ' ' + e(S.loc(G, "name")) + '. ' + e(T("foot.rights")) + '</span>' +
+        '<nav class="foot-legal-links" aria-label="' + e(T("foot.help")) + '"><a href="policies.html#terms">' + e(T("foot.terms")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html">' + e(T("foot.policies")) + '</a></nav></div>' +
+        '<p class="foot-note">' + e(T("foot.note")) + '</p></div></footer>' +
       '<a class="wa-float" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener" aria-label="' + e(T("wa.aria")) + '">' +
         '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.7a3.5 3.5 0 0 1-1.7-1.7l.7-.8-1-2z"/></svg>' +
         '<span>' + e(T("wa.label")) + '</span></a>' +
@@ -89,7 +106,8 @@
           '</div>' +
           '<span class="card-brand">' + S.esc(p.brand || "") + '</span>' +
           '<a class="card-name" href="' + link + '">' + S.esc(S.loc(p, "name")) + '</a>' +
-          '<div class="card-rating" aria-label="' + S.esc(T("card.rating.none")) + '"><span aria-hidden="true">☆☆☆☆☆</span><small>' + S.esc(T("card.rating.none")) + '</small></div>' +
+          // Stars show only once a product has real reviews (add rating: 4.8, reviews: 12 in products.js)
+          (p.rating ? '<div class="card-rating" aria-label="' + S.esc(p.rating + " / 5") + '"><span aria-hidden="true">★</span> ' + S.esc(String(p.rating)) + (p.reviews ? ' <small>(' + S.esc(String(p.reviews)) + ')</small>' : '') + '</div>' : '') +
           (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size")) + '</span>' : '') +
           '<div class="card-foot"><span class="price ' + (p.price == null ? "ask" : "has") + '">' + S.esc(S.price(p.price)) + '</span>' +
             (!p.stock ? '<span class="oos">' + S.esc(T("card.oos")) + '</span>' : '') +
@@ -153,6 +171,41 @@
       C2.toast(T("toast.added"));
     });
     document.addEventListener("goofy:cart", updateCount);
+    navGlide(nav);
+  }
+
+  // Menu highlight that glides to whichever item the visitor points at, and rests on the current page
+  function navGlide(nav) {
+    if (!nav) return;
+    var glide = document.createElement("span");
+    glide.className = "nav-glide";
+    glide.setAttribute("aria-hidden", "true");
+    nav.appendChild(glide);
+    var items = nav.querySelectorAll(":scope > .has-sub > .pill, :scope > .plain");
+    var home = nav.querySelector('[aria-current="page"]');
+    // On the shop page, rest on Dogs or Cats when one is chosen
+    var pet = new URLSearchParams(location.search).get("pet");
+    if (!home && page === "shop" && (pet === "dogs" || pet === "cats")) home = nav.querySelector('.pill[href="shop.html?pet=' + pet + '"]');
+    function moveTo(el) {
+      if (!el || window.innerWidth <= 960) { glide.classList.remove("on"); return; }
+      var n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+      glide.style.width = r.width + "px";
+      glide.style.height = r.height + "px";
+      glide.style.transform = "translate(" + (r.left - n.left) + "px," + (r.top - n.top) + "px)";
+      glide.classList.add("on");
+    }
+    Array.prototype.forEach.call(items, function (el) {
+      el.addEventListener("mouseenter", function () { moveTo(el); });
+      el.addEventListener("focus", function () { moveTo(el); });
+    });
+    nav.addEventListener("mouseleave", function () { moveTo(home); });
+    nav.addEventListener("focusout", function (e) { if (!nav.contains(e.relatedTarget)) moveTo(home); });
+    window.addEventListener("resize", function () { moveTo(home); });
+    // Wait for the fonts so the first position is measured on the final text width
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+      glide.style.transition = "none"; moveTo(home);
+      requestAnimationFrame(function () { glide.style.transition = ""; });
+    });
   }
 
   if (document.readyState === "loading") {
