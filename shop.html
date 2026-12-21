@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261222-0140">
-<script src="js/config.js?v=20261222-0140"></script>
-<script src="js/i18n.js?v=20261222-0140"></script>
+<link rel="stylesheet" href="css/style.css?v=20261222-0200">
+<script src="js/config.js?v=20261222-0200"></script>
+<script src="js/i18n.js?v=20261222-0200"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -46,9 +46,9 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20261222-0140"></script>
-<script src="js/store.js?v=20261222-0140"></script>
-<script src="js/components.js?v=20261222-0140"></script>
+<script src="js/products.js?v=20261222-0200"></script>
+<script src="js/store.js?v=20261222-0200"></script>
+<script src="js/components.js?v=20261222-0200"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -123,6 +123,9 @@
     return '<option value="' + S.esc(n) + '">' + S.esc(n) + '</option>';
   }).join("");
   brandSel.value = brand;
+  if (brandSel.selectedIndex < 0) brandSel.value = "";
+  sortSel.value = params.get("sort") || "";
+  if (sortSel.selectedIndex < 0) sortSel.selectedIndex = 0;
   if (names.length < 2 && !brand) brandSel.hidden = true;
 
   function render() {
@@ -159,10 +162,23 @@
     }
     grid.innerHTML = list.map(Cmp.card).join("");
   }
-  qInput.addEventListener("input", render);
-  sortSel.addEventListener("change", render);
-  brandSel.addEventListener("change", render);
+  // Keep the chosen brand, sort and search words in the page address, so that
+  // coming back from a product page shows the same filtered list.
+  function update() {
+    var next = new URLSearchParams(location.search);
+    [["brand", brandSel.value], ["sort", sortSel.value], ["q", qInput.value.trim()]].forEach(function (pair) {
+      if (pair[1]) next.set(pair[0], pair[1]); else next.delete(pair[0]);
+    });
+    var qs = next.toString();
+    try { history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "")); } catch (_) {}
+    render();
+  }
+  qInput.addEventListener("input", update);
+  sortSel.addEventListener("change", update);
+  brandSel.addEventListener("change", update);
   render();
+  // Some browsers refill the filter boxes after the page loads; match the list to them.
+  window.addEventListener("pageshow", render);
 })();
 </script>
 </body>
