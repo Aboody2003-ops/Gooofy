@@ -119,6 +119,7 @@
       (p.rating ? '<div class="prod-rating"><span aria-hidden="true">★</span><small>' + S.esc(String(p.rating)) + (p.reviews ? ' (' + S.esc(String(p.reviews)) + ')' : '') + '</small></div>' : '') +
       '<h1 class="prod-title">' + S.esc(pname) + '</h1>' +
       '<span class="prod-price' + (p.price == null ? ' ask' : '') + '">' + S.esc(S.price(p.price)) + '</span>' +
+      S.wasPrice(p) +
       '<div class="prod-tags">' + productFacts.map(function (label) { return '<span>' + S.esc(label) + '</span>'; }).join("") + '</div>' +
       variantsHtml + scentsHtml +
       (p.stock ? '<div class="prod-buy-controls"><button class="btn prod-add" id="add" type="button">' + S.esc(T("card.add")) + '</button>' +

@@ -41,6 +41,14 @@
       var hit = list.filter(function (c) { return c.slug === slug; })[0];
       return hit ? I18N.loc(hit, "name") : slug;
     },
+    // Old price, crossed out, for products listed in js/config.js (offers).
+    wasPrice: function (p) {
+      return p.was ? '<s class="price-was"><span class="sr">' + Store.esc(I18N.t("price.was")) + ' </span>' + Store.esc(Store.price(p.was)) + '</s>' : '';
+    },
+    // Best sellers are the ids listed in js/config.js (bestSellers).
+    isBest: function (p) { return (window.GOOFY.bestSellers || []).indexOf(p.id) !== -1; },
+    // Extra words the shop search accepts for a best seller, in English and Arabic spellings.
+    bestWords: "best seller best sellers best-seller best-sellers bestseller bestsellers الأكثر مبيعًا الأكثر مبيعا الاكثر مبيعا بيست سيلر",
     cart: function () {
       // Drop items whose product no longer exists.
       return read().filter(function (i) { return Store.product(i.id); }).map(function (i) { i.key = key(i); return i; });
@@ -110,6 +118,12 @@
       return Store.placeholder();
     }
   };
+
+  // Product offers from js/config.js: keep the old price in "was" and sell at the new one everywhere.
+  (window.GOOFY.offers || []).forEach(function (o) {
+    var p = window.GOOFY_PRODUCTS.filter(function (x) { return x.id === o.id; })[0];
+    if (p && !p.was && p.price != null && o.price > 0 && o.price < p.price) { p.was = p.price; p.price = o.price; }
+  });
 
   window.Store = Store;
 })();
