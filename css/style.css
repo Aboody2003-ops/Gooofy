@@ -936,6 +936,17 @@ html[dir="rtl"] .buddy-bubble::after, html[dir="rtl"] .book-bubble::after { left
   .offer-visit .btn { margin: 0 20px 20px; }
 }
 
+/* Dog and cat peek from behind the "A vet visit at home" frame (Abdallah, 22 Dec) */
+.band-wrap { position: relative; z-index: 0; }
+.band.has-peek { margin-top: 40px; }
+.band .peek { top: -78px; inset-inline-end: 40px; }
+.band .peek .art { width: 150px; }
+html:not([dir="rtl"]) .band .peek .art-cat { margin-inline-start: -34px; }
+@media (max-width: 640px) {
+  .band .peek { top: -56px; inset-inline-end: 18px; }
+  .band .peek .art { width: 108px; }
+}
+
 /* News strip (top bar): one message at a time, slides sideways. Language button sits next to the cart (Abdallah, 20 Dec) */
 .news-in { display: flex; justify-content: center; align-items: center; padding-top: 0; padding-bottom: 0; }
 .news-track { position: relative; height: 36px; width: 100%; overflow: hidden; }

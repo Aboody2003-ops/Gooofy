@@ -122,8 +122,9 @@
   </section>
   
   <section class="section tint">
-    <div class="wrap">
-      <div class="band">
+    <div class="wrap band-wrap">
+      <div class="band has-peek">
+        <div class="peek" data-peek></div>
         <div class="band-text">
           <h2 data-i18n="home.visit.h">A vet visit at home</h2>
           <p data-i18n="home.visit.p">Our veterinarians come to you. Choose a service and a time that suits you.</p>
@@ -163,8 +164,9 @@
       '<a class="link-more" href="shop.html?pet=' + pet + '">' + S.esc(T("home.seeall." + pet)) + '</a></div>' +
       '<div class="pet-photo"><img src="assets/pets/' + (pet === "dogs" ? "dog-corgi.webp" : "cat-orange.webp") + '" alt="" width="640" height="768" loading="lazy"></div></div>';
   }).join("");
-  var pk = document.querySelector("[data-peek]");
-  if (pk) pk.innerHTML = ART.svg("dog", true) + ART.svg("cat", true);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-peek]"), function (pk) {
+    pk.innerHTML = ART.svg("dog", true) + ART.svg("cat", true);
+  });
   document.getElementById("pets").innerHTML = html;
 
 
