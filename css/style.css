@@ -942,3 +942,9 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
 /* Pack size on product cards: green pill with a border (Abdallah chose B, 20 Dec) */
 .card-quantity { align-self: flex-start; max-width: calc(100% - 28px); border: 1.5px solid var(--teal-logo, #4B978D); background: #E8F3F1; border-radius: 999px; padding: 3px 10px; color: #1F4F49; font-size: .8rem; font-weight: 600; line-height: 1.3; }
 @media (max-width: 640px) { .card-quantity { font-size: .72rem; padding: 2px 8px; max-width: calc(100% - 20px); } }
+
+/* Launch offer slide: sunny yellow card, red "Limited slots" label (red = urgency, only here) */
+.hs-5 .hd-maroon { background: #F7C25C; color: var(--ink); }
+.hs-5 .hd-pill { background: #CC1F10; color: #fff; margin-bottom: 6px; }
+.hs-5 .btn.visit { background: var(--teal-logo); border-color: var(--teal-logo); --edge: var(--teal-d); }
+.hs-5 .btn.visit:hover { background: var(--teal); border-color: var(--teal); }
