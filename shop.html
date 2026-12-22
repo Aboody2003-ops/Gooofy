@@ -109,10 +109,11 @@
     catsEl.hidden = true;
   }
 
-  // Groups inside a category, for example Healthcare: Joint health, Dewormers (lists are in js/products.js)
+  // Groups inside a category, for example Healthcare: Joint health, or Wet food: Tuna (lists are in js/products.js)
   var groups = (pet && cat && (window.GOOFY_GROUPS || {})[cat] || []).filter(function (g) {
     return P.some(function (p) { return p.cat === cat && S.isFor(p, pet) && g.items.indexOf(p.id) !== -1; });
   });
+  if (groups.length < 2) groups = []; // one button alone would not help
   var groupsEl = document.getElementById("groups");
   groupsEl.setAttribute("aria-label", T("shop.group.label"));
   var group = null;
