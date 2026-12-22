@@ -11,12 +11,6 @@
     document.dispatchEvent(new CustomEvent("goofy:cart"));
   }
 
-  // Product offers from js/config.js: keep the old price in "was" and sell at the new one everywhere.
-  (window.GOOFY.offers || []).forEach(function (o) {
-    var p = window.GOOFY_PRODUCTS.filter(function (x) { return x.id === o.id; })[0];
-    if (p && !p.was && p.price != null && o.price > 0 && o.price < p.price) { p.was = p.price; p.price = o.price; }
-  });
-
   var Store = {
     esc: function (s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -114,6 +108,12 @@
       return Store.placeholder();
     }
   };
+
+  // Product offers from js/config.js: keep the old price in "was" and sell at the new one everywhere.
+  (window.GOOFY.offers || []).forEach(function (o) {
+    var p = window.GOOFY_PRODUCTS.filter(function (x) { return x.id === o.id; })[0];
+    if (p && !p.was && p.price != null && o.price > 0 && o.price < p.price) { p.was = p.price; p.price = o.price; }
+  });
 
   window.Store = Store;
 })();
