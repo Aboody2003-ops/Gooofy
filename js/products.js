@@ -61,7 +61,6 @@ window.GOOFY_GROUPS = {
       "virbac-dog-adult-small-toy-1-5kg",
       "virbac-dog-adult-small-toy",
       "virbac-dog-baby-large-medium",
-      "royal-canin-cat-digestive",
       "royal-canin-cat-hairball",
       "royal-canin-cat-dental",
       "royal-canin-cat-hair-skin",
@@ -86,9 +85,7 @@ window.GOOFY_GROUPS = {
       "royal-canin-sensible-400g",
       "royal-canin-sensible-2kg",
       "royal-canin-sterilised-37-400g",
-      "royal-canin-sterilised-37-2kg",
-      "royal-canin-urinary-care-400g",
-      "royal-canin-urinary-care-2kg"
+      "royal-canin-sterilised-37-2kg"
     ] },
     { slug: "therapeutic", name: "Therapeutic food", nameAr: "طعام علاجي", items: [
       "virbac-cat-kj-advanced-kidney-joint-400g",
@@ -110,7 +107,10 @@ window.GOOFY_GROUPS = {
       "royal-canin-gastrointestinal-2kg",
       "royal-canin-git-fibre-400g",
       "royal-canin-git-fibre-2kg",
-      "royal-canin-urinary-so-2kg"
+      "royal-canin-urinary-so-2kg",
+      "royal-canin-cat-digestive",
+      "royal-canin-urinary-care-400g",
+      "royal-canin-urinary-care-2kg"
     ] }
   ],
   "wet-food": [
@@ -181,17 +181,17 @@ window.GOOFY_GROUPS = {
       "royal-canin-urinary-so-gravy",
       "royal-canin-gastrointestinal-kitten-can",
       "royal-canin-sensitivity-chicken-rice-wet",
-      "royal-canin-recovery-100g"
+      "royal-canin-recovery-100g",
+      "royal-canin-digestive-wet",
+      "royal-canin-urinary-care-wet"
     ] },
     { slug: "special-care", name: "Special care", nameAr: "تغذية متخصصة", items: [
       "royal-canin-hairball-wet",
       "royal-canin-hair-skin-gravy",
       "royal-canin-hair-skin-jelly",
       "royal-canin-ultra-light-wet",
-      "royal-canin-digestive-wet",
       "royal-canin-kitten-gravy",
       "royal-canin-kitten-jelly",
-      "royal-canin-urinary-care-wet",
       "royal-canin-persian-pouch-85g"
     ] }
   ],
@@ -265,7 +265,9 @@ window.GOOFY_GROUPS = {
       "future-verm-nill-1",
       "zoetis-simparica-trio-2-5-5kg",
       "zoetis-simparica-trio-22-44lb",
-      "zoetis-simparica-trio-20-40kg"
+      "zoetis-simparica-trio-20-40kg",
+      "zoetis-revolution-cat-1dose",
+      "zoetis-revolution-cat"
     ] },
     { slug: "joints", name: "Joint health", nameAr: "صحة المفاصل", items: [
       "vetplus-synoquin-small",
