@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261222-0205">
-<script src="js/config.js?v=20261222-0205"></script>
-<script src="js/i18n.js?v=20261222-0205"></script>
+<link rel="stylesheet" href="css/style.css?v=20261222-0240">
+<script src="js/config.js?v=20261222-0240"></script>
+<script src="js/i18n.js?v=20261222-0240"></script>
 </head>
 <body data-page="product">
 <div id="site-header"></div>
@@ -25,10 +25,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20261222-0205"></script>
-<script src="js/product-highlights.js?v=20261222-0205"></script>
-<script src="js/store.js?v=20261222-0205"></script>
-<script src="js/components.js?v=20261222-0205"></script>
+<script src="js/products.js?v=20261222-0240"></script>
+<script src="js/product-highlights.js?v=20261222-0240"></script>
+<script src="js/store.js?v=20261222-0240"></script>
+<script src="js/components.js?v=20261222-0240"></script>
 <script>
 (function () {
   var S = window.Store, T = window.I18N.t;
@@ -65,6 +65,10 @@
     '<p class="prod-label-note">' + S.esc(T("prod.label.note")) + '</p>' +
   '</section>';
   var galleryImages = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+  // Products with scents: the group photo first, then one photo per scent
+  var scents = S.hasScents(p) ? p.scents : [];
+  var scent = S.scent(p, new URLSearchParams(location.search).get("scent"));
+  if (scents.length) galleryImages = galleryImages.concat(scents.map(function (s) { return s.image; }));
   var isAr = I18N.isAr;
   var saved = false;
   try { saved = (JSON.parse(localStorage.getItem("goofy_favorites_v1") || "[]") || []).indexOf(p.id) !== -1; } catch (_) {}
@@ -76,8 +80,13 @@
   var highlightsHtml = '<div class="prod-highlights">' + highlights.map(function (label, i) {
     return '<div class="prod-highlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + window.GoofyHighlights.icon(englishHighlights[i], p, usedHighlightIcons) + '</svg><span>' + S.esc(label) + '</span></div>';
   }).join("") + '</div>';
+  // Scent photos are named after the scent, the others are numbered
+  function thumbLabel(src, index) {
+    var hit = scents.filter(function (s) { return s.image === src; })[0];
+    return hit ? T("scent.label", { s: S.loc(hit, "name") }) : (isAr ? 'عرض الصورة ' : 'View image ') + (index + 1);
+  }
   var thumbsHtml = galleryImages.length ? '<div class="prod-thumbs" role="group" aria-label="' + (isAr ? 'صور المنتج' : 'Product images') + '">' + galleryImages.map(function (src, index) {
-    return '<button class="prod-thumb' + (index === 0 ? ' active' : '') + '" type="button" data-product-image="' + S.esc(src) + '" aria-label="' + (isAr ? 'عرض الصورة ' : 'View image ') + (index + 1) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="assets/products/' + S.esc(src) + '" alt="" loading="lazy"></button>';
+    return '<button class="prod-thumb' + (index === 0 ? ' active' : '') + '" type="button" data-product-image="' + S.esc(src) + '" aria-label="' + S.esc(thumbLabel(src, index)) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="assets/products/' + S.esc(src) + '" alt="" loading="lazy"></button>';
   }).join("") + '</div>' : '';
   var galleryHtml = '<div class="prod-gallery"><div class="prod-gallery-stage"><div class="prod-img">' + S.photo(p) +
     (p.stock ? '<span class="prod-stock-badge">' + (isAr ? 'متوفر' : 'In stock') + '</span>' : '') +
@@ -98,6 +107,11 @@
         return '<a class="variant-option' + (active ? ' active' : '') + '"' + (active ? ' aria-current="true"' : '') + ' href="product.html?id=' + encodeURIComponent(item.id) + '">' + S.esc(S.loc(item, 'size')) + '</a>';
       }).join('') + '</div></section>'
     : '';
+  var scentsHtml = scents.length
+    ? '<section class="product-variants" role="group" aria-labelledby="scent-title"><b id="scent-title">' + S.esc(T("prod.scents")) + '</b><div class="variant-options scent-options">' + scents.map(function (s) {
+        return '<button type="button" class="variant-option" data-scent="' + S.esc(s.id) + '" aria-pressed="false">' + S.esc(S.loc(s, "name")) + '</button>';
+      }).join("") + '</div><p class="scent-need" id="scent-need" role="alert" hidden></p></section>'
+    : '';
   var qty = 1;
   el.innerHTML = '<div class="prod">' + galleryHtml +
     '<div class="prod-info">' +
@@ -106,7 +120,7 @@
       '<h1 class="prod-title">' + S.esc(pname) + '</h1>' +
       '<span class="prod-price' + (p.price == null ? ' ask' : '') + '">' + S.esc(S.price(p.price)) + '</span>' +
       '<div class="prod-tags">' + productFacts.map(function (label) { return '<span>' + S.esc(label) + '</span>'; }).join("") + '</div>' +
-      variantsHtml +
+      variantsHtml + scentsHtml +
       (p.stock ? '<div class="prod-buy-controls"><button class="btn prod-add" id="add" type="button">' + S.esc(T("card.add")) + '</button>' +
         '<div class="prod-secondary-actions"><div class="qty"><button type="button" id="minus" aria-label="' + S.esc(T("prod.dec")) + '">&minus;</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="' + S.esc(T("prod.inc")) + '">+</button></div>' +
         '<a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div></div>'
@@ -120,24 +134,53 @@
       document.body.classList.toggle("product-buy-visible", entries[0].isIntersecting);
     }).observe(buyControls);
   }
+  function showImage(src) {
+    document.querySelector(".prod-img > img").src = "assets/products/" + src;
+    document.querySelectorAll(".prod-thumb").forEach(function (item) {
+      var active = item.getAttribute("data-product-image") === src;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+  function pickScent(s) {
+    scent = s;
+    document.querySelectorAll("[data-scent]").forEach(function (item) {
+      var active = item.getAttribute("data-scent") === s.id;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.getElementById("scent-need").hidden = true;
+    showImage(s.image);
+  }
   if (galleryImages.length > 1) {
-    var mainImage = document.querySelector(".prod-img > img");
     document.querySelectorAll(".prod-thumb").forEach(function (button) {
       button.addEventListener("click", function () {
-        mainImage.src = "assets/products/" + button.getAttribute("data-product-image");
-        document.querySelectorAll(".prod-thumb").forEach(function (item) {
-          var active = item === button;
-          item.classList.toggle("active", active);
-          item.setAttribute("aria-pressed", active ? "true" : "false");
-        });
+        var src = button.getAttribute("data-product-image");
+        var hit = scents.filter(function (s) { return s.image === src; })[0];
+        // Tapping a scent's photo also chooses that scent
+        if (hit) pickScent(hit); else showImage(src);
       });
     });
   }
+  document.querySelectorAll("[data-scent]").forEach(function (button) {
+    button.addEventListener("click", function () { pickScent(S.scent(p, button.getAttribute("data-scent"))); });
+  });
+  if (scent) pickScent(scent);
   if (p.stock) {
     var q = document.getElementById("qty");
     document.getElementById("minus").addEventListener("click", function () { qty = Math.max(1, qty - 1); q.textContent = qty; });
     document.getElementById("plus").addEventListener("click", function () { qty = Math.min(20, qty + 1); q.textContent = qty; });
-    document.getElementById("add").addEventListener("click", function () { S.add(p.id, qty); window.Components.toast(T("toast.added")); });
+    document.getElementById("add").addEventListener("click", function () {
+      if (scents.length && !scent) {
+        var need = document.getElementById("scent-need");
+        need.textContent = T("prod.scent.need");
+        need.hidden = false;
+        need.parentNode.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+      S.add(p.id, qty, scent && scent.id);
+      window.Components.toast(T("toast.added") + (scent ? ": " + S.loc(scent, "name") : ""));
+    });
   }
 })();
 </script>

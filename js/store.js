@@ -11,6 +11,9 @@
     document.dispatchEvent(new CustomEvent("goofy:cart"));
   }
 
+  // One cart line per product, or per product + scent when the product has scents.
+  function key(i) { return i.scent ? i.id + "|" + i.scent : i.id; }
+
   var Store = {
     esc: function (s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -40,24 +43,31 @@
     },
     cart: function () {
       // Drop items whose product no longer exists.
-      return read().filter(function (i) { return Store.product(i.id); });
+      return read().filter(function (i) { return Store.product(i.id); }).map(function (i) { i.key = key(i); return i; });
     },
+    // The scent object of a product (scents are listed in products.js), or null.
+    scent: function (p, scentId) {
+      return ((p && p.scents) || []).filter(function (s) { return s.id === scentId; })[0] || null;
+    },
+    hasScents: function (p) { return !!(p && p.scents && p.scents.length); },
     count: function () {
       return Store.cart().reduce(function (n, i) { return n + i.qty; }, 0);
     },
-    add: function (id, qty) {
+    add: function (id, qty, scent) {
       var items = read();
-      var hit = items.filter(function (i) { return i.id === id; })[0];
-      if (hit) { hit.qty += qty || 1; } else { items.push({ id: id, qty: qty || 1 }); }
+      var item = { id: id, qty: qty || 1 };
+      if (scent) item.scent = scent;
+      var hit = items.filter(function (i) { return key(i) === key(item); })[0];
+      if (hit) { hit.qty += item.qty; } else { items.push(item); }
       write(items);
     },
-    setQty: function (id, qty) {
+    setQty: function (lineKey, qty) {
       var items = read();
-      items.forEach(function (i) { if (i.id === id) { i.qty = qty; } });
+      items.forEach(function (i) { if (key(i) === lineKey) { i.qty = qty; } });
       write(items.filter(function (i) { return i.qty > 0; }));
     },
-    remove: function (id) {
-      write(read().filter(function (i) { return i.id !== id; }));
+    remove: function (lineKey) {
+      write(read().filter(function (i) { return key(i) !== lineKey; }));
     },
     clear: function () { write([]); },
     total: function () {

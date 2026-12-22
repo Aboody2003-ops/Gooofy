@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261222-0205">
-<script src="js/config.js?v=20261222-0205"></script>
-<script src="js/i18n.js?v=20261222-0205"></script>
+<link rel="stylesheet" href="css/style.css?v=20261222-0240">
+<script src="js/config.js?v=20261222-0240"></script>
+<script src="js/i18n.js?v=20261222-0240"></script>
 </head>
 <body data-page="cart" data-title="t.cart">
 <div id="site-header"></div>
@@ -27,10 +27,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20261222-0205"></script>
-<script src="js/store.js?v=20261222-0205"></script>
-<script src="js/art.js?v=20261222-0205"></script>
-<script src="js/components.js?v=20261222-0205"></script>
+<script src="js/products.js?v=20261222-0240"></script>
+<script src="js/store.js?v=20261222-0240"></script>
+<script src="js/art.js?v=20261222-0240"></script>
+<script src="js/components.js?v=20261222-0240"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
@@ -47,15 +47,19 @@
 
     var rows = items.map(function (i) {
       var p = S.product(i.id);
+      var sc = S.scent(p, i.scent), noScent = S.hasScents(p) && !sc;
       var pname = S.loc(p, "name");
+      var label = pname + (sc ? " - " + S.loc(sc, "name") : "");
       var line = p.price == null ? T("price.request") : S.price(p.price * i.qty);
-      return '<div class="cart-row" data-id="' + S.esc(p.id) + '">' +
-        '<div class="thumb">' + S.photo(p) + '</div>' +
-        '<div class="info"><a href="product.html?id=' + encodeURIComponent(p.id) + '"><b>' + S.esc(pname) + '</b></a>' +
+      return '<div class="cart-row" data-id="' + S.esc(i.key) + '">' +
+        '<div class="thumb">' + S.photo(sc ? { image: sc.image, name: label } : p) + '</div>' +
+        '<div class="info"><a href="product.html?id=' + encodeURIComponent(p.id) + (sc ? "&amp;scent=" + encodeURIComponent(sc.id) : "") + '"><b>' + S.esc(pname) + '</b></a>' +
           '<div class="muted" style="font-size:.9rem">' + S.esc([p.brand, S.loc(p, "size")].filter(Boolean).join(" · ")) + '</div>' +
+          (sc ? '<div style="font-size:.9rem;font-weight:600">' + S.esc(T("scent.label", { s: S.loc(sc, "name") })) + '</div>' : "") +
+          (noScent ? '<div class="notice" role="status">' + S.esc(T("cart.scent.pick")) + '</div>' : "") +
           (p.stock ? "" : '<div class="notice" role="status">' + S.esc(T("cart.stock")) + '</div>') +
-          '<button type="button" class="linkbtn" data-remove="' + S.esc(p.id) + '">' + S.esc(T("cart.remove")) + '</button></div>' +
-        '<div class="qty"><button type="button" data-dec="' + S.esc(p.id) + '" aria-label="' + S.esc(T("cart.dec", { n: pname })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-inc="' + S.esc(p.id) + '" aria-label="' + S.esc(T("cart.inc", { n: pname })) + '"' + (p.stock ? "" : " disabled") + '>+</button></div>' +
+          '<button type="button" class="linkbtn" data-remove="' + S.esc(i.key) + '">' + S.esc(T("cart.remove")) + '</button></div>' +
+        '<div class="qty"><button type="button" data-dec="' + S.esc(i.key) + '" aria-label="' + S.esc(T("cart.dec", { n: label })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-inc="' + S.esc(i.key) + '" aria-label="' + S.esc(T("cart.inc", { n: label })) + '"' + (p.stock ? "" : " disabled") + '>+</button></div>' +
         '<b style="min-width:110px;text-align:end">' + S.esc(line) + '</b></div>';
     }).join("");
 
@@ -90,13 +94,15 @@
     var note = document.getElementById("o-note").value.trim();
     var err = document.getElementById("o-err");
     if (S.cart().some(function (i) { var p = S.product(i.id); return !p || !p.stock; })) { err.textContent = T("cart.err.stock"); return; }
+    if (S.cart().some(function (i) { var p = S.product(i.id); return S.hasScents(p) && !S.scent(p, i.scent); })) { err.textContent = T("cart.err.scent"); return; }
     if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
     err.textContent = "";
 
     var t = S.total();
     var lines = S.cart().map(function (i) {
       var p = S.product(i.id);
-      return i.qty + " x " + S.loc(p, "name") + (p.size ? " (" + S.loc(p, "size") + ")" : "") + " - " + (p.price == null ? T("msg.onreq") : S.price(p.price * i.qty));
+      var sc = S.scent(p, i.scent);
+      return i.qty + " x " + S.loc(p, "name") + (sc ? " - " + T("scent.label", { s: S.loc(sc, "name") }) : "") + (p.size ? " (" + S.loc(p, "size") + ")" : "") + " - " + (p.price == null ? T("msg.onreq") : S.price(p.price * i.qty));
     });
     var msg = T("msg.order") + "\n\n" + lines.join("\n") + "\n\n" + T("msg.total") + S.price(t.sum) + (t.unknown ? T("msg.plus") : "") +
       "\n" + (name ? "\n" + T("msg.name") + name : "") + (phone ? "\n" + T("msg.phone") + phone : "") + (addr ? "\n" + T("msg.addr") + addr : "") + (note ? "\n" + T("msg.notes") + note : "");
@@ -106,8 +112,8 @@
   root.addEventListener("click", function (e) {
     var t = e.target;
     var id;
-    if ((id = t.getAttribute("data-inc"))) { var a = S.cart().filter(function (i) { return i.id === id; })[0]; if (a && S.product(id).stock) S.setQty(id, Math.min(20, a.qty + 1)); }
-    else if ((id = t.getAttribute("data-dec"))) { var b = S.cart().filter(function (i) { return i.id === id; })[0]; if (b) S.setQty(id, b.qty - 1); }
+    if ((id = t.getAttribute("data-inc"))) { var a = S.cart().filter(function (i) { return i.key === id; })[0]; if (a && S.product(a.id).stock) S.setQty(id, Math.min(20, a.qty + 1)); }
+    else if ((id = t.getAttribute("data-dec"))) { var b = S.cart().filter(function (i) { return i.key === id; })[0]; if (b) S.setQty(id, b.qty - 1); }
     else if ((id = t.getAttribute("data-remove"))) { S.remove(id); }
     else if (t.hasAttribute("data-clear")) { if (window.confirm(T("cart.clear.confirm"))) S.clear(); }
     else return;
