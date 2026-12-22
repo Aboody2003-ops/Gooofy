@@ -105,13 +105,14 @@
         '<article class="card">' +
           '<div class="card-media"><a class="card-img" href="' + link + '">' + S.photo(p) + '</a>' +
             '<button type="button" class="card-fav' + (saved ? ' is-active' : '') + '" data-fav="' + S.esc(p.id) + '" aria-label="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" title="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></button>' +
-            (p.stock ? '<button type="button" class="add" data-add="' + S.esc(p.id) + '" aria-label="' + S.esc(T("card.add")) + '" title="' + S.esc(T("card.add")) + '"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') +
+            // Products with scents open the product page, so the visitor picks a scent first
+            (p.stock ? (S.hasScents(p) ? '<a class="add" href="' + link + '" aria-label="' + S.esc(T("card.scent")) + '" title="' + S.esc(T("card.scent")) + '">' : '<button type="button" class="add" data-add="' + S.esc(p.id) + '" aria-label="' + S.esc(T("card.add")) + '" title="' + S.esc(T("card.add")) + '">') + '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' + (S.hasScents(p) ? '</a>' : '</button>') : '') +
           '</div>' +
           '<span class="card-brand">' + S.esc(p.brand || "") + '</span>' +
           '<a class="card-name" href="' + link + '">' + S.esc(S.loc(p, "name")) + '</a>' +
           // Stars show only once a product has real reviews (add rating: 4.8, reviews: 12 in products.js)
           (p.rating ? '<div class="card-rating" aria-label="' + S.esc(p.rating + " / 5") + '"><span aria-hidden="true">★</span> ' + S.esc(String(p.rating)) + (p.reviews ? ' <small>(' + S.esc(String(p.reviews)) + ')</small>' : '') + '</div>' : '') +
-          (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size")) + '</span>' : '') +
+          (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size") + (S.hasScents(p) ? " · " + T("scents.count", { n: p.scents.length }) : "")) + '</span>' : '') +
           '<div class="card-foot"><span class="price ' + (p.price == null ? "ask" : "has") + '">' + S.esc(S.price(p.price)) + '</span>' +
             (!p.stock ? '<span class="oos">' + S.esc(T("card.oos")) + '</span>' : '') +
           '</div>' +

@@ -453,6 +453,11 @@ body[data-page="cart"] .cart-float { display: none; }
 .product-variants { display: grid; gap: 8px; }
 .variant-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .variant-option { border: 1px solid var(--line, #d9e3e8); border-radius: 999px; padding: 7px 13px; color: inherit; text-decoration: none; }
+button.variant-option { background: none; font: inherit; cursor: pointer; }
+.variant-option:hover { border-color: var(--teal, #24776f); }
+.scent-options .variant-option { min-height: 44px; padding: 7px 16px; }
+.scent-need { margin: 0; color: #b3261e; font-weight: 600; font-size: .95rem; }
+.scent-need[hidden] { display: none; }
 .variant-option.active { border-color: var(--teal, #24776f); background: var(--teal, #24776f); color: #fff; }
 
 /* Product page gallery and details */
