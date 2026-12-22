@@ -142,6 +142,7 @@
     "hs6.h": ["Picked by vets", "اختيار الأطباء"],
     "hs6.p": ["Food, healthcare and grooming products chosen by our veterinarians.", "أغذية ومنتجات رعاية وعناية اختارها أطباؤنا البيطريون."],
     "hs6.btn": ["Shop all brands", "تسوق كل الماركات"],
+    "card.best": ["Best seller", "الأكثر مبيعًا"],
     "home.best": ["Best sellers", "الأكثر مبيعًا"],
     "home.new": ["Just arrived", "وصل حديثًا"],
     "home.tick": ["Flea and tick protection", "الحماية من البراغيث والقراد"],

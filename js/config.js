@@ -15,7 +15,9 @@ window.GOOFY = {
   // WhatsApp number in international format, digits only, no + or spaces.
   // Example: "201001234567". Orders are sent to this number.
   whatsapp: "201551914463",
-  // Home page "Best sellers" strip: product ids, in the order they should appear.
+  // Best sellers: product ids, in the order they should appear in the home page strip.
+  // These products also get the orange "Best seller" badge on every page, and
+  // show up when someone searches for "best seller".
   // Replace these with your real top sellers (ids are in js/products.js).
   bestSellers: ["royal-canin-cat-hairball", "virbac-effitix-10-20", "zoetis-simparica-trio-22-44lb", "bravecto-1000", "virbac-dog-adult-large-medium", "royal-canin-cat-digestive", "zoetis-revolution-cat", "forvet-deverm", "vetplus-synoquin-medium"],
 

@@ -135,7 +135,7 @@
       if (cat && p.cat !== cat) return false;
       if (brandSel.value && p.brand !== brandSel.value) return false;
       if (term) {
-        var hay = [p.name, p.nameAr, p.brand, p.desc, p.descAr, S.catName(p.pet, p.cat)].join(" ").toLowerCase();
+        var hay = [p.name, p.nameAr, p.brand, p.desc, p.descAr, S.catName(p.pet, p.cat), S.isBest(p) ? S.bestWords : ""].join(" ").toLowerCase();
         if (hay.indexOf(term) === -1) return false;
       }
       return true;

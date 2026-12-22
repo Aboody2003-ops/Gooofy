@@ -38,6 +38,10 @@
       var hit = list.filter(function (c) { return c.slug === slug; })[0];
       return hit ? I18N.loc(hit, "name") : slug;
     },
+    // Best sellers are the ids listed in js/config.js (bestSellers).
+    isBest: function (p) { return (window.GOOFY.bestSellers || []).indexOf(p.id) !== -1; },
+    // Extra words the shop search accepts for a best seller, in English and Arabic spellings.
+    bestWords: "best seller best sellers best-seller best-sellers bestseller bestsellers الأكثر مبيعًا الأكثر مبيعا الاكثر مبيعا بيست سيلر",
     cart: function () {
       // Drop items whose product no longer exists.
       return read().filter(function (i) { return Store.product(i.id); });
