@@ -18,8 +18,22 @@ window.GOOFY = {
   // Best sellers: product ids, in the order they should appear in the home page strip.
   // These products also get the orange "Best seller" badge on every page, and
   // show up when someone searches for "best seller".
-  // Replace these with your real top sellers (ids are in js/products.js).
-  bestSellers: ["royal-canin-cat-hairball", "virbac-effitix-10-20", "zoetis-simparica-trio-22-44lb", "bravecto-1000", "virbac-dog-adult-large-medium", "royal-canin-cat-digestive", "zoetis-revolution-cat", "forvet-deverm", "vetplus-synoquin-medium"],
+  // Chosen by Abdallah on 22 Dec 2026 (ids are in js/products.js).
+  bestSellers: ["royal-canin-urinary-care-400g", "bravecto-1000", "royal-canin-urinary-so-2kg", "future-quinorin-spot-on-cat-1", "kiki-cat-lavender-5l", "zoetis-simparica-trio-22-44lb", "bestpet-adult-chicken-400g", "forvet-mento-fresh", "alpha-kittens-1kg", "mi-gato-jasmine-5l", "royal-canin-urinary-care-2kg", "kiki-cat-lavender-10l", "kiki-cat-baby-powder-5l", "kiki-cat-baby-powder-10l"],
+
+  // Home page "Flea and tick protection" strip: every flea and tick product, for dogs and cats.
+  // Out-of-stock products stay hidden here until they are back in stock.
+  fleaTick: ["bravecto-1000", "future-quinorin-spot-on-cat-1", "zoetis-simparica-trio-22-44lb", "zoetis-revolution-cat-1dose", "virbac-effitix-10-20", "omniguard-flea-tick-spray", "future-quinorin-plus-1", "future-quinorin-spot-on-medium-dogs-1", "future-quinorin-spray-both-1", "bravecto-500", "zoetis-revolution-cat", "omniguard-antiparasitic-wipes", "zoetis-simparica-trio-2-5-5kg", "virbac-effitix-4-10", "future-quinorin-shampoo-1", "zoetis-revolution-dog-20-40lb-1dose", "bravecto-250", "future-quinorin-spot-on-small-dogs-1", "omniguard-shampoo", "zoetis-simparica-trio-20-40kg", "virbac-effitix-20-40", "future-quinorin-spray-dogs-1", "zoetis-revolution-dog-40-85lb-1dose", "future-quinorin-spot-on-large-dogs-1", "omniguard-flea-tick-spray-250ml", "bravecto-1400", "virbac-effitix-40-60", "zoetis-revolution-dog-20-40lb", "future-quinorin-shampoo-2", "zoetis-revolution-dog-40-85lb", "ixir-dropers-cat", "ixir-dropers-dog"],
+
+  // Offers section on the home page.
+  // Launch offer card (25% off the first 10 home visits). Set to false once the 10 visits are booked.
+  visitOffer: true,
+  // Product offers: one line per product, with its id and the new lower price in EGP. Example:
+  //   { id: "forvet-mento-fresh", price: 150 },
+  // The site then shows the old price crossed out and uses the new price everywhere, including the
+  // cart and the WhatsApp order. Delete the line to end the offer.
+  offers: [
+  ],
 
   // Social pages shown as icons in the footer. Paste the full link, e.g. "https://facebook.com/yourpage".
   // Leave "" to hide that icon.

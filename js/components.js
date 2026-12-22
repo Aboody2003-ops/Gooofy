@@ -114,6 +114,7 @@
           (p.rating ? '<div class="card-rating" aria-label="' + S.esc(p.rating + " / 5") + '"><span aria-hidden="true">★</span> ' + S.esc(String(p.rating)) + (p.reviews ? ' <small>(' + S.esc(String(p.reviews)) + ')</small>' : '') + '</div>' : '') +
           (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size")) + '</span>' : '') +
           '<div class="card-foot"><span class="price ' + (p.price == null ? "ask" : "has") + '">' + S.esc(S.price(p.price)) + '</span>' +
+            S.wasPrice(p) +
             (!p.stock ? '<span class="oos">' + S.esc(T("card.oos")) + '</span>' : '') +
           '</div>' +
         '</article>';

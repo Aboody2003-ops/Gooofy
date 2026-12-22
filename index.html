@@ -102,8 +102,16 @@
   </section>
   <section class="section tint">
     <div class="wrap stack">
-      <div class="mq-head"><h2 data-i18n="home.new">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-new" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-new" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-      <div class="mq" id="mq-new"></div>
+      <div class="mq-head"><h2 data-i18n="home.offers">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-offers" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-offers" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="offer-visit" id="offer-visit" hidden>
+        <div class="offer-pct"><b data-i18n="hs5.pct">25%</b><span data-i18n="hs5.off">OFF</span></div>
+        <div class="offer-text">
+          <h3 data-i18n="offer.visit.h">Home vet visits</h3>
+          <p data-i18n="offer.visit.p">25% off our first 10 home visits. Limited slots available.</p>
+        </div>
+        <a class="btn visit" href="book.html" data-i18n="hs5.btn">Book yours now</a>
+      </div>
+      <div class="mq" id="mq-offers"></div>
     </div>
   </section>
   <section class="section">
@@ -193,17 +201,13 @@
   }
   var best = byIds(G.bestSellers || []);
   strip("mq-best", best.length ? best : PL.slice(0, 8));
-  var tickIds = ["bravecto-1000", "virbac-effitix-10-20", "zoetis-simparica-trio-22-44lb", "zoetis-revolution-cat", "future-quinorin-spot-on-cat-1", "future-quinorin-spot-on-medium-dogs-1", "future-quinorin-spray-both-1", "zoetis-revolution-dog-20-40lb"];
-  // Skip products already shown in Best sellers so the two rows don't repeat
-  var bestShown = (best.length ? best : PL.slice(0, 8)).map(function (p) { return p.id; });
-  var tick = byIds(tickIds), tickFresh = tick.filter(function (p) { return bestShown.indexOf(p.id) === -1; });
-  strip("mq-tick", tickFresh.length >= 3 ? tickFresh : tick);
-  // Newest products (the last ones added), one card per photo
-  var seen = {}, fresh = [];
-  for (var i = PL.length - 1; i >= 0 && fresh.length < 10; i--) {
-    if (!seen[PL[i].image]) { seen[PL[i].image] = 1; fresh.push(PL[i]); }
-  }
-  strip("mq-new", fresh);
+  strip("mq-tick", byIds(G.fleaTick || []));
+  // Offers: the home visit card and the product offers, both set in js/config.js
+  var offers = byIds((G.offers || []).map(function (o) { return o.id; })).filter(function (p) { return p.was; });
+  var offersRow = document.getElementById("mq-offers");
+  document.getElementById("offer-visit").hidden = !G.visitOffer;
+  if (offers.length || !G.visitOffer) strip("mq-offers", offers);
+  else { offersRow.hidden = true; offersRow.closest("section").querySelector(".mq-controls").hidden = true; }
 })();
 
 // Hero carousel: swipe and dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
