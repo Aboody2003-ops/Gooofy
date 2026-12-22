@@ -941,3 +941,5 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
 /* Launch offer slide: sunny yellow card, red "Limited slots" label (red = urgency, only here) */
 .hs-5 .hd-maroon { background: #F7C25C; color: var(--ink); }
 .hs-5 .hd-pill { background: #CC1F10; color: #fff; margin-bottom: 6px; }
+.hs-5 .btn.visit { background: var(--teal-logo); border-color: var(--teal-logo); --edge: var(--teal-d); }
+.hs-5 .btn.visit:hover { background: var(--teal); border-color: var(--teal); }
