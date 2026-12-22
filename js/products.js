@@ -43,6 +43,145 @@ window.GOOFY_CATEGORIES = {
   ]
 };
 
+/* Healthcare groups: the filter buttons under the "Healthcare" title in the shop.
+   "items" is the list of product ids in each group. A product can be in more than one
+   group (example: a flea shampoo is in "Flea & tick" and in "Medicated shampoo").
+   When you add a new Healthcare product, add its id here too. If you forget, it still
+   shows under "All". A group with no products for dogs (or cats) hides itself. */
+window.GOOFY_GROUPS = {
+  "supplements": [
+    { slug: "flea-tick", name: "Flea & tick", nameAr: "البراغيث والقراد", items: [
+      "bravecto-250",
+      "bravecto-500",
+      "bravecto-1000",
+      "bravecto-1400",
+      "virbac-effitix-4-10",
+      "virbac-effitix-10-20",
+      "virbac-effitix-20-40",
+      "virbac-effitix-40-60",
+      "zoetis-simparica-trio-2-5-5kg",
+      "zoetis-simparica-trio-22-44lb",
+      "zoetis-simparica-trio-20-40kg",
+      "zoetis-revolution-dog-20-40lb-1dose",
+      "zoetis-revolution-dog-20-40lb",
+      "zoetis-revolution-dog-40-85lb-1dose",
+      "zoetis-revolution-dog-40-85lb",
+      "zoetis-revolution-cat-1dose",
+      "zoetis-revolution-cat",
+      "ixir-dropers-cat",
+      "ixir-dropers-dog",
+      "future-quinorin-plus-1",
+      "future-quinorin-spot-on-cat-1",
+      "future-quinorin-spot-on-small-dogs-1",
+      "future-quinorin-spot-on-medium-dogs-1",
+      "future-quinorin-spot-on-large-dogs-1",
+      "future-quinorin-spray-both-1",
+      "future-quinorin-spray-dogs-1",
+      "future-quinorin-shampoo-1",
+      "future-quinorin-shampoo-2",
+      "omniguard-shampoo",
+      "omniguard-flea-tick-spray",
+      "omniguard-flea-tick-spray-250ml",
+      "omniguard-antiparasitic-wipes"
+    ] },
+    { slug: "dewormers", name: "Dewormers", nameAr: "أدوية الديدان", items: [
+      "forvet-deverm",
+      "forvet-deverm-cat",
+      "future-verm-nill-1",
+      "zoetis-simparica-trio-2-5-5kg",
+      "zoetis-simparica-trio-22-44lb",
+      "zoetis-simparica-trio-20-40kg",
+      "zoetis-revolution-cat-1dose",
+      "zoetis-revolution-cat"
+    ] },
+    { slug: "joints", name: "Joint health", nameAr: "صحة المفاصل", items: [
+      "vetplus-synoquin-small",
+      "vetplus-synoquin-medium",
+      "vetplus-synoquin-large",
+      "enjoynt",
+      "vetexpert-arthrovet-complex"
+    ] },
+    { slug: "calcium", name: "Calcium & bones", nameAr: "الكالسيوم والعظام", items: [
+      "calciron-p",
+      "calciron-t",
+      "calfos-pet"
+    ] },
+    { slug: "vitamins", name: "Vitamins & immunity", nameAr: "الفيتامينات والمناعة", items: [
+      "vetexpert-vetaminex",
+      "forvet-vetoplex",
+      "forvet-megamune",
+      "caninua-multivitamin-liquid",
+      "primigo-az-feline",
+      "primigo-az-canine",
+      "primigo-boost-feline",
+      "primigo-boost-canine",
+      "livisto-promovit-pet",
+      "pti-immunomax-cat"
+    ] },
+    { slug: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", items: [
+      "vetplus-coatex",
+      "forvet-omega-forte",
+      "future-salmon-plus-1",
+      "future-salmon-plus-2",
+      "virbac-cortavance",
+      "forvet-hydraven",
+      "vetexpert-hot-spot-spray",
+      "future-ring-go-spray-1"
+    ] },
+    { slug: "shampoo", name: "Medicated shampoo", nameAr: "شامبو علاجي", items: [
+      "vetexpert-specialist-shampoo",
+      "virbac-pyoderm",
+      "virbac-sebolytic",
+      "virbac-allermyl",
+      "future-ring-go-shampoo-1",
+      "future-ring-go-shampoo-2",
+      "cova-shampoo-antifungal",
+      "future-quinorin-shampoo-1",
+      "future-quinorin-shampoo-2",
+      "omniguard-shampoo"
+    ] },
+    { slug: "ears", name: "Ear care", nameAr: "العناية بالأذن", items: [
+      "virbac-easotic",
+      "forvet-aura-cure",
+      "future-sipocort-1",
+      "future-otodex-1",
+      "omniguard-ear-mite-drops",
+      "otox-ear-drops"
+    ] },
+    { slug: "wounds", name: "Wound care", nameAr: "العناية بالجروح", items: [
+      "forvet-healer",
+      "forvet-vetadine",
+      "future-alpha-derm-spray-1",
+      "future-alpha-derm-plus-plus-1"
+    ] },
+    { slug: "digestion", name: "Digestion", nameAr: "الهضم", items: [
+      "vetplus-promax-medium",
+      "vetplus-promax-large",
+      "vetexpert-bioprotect",
+      "forvet-diagen",
+      "vitara-anti-diarrheal",
+      "forvet-prozyme",
+      "future-ultra-biotic-1",
+      "future-ultra-biotic-2",
+      "forvet-slider"
+    ] },
+    { slug: "liver-kidney", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك البولية", items: [
+      "vetplus-samylin-small",
+      "vetplus-samylin-medium",
+      "vetplus-samylin-large",
+      "vetexpert-hepatiale-forte",
+      "future-multi-plus-1",
+      "vetplus-renate",
+      "vetexpert-renalvet",
+      "vetplus-cystaid"
+    ] },
+    { slug: "blood-parasites", name: "Blood parasites", nameAr: "طفيليات الدم", items: [
+      "future-sipotal-syp-1",
+      "future-sipotal-tablets-1"
+    ] }
+  ]
+};
+
 window.GOOFY_PRODUCTS = [
   { id: "vetplus-synoquin-small", pet: "dogs", cat: "supplements", name: "Synoquin Small Breed Tablets", nameAr: "Synoquin أقراص للكلاب الصغيرة", brand: "VetPlus", price: 1550, size: "", sizeAr: "", desc: "Synoquin Small Breed is a daily joint supplement from VetPlus, made for small dogs under 10 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات الصغيرة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب الصغيرة أقل من 10 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for small-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب الصغيرة.", image: "vetplus-synoquin-small.jpg", stock: true, vetReview: true, sample: false },
   { id: "vetplus-synoquin-medium", pet: "dogs", cat: "supplements", name: "Synoquin Medium Breed Tablets", nameAr: "Synoquin أقراص للكلاب المتوسطة", brand: "VetPlus", price: 1650, size: "", sizeAr: "", desc: "Synoquin Medium Breed is a daily joint supplement from VetPlus, made for medium dogs of 10 to 25 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات المتوسطة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب المتوسطة من 10 إلى 25 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for medium-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب المتوسطة.", image: "vetplus-synoquin-medium.jpg", stock: true, vetReview: true, sample: false },
