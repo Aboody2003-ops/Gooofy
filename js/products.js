@@ -663,8 +663,8 @@ window.GOOFY_BRAND_LOGOS = {
   "Purina": "purina.png",
   "Procat": "procat.png",
   "Kiki Cat": "kiki-cat.avif",
-  "Wanpy": "wanpy.png",
-  "Alpha": "alpha.png",
+  "Wanpy": "wanpy.svg",
+  "Alpha": "alpha.svg",
 };
 
 /* Small icons used on category tiles (stroke icons, no files needed). */
