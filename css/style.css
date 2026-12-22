@@ -799,6 +799,12 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .btn
 .foot-legal-links a:hover { color: var(--butter); }
 .foot-note { margin: 0; color: #86A09B; font-size: .8rem; }
 @media (max-width: 640px) { .foot-legal { flex-direction: column; } }
+/* Phones: keep "We accept" and both payment badges on one line, Arabic included (Abdallah, 22 Dec) */
+@media (max-width: 480px) {
+  .foot-pay { flex-wrap: nowrap; gap: clamp(5px, 2vw, 8px); }
+  .foot-pay-label { margin-inline-end: 0; font-size: clamp(.72rem, 3.5vw, .9rem); white-space: nowrap; }
+  .foot-pay .pay-badge { padding-inline: clamp(6px, 2.3vw, 10px); font-size: clamp(.7rem, 3.4vw, .85rem); white-space: nowrap; }
+}
 .foot-col .foot-brand { color: var(--butter); }
 @media (max-width: 640px) {
   .foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-top: 40px; }
