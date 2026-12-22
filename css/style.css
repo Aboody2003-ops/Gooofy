@@ -790,7 +790,7 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .btn
 
 /* Footer: socials, payment methods, legal bar (20 Dec) */
 .foot-tag { display: none; }
-.foot-socials { display: flex; gap: 10px; margin-top: 6px; }
+.foot-socials { display: flex; gap: 10px; margin: 2px 0 6px; }
 .foot-social { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #3C5E59; color: #D5E4E0; display: flex; align-items: center; justify-content: center; transition: background-color .15s, color .15s, border-color .15s; }
 .foot-social:hover { background: var(--butter); border-color: var(--butter); color: var(--ink); }
 .foot-col span { color: #D5E4E0; }
@@ -804,6 +804,12 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .btn
 .foot-legal-links a:hover { color: var(--butter); }
 .foot-note { margin: 0; color: #86A09B; font-size: .8rem; }
 @media (max-width: 640px) { .foot-legal { flex-direction: column; } }
+/* Phones: keep "We accept" and both payment badges on one line, Arabic included (Abdallah, 22 Dec) */
+@media (max-width: 480px) {
+  .foot-pay { flex-wrap: nowrap; gap: clamp(5px, 2vw, 8px); }
+  .foot-pay-label { margin-inline-end: 0; font-size: clamp(.72rem, 3.5vw, .9rem); white-space: nowrap; }
+  .foot-pay .pay-badge { padding-inline: clamp(6px, 2.3vw, 10px); font-size: clamp(.7rem, 3.4vw, .85rem); white-space: nowrap; }
+}
 .foot-col .foot-brand { color: var(--butter); }
 @media (max-width: 640px) {
   .foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-top: 40px; }

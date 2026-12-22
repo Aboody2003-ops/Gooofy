@@ -14,7 +14,6 @@
     }).join("");
   }
 
-  function waNum() { return S.waReady() ? S.num("+" + G.whatsapp) : S.esc(T("top.nonum")); }
   function hoursText() { return S.loc(G, "hours"); }
   var FAV_KEY = "goofy_favorites_v1";
   function favorites() {
@@ -71,13 +70,12 @@
       (G.instagram ? social(G.instagram, "ig", "Instagram") : "");
     return '' +
       '<footer class="site-footer" id="contact"><div class="wrap foot">' +
-        '<div class="foot-col wide"><a class="foot-logo" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="64" height="64"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></a>' +
-          '<div class="foot-socials" aria-label="' + e(T("foot.follow")) + '">' + socials + '</div></div>' +
+        '<div class="foot-col wide"><a class="foot-logo" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="64" height="64"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a><a href="policies.html#terms">' + e(T("foot.terms")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.contact")) + '</b>' +
-          '<a href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + T("top.wa", { n: waNum() }) + '</a>' +
+          '<div class="foot-socials" role="group" aria-label="' + e(T("foot.contact")) + '">' + socials + '</div>' +
           '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span>' +
           '<span>' + e(T("foot.area")) + '</span></div>' +
       '</div>' +
