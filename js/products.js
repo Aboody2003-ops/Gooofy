@@ -43,6 +43,320 @@ window.GOOFY_CATEGORIES = {
   ]
 };
 
+/* Groups: the filter buttons under the category title in the shop.
+     Dry food by type, wet food by flavour, litter by scent, Healthcare by what it is for.
+   "items" is the list of product ids in each group. A product can be in more than one
+   group (example: a flea shampoo is in "Flea & tick" and in "Medicated shampoo").
+   When you add a new product, add its id here too. If you forget, it still shows
+   under "All". A group with no products for dogs (or cats) hides itself. */
+window.GOOFY_GROUPS = {
+  "dry-food": [
+    { slug: "regular", name: "Regular food", nameAr: "طعام عادي", items: [
+      "virbac-cat-adult-sterilised-400g",
+      "virbac-cat-adult-sterilised-1-5kg",
+      "virbac-cat-adult-sterilised",
+      "virbac-cat-kitten-pre-neutered",
+      "virbac-cat-kitten-pre-neutered-1-5kg",
+      "virbac-dog-adult-large-medium",
+      "virbac-dog-adult-small-toy-1-5kg",
+      "virbac-dog-adult-small-toy",
+      "virbac-dog-baby-large-medium",
+      "royal-canin-cat-hairball",
+      "royal-canin-cat-dental",
+      "royal-canin-cat-hair-skin",
+      "alpha-adult-dogs-1kg",
+      "alpha-adult-dogs-4kg",
+      "alpha-adult-dogs-10kg",
+      "alpha-adult-dogs-20kg",
+      "alpha-adult-small-toy-1kg",
+      "alpha-adult-small-toy-4kg",
+      "alpha-cats-1kg",
+      "alpha-cats-4kg",
+      "alpha-cats-10kg",
+      "alpha-cats-20kg",
+      "alpha-kittens-1kg",
+      "alpha-puppies-1kg",
+      "alpha-puppies-4kg",
+      "alpha-puppies-10kg",
+      "alpha-puppies-20kg",
+      "royal-canin-hairball-2kg",
+      "royal-canin-mother-baby-400g",
+      "royal-canin-mother-baby-2kg",
+      "royal-canin-sensible-400g",
+      "royal-canin-sensible-2kg",
+      "royal-canin-sterilised-37-400g",
+      "royal-canin-sterilised-37-2kg"
+    ] },
+    { slug: "therapeutic", name: "Therapeutic food", nameAr: "طعام علاجي", items: [
+      "virbac-cat-kj-advanced-kidney-joint-400g",
+      "virbac-cat-kj-advanced-kidney-joint",
+      "virbac-cat-g-digestive",
+      "virbac-cat-w-weight-diabetes",
+      "virbac-cat-d-dermatology",
+      "virbac-cat-u-dissolution",
+      "virbac-cat-u-urinary-wib",
+      "virbac-dog-w-weight-diabetes",
+      "virbac-dog-k-kidney",
+      "virbac-dog-d-dermatology",
+      "virbac-dog-a-hypoallergy",
+      "virbac-dog-g-digestive-1-5kg",
+      "virbac-dog-g-digestive",
+      "royal-canin-cat-gastrointestinal",
+      "royal-canin-cat-hepatic",
+      "royal-canin-cat-renal",
+      "royal-canin-gastrointestinal-2kg",
+      "royal-canin-git-fibre-400g",
+      "royal-canin-git-fibre-2kg",
+      "royal-canin-urinary-so-2kg",
+      "royal-canin-cat-digestive",
+      "royal-canin-urinary-care-400g",
+      "royal-canin-urinary-care-2kg"
+    ] }
+  ],
+  "wet-food": [
+    { slug: "chicken", name: "Chicken", nameAr: "دجاج", items: [
+      "bestpet-adult-chicken-hairball",
+      "bestpet-kitten-chicken",
+      "bestpet-adult-chicken-400g",
+      "purina-felix-chicken-jelly",
+      "purina-felix-kitten-chicken",
+      "purina-friskies-junior-chicken",
+      "purina-friskies-chicken",
+      "procat-kitten-chicken",
+      "procat-adult-chicken-liver",
+      "wanpy-chicken-crab-85g",
+      "wanpy-chicken-shrimp-85g",
+      "wanpy-chicken-broth-50g",
+      "wanpy-chicken-stew-70g",
+      "royal-canin-renal-chicken-wet",
+      "royal-canin-sensitivity-chicken-rice-wet"
+    ] },
+    { slug: "beef", name: "Beef & veal", nameAr: "لحم بقري وعجل", items: [
+      "bestpet-adult-beef",
+      "bestpet-adult-veal",
+      "purina-felix-beef-jelly",
+      "purina-friskies-beef",
+      "procat-adult-beef-liver"
+    ] },
+    { slug: "salmon", name: "Salmon", nameAr: "سلمون", items: [
+      "bestpet-adult-salmon",
+      "bestpet-sterilised-salmon",
+      "purina-felix-salmon",
+      "purina-friskies-salmon",
+      "procat-adult-salmon"
+    ] },
+    { slug: "tuna", name: "Tuna", nameAr: "تونة", items: [
+      "bestpet-adult-tuna-anchovy",
+      "purina-felix-tuna",
+      "procat-kitten-tuna",
+      "wanpy-tuna-shrimp-stew-70g",
+      "wanpy-creamy-tuna-shrimp-14g",
+      "wanpy-creamy-tuna-shrimp-70g"
+    ] },
+    { slug: "seafood", name: "Other fish & seafood", nameAr: "أسماك ومأكولات بحرية أخرى", items: [
+      "purina-felix-meat-greens",
+      "procat-adult-cod-shrimps",
+      "wanpy-chicken-crab-85g",
+      "wanpy-chicken-shrimp-85g",
+      "wanpy-tuna-shrimp-stew-70g",
+      "wanpy-creamy-tuna-shrimp-14g",
+      "wanpy-creamy-tuna-shrimp-70g",
+      "royal-canin-renal-fish-wet"
+    ] },
+    { slug: "turkey-duck", name: "Turkey & duck", nameAr: "ديك رومي وبط", items: [
+      "bestpet-adult-turkey",
+      "purina-friskies-duck",
+      "purina-friskies-turkey",
+      "procat-adult-turkey-liver",
+      "procat-adult-duck"
+    ] },
+    { slug: "lamb", name: "Lamb", nameAr: "لحم ضأن", items: [
+      "bestpet-adult-lamb"
+    ] },
+    { slug: "therapeutic", name: "Therapeutic", nameAr: "طعام علاجي", items: [
+      "royal-canin-renal-chicken-wet",
+      "royal-canin-renal-fish-wet",
+      "royal-canin-satiety-wet",
+      "royal-canin-urinary-so-loaf",
+      "royal-canin-urinary-so-gravy",
+      "royal-canin-gastrointestinal-kitten-can",
+      "royal-canin-sensitivity-chicken-rice-wet",
+      "royal-canin-recovery-100g",
+      "royal-canin-digestive-wet",
+      "royal-canin-urinary-care-wet"
+    ] },
+    { slug: "special-care", name: "Special care", nameAr: "تغذية متخصصة", items: [
+      "royal-canin-hairball-wet",
+      "royal-canin-hair-skin-gravy",
+      "royal-canin-hair-skin-jelly",
+      "royal-canin-ultra-light-wet",
+      "royal-canin-kitten-gravy",
+      "royal-canin-kitten-jelly",
+      "royal-canin-persian-pouch-85g"
+    ] }
+  ],
+  "litter": [
+    { slug: "lavender", name: "Lavender", nameAr: "لافندر", items: [
+      "kiki-cat-lavender-5l",
+      "kiki-cat-lavender-10l",
+      "mi-gato-lavender-5l"
+    ] },
+    { slug: "baby-powder", name: "Baby powder", nameAr: "بودرة الأطفال", items: [
+      "kiki-cat-baby-powder-5l",
+      "kiki-cat-baby-powder-10l",
+      "mi-gato-baby-powder-5l"
+    ] },
+    { slug: "jasmine", name: "Jasmine", nameAr: "ياسمين", items: [
+      "mi-gato-jasmine-5l"
+    ] },
+    { slug: "mountain-fresh", name: "Mountain fresh", nameAr: "نسيم الجبل", items: [
+      "kiki-cat-mountain-fresh-5l",
+      "kiki-cat-mountain-fresh-10l"
+    ] },
+    { slug: "cleany", name: "Cleany", nameAr: "Cleany", items: [
+      "kiki-cat-cleany-5l",
+      "kiki-cat-cleany-10l"
+    ] },
+    { slug: "natura", name: "Natura (light scent)", nameAr: "Natura", items: [
+      "kiki-cat-natura-5l"
+    ] },
+    { slug: "charcoal", name: "Activated charcoal", nameAr: "الفحم النشط", items: [
+      "kiki-cat-activated-charcoal-5l"
+    ] }
+  ],
+  "supplements": [
+    { slug: "flea-tick", name: "Flea & tick", nameAr: "البراغيث والقراد", items: [
+      "bravecto-250",
+      "bravecto-500",
+      "bravecto-1000",
+      "bravecto-1400",
+      "virbac-effitix-4-10",
+      "virbac-effitix-10-20",
+      "virbac-effitix-20-40",
+      "virbac-effitix-40-60",
+      "zoetis-simparica-trio-2-5-5kg",
+      "zoetis-simparica-trio-22-44lb",
+      "zoetis-simparica-trio-20-40kg",
+      "zoetis-revolution-dog-20-40lb-1dose",
+      "zoetis-revolution-dog-20-40lb",
+      "zoetis-revolution-dog-40-85lb-1dose",
+      "zoetis-revolution-dog-40-85lb",
+      "zoetis-revolution-cat-1dose",
+      "zoetis-revolution-cat",
+      "ixir-dropers-cat",
+      "ixir-dropers-dog",
+      "future-quinorin-plus-1",
+      "future-quinorin-spot-on-cat-1",
+      "future-quinorin-spot-on-small-dogs-1",
+      "future-quinorin-spot-on-medium-dogs-1",
+      "future-quinorin-spot-on-large-dogs-1",
+      "future-quinorin-spray-both-1",
+      "future-quinorin-spray-dogs-1",
+      "future-quinorin-shampoo-1",
+      "future-quinorin-shampoo-2",
+      "omniguard-shampoo",
+      "omniguard-flea-tick-spray",
+      "omniguard-flea-tick-spray-250ml",
+      "omniguard-antiparasitic-wipes"
+    ] },
+    { slug: "dewormers", name: "Dewormers", nameAr: "أدوية الديدان", items: [
+      "forvet-deverm",
+      "forvet-deverm-cat",
+      "future-verm-nill-1",
+      "zoetis-simparica-trio-2-5-5kg",
+      "zoetis-simparica-trio-22-44lb",
+      "zoetis-simparica-trio-20-40kg",
+      "zoetis-revolution-cat-1dose",
+      "zoetis-revolution-cat"
+    ] },
+    { slug: "joints", name: "Joint health", nameAr: "صحة المفاصل", items: [
+      "vetplus-synoquin-small",
+      "vetplus-synoquin-medium",
+      "vetplus-synoquin-large",
+      "enjoynt",
+      "vetexpert-arthrovet-complex"
+    ] },
+    { slug: "calcium", name: "Calcium & bones", nameAr: "الكالسيوم والعظام", items: [
+      "calciron-p",
+      "calciron-t",
+      "calfos-pet"
+    ] },
+    { slug: "vitamins", name: "Vitamins & immunity", nameAr: "الفيتامينات والمناعة", items: [
+      "vetexpert-vetaminex",
+      "forvet-vetoplex",
+      "forvet-megamune",
+      "caninua-multivitamin-liquid",
+      "primigo-az-feline",
+      "primigo-az-canine",
+      "primigo-boost-feline",
+      "primigo-boost-canine",
+      "livisto-promovit-pet",
+      "pti-immunomax-cat"
+    ] },
+    { slug: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", items: [
+      "vetplus-coatex",
+      "forvet-omega-forte",
+      "future-salmon-plus-1",
+      "future-salmon-plus-2",
+      "virbac-cortavance",
+      "forvet-hydraven",
+      "vetexpert-hot-spot-spray",
+      "future-ring-go-spray-1"
+    ] },
+    { slug: "shampoo", name: "Medicated shampoo", nameAr: "شامبو علاجي", items: [
+      "vetexpert-specialist-shampoo",
+      "virbac-pyoderm",
+      "virbac-sebolytic",
+      "virbac-allermyl",
+      "future-ring-go-shampoo-1",
+      "future-ring-go-shampoo-2",
+      "cova-shampoo-antifungal",
+      "future-quinorin-shampoo-1",
+      "future-quinorin-shampoo-2",
+      "omniguard-shampoo"
+    ] },
+    { slug: "ears", name: "Ear care", nameAr: "العناية بالأذن", items: [
+      "virbac-easotic",
+      "forvet-aura-cure",
+      "future-sipocort-1",
+      "future-otodex-1",
+      "omniguard-ear-mite-drops",
+      "otox-ear-drops"
+    ] },
+    { slug: "wounds", name: "Wound care", nameAr: "العناية بالجروح", items: [
+      "forvet-healer",
+      "forvet-vetadine",
+      "future-alpha-derm-spray-1",
+      "future-alpha-derm-plus-plus-1"
+    ] },
+    { slug: "digestion", name: "Digestion", nameAr: "الهضم", items: [
+      "vetplus-promax-medium",
+      "vetplus-promax-large",
+      "vetexpert-bioprotect",
+      "forvet-diagen",
+      "vitara-anti-diarrheal",
+      "forvet-prozyme",
+      "future-ultra-biotic-1",
+      "future-ultra-biotic-2",
+      "forvet-slider"
+    ] },
+    { slug: "liver-kidney", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك البولية", items: [
+      "vetplus-samylin-small",
+      "vetplus-samylin-medium",
+      "vetplus-samylin-large",
+      "vetexpert-hepatiale-forte",
+      "future-multi-plus-1",
+      "vetplus-renate",
+      "vetexpert-renalvet",
+      "vetplus-cystaid"
+    ] },
+    { slug: "blood-parasites", name: "Blood parasites", nameAr: "طفيليات الدم", items: [
+      "future-sipotal-syp-1",
+      "future-sipotal-tablets-1"
+    ] }
+  ]
+};
+
 window.GOOFY_PRODUCTS = [
   { id: "vetplus-synoquin-small", pet: "dogs", cat: "supplements", name: "Synoquin Small Breed Tablets", nameAr: "Synoquin أقراص للكلاب الصغيرة", brand: "VetPlus", price: 1550, size: "", sizeAr: "", desc: "Synoquin Small Breed is a daily joint supplement from VetPlus, made for small dogs under 10 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات الصغيرة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب الصغيرة أقل من 10 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for small-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب الصغيرة.", image: "vetplus-synoquin-small.jpg", stock: true, vetReview: true, sample: false },
   { id: "vetplus-synoquin-medium", pet: "dogs", cat: "supplements", name: "Synoquin Medium Breed Tablets", nameAr: "Synoquin أقراص للكلاب المتوسطة", brand: "VetPlus", price: 1650, size: "", sizeAr: "", desc: "Synoquin Medium Breed is a daily joint supplement from VetPlus, made for medium dogs of 10 to 25 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات المتوسطة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب المتوسطة من 10 إلى 25 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for medium-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب المتوسطة.", image: "vetplus-synoquin-medium.jpg", stock: true, vetReview: true, sample: false },
@@ -153,10 +467,10 @@ window.GOOFY_PRODUCTS = [
   {"id":"future-sipotal-syp-1","pet":"both","cat":"supplements","name":"Sipotal SYP","brand":"Future","price":275,"size":"50 ml","desc":"Sipotal Oral Solution from Future is a veterinary medicine for dogs and cats, labelled for vet use only. It is used for blood parasite infections, such as those spread by ticks, which need a vet diagnosis with a blood test. The liquid format is easier to dose for cats and small dogs. The dose, how long to give it and the precautions are in the pack leaflet and must be set by your vet. Do not give it without a prescription.","descAr":"Sipotal محلول بالفم من Future دواء بيطري للكلاب والقطط، ومكتوب عليه للاستخدام البيطري فقط. يُستخدم لعدوى طفيليات الدم، مثل التي ينقلها القراد، وهي تحتاج إلى تشخيص بيطري بتحليل دم. شكل السائل أسهل في الجرعة للقطط والكلاب الصغيرة. الجرعة ومدة العلاج والاحتياطات موجودة في النشرة ويجب أن يحددها الطبيب البيطري. لا يُعطى بدون وصفة طبية.","hl":["Blood parasite treatment", "Vet use only", "Oral liquid"],"hlAr":["علاج طفيليات الدم", "للاستخدام البيطري فقط", "سائل بالفم"],"image":"future-sipotal-syp.jpg","stock":true,"vetReview":true,"sample":false},
   {"id":"future-sipotal-tablets-1","pet":"both","cat":"supplements","name":"Sipotal Tablet","brand":"Future","price":350,"size":"30 tablets","desc":"Sipotal Tablets from Future is a veterinary medicine for dogs and cats, labelled for vet use only. It is used for blood parasite infections, such as those spread by ticks, which need a vet diagnosis with a blood test. The tablet format (30 tablets) suits larger dogs. The dose, how long to give it and the precautions are in the pack leaflet and must be set by your vet. Do not give it without a prescription.","descAr":"Sipotal أقراص من Future دواء بيطري للكلاب والقطط، ومكتوب عليه للاستخدام البيطري فقط. يُستخدم لعدوى طفيليات الدم، مثل التي ينقلها القراد، وهي تحتاج إلى تشخيص بيطري بتحليل دم. شكل الأقراص (30 قرصًا) يناسب الكلاب الأكبر. الجرعة ومدة العلاج والاحتياطات موجودة في النشرة ويجب أن يحددها الطبيب البيطري. لا يُعطى بدون وصفة طبية.","hl":["Blood parasite treatment", "Vet use only", "Tablet format"],"hlAr":["علاج طفيليات الدم", "للاستخدام البيطري فقط", "على هيئة أقراص"],"image":"future-sipotal-tablets.jpg","stock":true,"vetReview":true,"sample":false},
   {"id":"future-sipocort-1","pet":"dogs","cat":"supplements","name":"Sipocort Ear Drops","brand":"Future","price":160,"size":"15 ml","desc":"Sipocort from Future is an ear solution for dogs. The pack describes a fast-acting formula that removes wax and debris and relieves scratching, with anti-inflammatory, antibacterial and antifungal action. It is listed for ear infections (otitis) of bacterial and fungal origin and allergic otitis. Clean the ear canal first, then apply as directed by your vet. Your vet must check the ear before use, as some ear drops must not be used if the eardrum is damaged.","descAr":"Sipocort من Future محلول للأذن للكلاب. العبوة تصفه بتركيبة سريعة المفعول تزيل الشمع والأوساخ وتخفف الحك، مع تأثير مضاد للالتهاب والبكتيريا والفطريات. مذكور لالتهابات الأذن البكتيرية والفطرية والتهاب الأذن التحسسي. نظف قناة الأذن أولًا ثم استخدمه حسب توجيهات الطبيب. يجب أن يكشف الطبيب البيطري على الأذن قبل الاستخدام، لأن بعض قطرات الأذن لا تُستخدم إذا كانت الطبلة متضررة.","hl":["Anti-inflammatory", "Antibacterial + antifungal", "Relieves scratching"],"hlAr":["مضاد للالتهاب", "مضاد للبكتيريا والفطريات", "يخفف الحك"],"image":"future-sipocort.jpg","stock":true,"vetReview":true,"sample":false},
-  {"id":"future-otodex-1","pet":"dogs","cat":"supplements","name":"Otodex Ear Solution","brand":"Future","price":125,"size":"15 ml","desc":"Otodex from Future is an ear solution for dogs and cats. The pack describes a fast-acting formula that softens wax, removes dirt and debris, relieves scratching and kills ear mites, and lists it for parasitic and bacterial ear infections and mixed otitis. It combines several active ingredients, including an anti-parasitic, an antibiotic and an anti-inflammatory, so it is a medicine, not a cleaner. Shake well before use. Use only under veterinary guidance after your vet has examined the ear.","descAr":"Otodex من Future محلول للأذن للكلاب والقطط. العبوة تصفه بتركيبة سريعة المفعول تلين الشمع وتزيل الأوساخ وتخفف الحك وتقتل حلم الأذن، وتذكره لالتهابات الأذن الطفيلية والبكتيرية والمختلطة. يجمع عدة مواد فعالة منها مضاد للطفيليات ومضاد حيوي ومضاد للالتهاب، فهو دواء وليس منظفًا. رج جيدًا قبل الاستخدام. يُستخدم فقط بإرشاد الطبيب البيطري بعد الكشف على الأذن.","hl":["Kills ear mites", "Softens wax", "Relieves scratching"],"hlAr":["يقتل حلم الأذن", "يلين الشمع", "يخفف الحك"],"image":"future-otodex.jpg","stock":true,"vetReview":true,"sample":false},
-  {"id":"future-ring-go-spray-1","pet":"dogs","cat":"supplements","name":"Ring Go Spray","brand":"Future","price":280,"size":"100 ml","desc":"Ring Go Spray from Future is a broad-spectrum antifungal skin spray for dogs and cats. The pack describes a topical keratolytic, antifungal and anti-inflammatory formula: it loosens scales and crusts, fights fungal skin infections such as ringworm, and calms irritation. The spray lets you treat patches without touching them, which also helps protect you, as ringworm can pass to people. Fungal infections need a vet diagnosis; use as your vet directs and wash your hands after use.","descAr":"Ring Go Spray من Future بخاخ جلدي مضاد للفطريات واسع المدى للكلاب والقطط. العبوة تصفه بتركيبة موضعية مقشرة ومضادة للفطريات ومضادة للالتهاب: يفكك القشور، ويحارب الالتهابات الفطرية في الجلد مثل القراع، ويهدئ التهيج. البخاخ يسمح بعلاج البقع بدون لمسها، وهذا يحميك أيضًا لأن القراع يمكن أن ينتقل للإنسان. الالتهابات الفطرية تحتاج إلى تشخيص بيطري؛ يُستخدم حسب توجيهات الطبيب واغسل يديك بعد الاستخدام.","hl":["Antifungal", "Loosens scales", "No-touch spray"],"hlAr":["مضاد للفطريات", "يفكك القشور", "رش بدون لمس"],"image":"future-ring-go-spray.jpg","stock":true,"vetReview":true,"sample":false},
-  {"id":"future-ring-go-shampoo-1","pet":"dogs","cat":"supplements","name":"Ring Go Shampoo","brand":"Future","price":null,"size":"100 ml","desc":"Ring Go Shampoo from Future is a medicated shampoo for dogs and cats with fungal skin problems. The pack describes a topical keratolytic, antifungal and anti-inflammatory formula: it lifts scales and crusts, fights fungi such as ringworm and yeast, and soothes the skin. Lather well and leave on for 5 to 10 minutes before rinsing so it can work. Fungal infections need a vet diagnosis and can pass to people, so wear gloves and follow your vet's advice on how often to bathe.","descAr":"Ring Go Shampoo من Future شامبو علاجي للكلاب والقطط التي تعاني من مشاكل جلدية فطرية. العبوة تصفه بتركيبة موضعية مقشرة ومضادة للفطريات ومضادة للالتهاب: يرفع القشور، ويحارب الفطريات مثل القراع والخمائر، ويهدئ الجلد. اعمل رغوة جيدة واتركها من 5 إلى 10 دقائق قبل الشطف ليعمل. الالتهابات الفطرية تحتاج إلى تشخيص بيطري ويمكن أن تنتقل للإنسان، فارتدِ قفازات واتبع نصيحة طبيبك في عدد مرات الاستحمام.","hl":["Antifungal shampoo", "Lifts scales & crusts", "Soothes the skin"],"hlAr":["شامبو مضاد للفطريات", "يرفع القشور", "يهدئ الجلد"],"image":"future-ring-go-shampoo.jpg","stock":true,"vetReview":true,"sample":false},
-  {"id":"future-ring-go-shampoo-2","pet":"dogs","cat":"supplements","name":"Ring Go Shampoo","brand":"Future","price":null,"size":"300 ml","desc":"Ring Go Shampoo from Future is a medicated shampoo for dogs and cats with fungal skin problems. The pack describes a topical keratolytic, antifungal and anti-inflammatory formula: it lifts scales and crusts, fights fungi such as ringworm and yeast, and soothes the skin. Lather well and leave on for 5 to 10 minutes before rinsing so it can work. Fungal infections need a vet diagnosis and can pass to people, so wear gloves and follow your vet's advice on how often to bathe.","descAr":"Ring Go Shampoo من Future شامبو علاجي للكلاب والقطط التي تعاني من مشاكل جلدية فطرية. العبوة تصفه بتركيبة موضعية مقشرة ومضادة للفطريات ومضادة للالتهاب: يرفع القشور، ويحارب الفطريات مثل القراع والخمائر، ويهدئ الجلد. اعمل رغوة جيدة واتركها من 5 إلى 10 دقائق قبل الشطف ليعمل. الالتهابات الفطرية تحتاج إلى تشخيص بيطري ويمكن أن تنتقل للإنسان، فارتدِ قفازات واتبع نصيحة طبيبك في عدد مرات الاستحمام.","hl":["Antifungal shampoo", "Lifts scales & crusts", "Soothes the skin"],"hlAr":["شامبو مضاد للفطريات", "يرفع القشور", "يهدئ الجلد"],"image":"future-ring-go-shampoo.jpg","stock":true,"vetReview":true,"sample":false},
+  {"id":"future-otodex-1","pet":"both","cat":"supplements","name":"Otodex Ear Solution","brand":"Future","price":125,"size":"15 ml","desc":"Otodex from Future is an ear solution for dogs and cats. The pack describes a fast-acting formula that softens wax, removes dirt and debris, relieves scratching and kills ear mites, and lists it for parasitic and bacterial ear infections and mixed otitis. It combines several active ingredients, including an anti-parasitic, an antibiotic and an anti-inflammatory, so it is a medicine, not a cleaner. Shake well before use. Use only under veterinary guidance after your vet has examined the ear.","descAr":"Otodex من Future محلول للأذن للكلاب والقطط. العبوة تصفه بتركيبة سريعة المفعول تلين الشمع وتزيل الأوساخ وتخفف الحك وتقتل حلم الأذن، وتذكره لالتهابات الأذن الطفيلية والبكتيرية والمختلطة. يجمع عدة مواد فعالة منها مضاد للطفيليات ومضاد حيوي ومضاد للالتهاب، فهو دواء وليس منظفًا. رج جيدًا قبل الاستخدام. يُستخدم فقط بإرشاد الطبيب البيطري بعد الكشف على الأذن.","hl":["Kills ear mites", "Softens wax", "Relieves scratching"],"hlAr":["يقتل حلم الأذن", "يلين الشمع", "يخفف الحك"],"image":"future-otodex.jpg","stock":true,"vetReview":true,"sample":false},
+  {"id":"future-ring-go-spray-1","pet":"both","cat":"supplements","name":"Ring Go Spray","brand":"Future","price":280,"size":"100 ml","desc":"Ring Go Spray from Future is a broad-spectrum antifungal skin spray for dogs and cats. The pack describes a topical keratolytic, antifungal and anti-inflammatory formula: it loosens scales and crusts, fights fungal skin infections such as ringworm, and calms irritation. The spray lets you treat patches without touching them, which also helps protect you, as ringworm can pass to people. Fungal infections need a vet diagnosis; use as your vet directs and wash your hands after use.","descAr":"Ring Go Spray من Future بخاخ جلدي مضاد للفطريات واسع المدى للكلاب والقطط. العبوة تصفه بتركيبة موضعية مقشرة ومضادة للفطريات ومضادة للالتهاب: يفكك القشور، ويحارب الالتهابات الفطرية في الجلد مثل القراع، ويهدئ التهيج. البخاخ يسمح بعلاج البقع بدون لمسها، وهذا يحميك أيضًا لأن القراع يمكن أن ينتقل للإنسان. الالتهابات الفطرية تحتاج إلى تشخيص بيطري؛ يُستخدم حسب توجيهات الطبيب واغسل يديك بعد الاستخدام.","hl":["Antifungal", "Loosens scales", "No-touch spray"],"hlAr":["مضاد للفطريات", "يفكك القشور", "رش بدون لمس"],"image":"future-ring-go-spray.jpg","stock":true,"vetReview":true,"sample":false},
+  {"id":"future-ring-go-shampoo-1","pet":"both","cat":"supplements","name":"Ring Go Shampoo","brand":"Future","price":null,"size":"100 ml","desc":"Ring Go Shampoo from Future is a medicated shampoo for dogs and cats with fungal skin problems. The pack describes a topical keratolytic, antifungal and anti-inflammatory formula: it lifts scales and crusts, fights fungi such as ringworm and yeast, and soothes the skin. Lather well and leave on for 5 to 10 minutes before rinsing so it can work. Fungal infections need a vet diagnosis and can pass to people, so wear gloves and follow your vet's advice on how often to bathe.","descAr":"Ring Go Shampoo من Future شامبو علاجي للكلاب والقطط التي تعاني من مشاكل جلدية فطرية. العبوة تصفه بتركيبة موضعية مقشرة ومضادة للفطريات ومضادة للالتهاب: يرفع القشور، ويحارب الفطريات مثل القراع والخمائر، ويهدئ الجلد. اعمل رغوة جيدة واتركها من 5 إلى 10 دقائق قبل الشطف ليعمل. الالتهابات الفطرية تحتاج إلى تشخيص بيطري ويمكن أن تنتقل للإنسان، فارتدِ قفازات واتبع نصيحة طبيبك في عدد مرات الاستحمام.","hl":["Antifungal shampoo", "Lifts scales & crusts", "Soothes the skin"],"hlAr":["شامبو مضاد للفطريات", "يرفع القشور", "يهدئ الجلد"],"image":"future-ring-go-shampoo.jpg","stock":true,"vetReview":true,"sample":false},
+  {"id":"future-ring-go-shampoo-2","pet":"both","cat":"supplements","name":"Ring Go Shampoo","brand":"Future","price":null,"size":"300 ml","desc":"Ring Go Shampoo from Future is a medicated shampoo for dogs and cats with fungal skin problems. The pack describes a topical keratolytic, antifungal and anti-inflammatory formula: it lifts scales and crusts, fights fungi such as ringworm and yeast, and soothes the skin. Lather well and leave on for 5 to 10 minutes before rinsing so it can work. Fungal infections need a vet diagnosis and can pass to people, so wear gloves and follow your vet's advice on how often to bathe.","descAr":"Ring Go Shampoo من Future شامبو علاجي للكلاب والقطط التي تعاني من مشاكل جلدية فطرية. العبوة تصفه بتركيبة موضعية مقشرة ومضادة للفطريات ومضادة للالتهاب: يرفع القشور، ويحارب الفطريات مثل القراع والخمائر، ويهدئ الجلد. اعمل رغوة جيدة واتركها من 5 إلى 10 دقائق قبل الشطف ليعمل. الالتهابات الفطرية تحتاج إلى تشخيص بيطري ويمكن أن تنتقل للإنسان، فارتدِ قفازات واتبع نصيحة طبيبك في عدد مرات الاستحمام.","hl":["Antifungal shampoo", "Lifts scales & crusts", "Soothes the skin"],"hlAr":["شامبو مضاد للفطريات", "يرفع القشور", "يهدئ الجلد"],"image":"future-ring-go-shampoo.jpg","stock":true,"vetReview":true,"sample":false},
   {"id":"future-bublo-shampoo-1","pet":"both","cat":"grooming","name":"Bublo Shampoo","brand":"Future","price":200,"size":"500 ml","desc":"Bublo Shampoo from Future is a premium everyday shampoo for dogs and cats, with gentle cleansing and nourishing care for healthy skin and a shiny coat. It lathers easily, rinses out cleanly and leaves a fresh, pleasant scent, so bath time is quicker and easier. Wet the coat well, massage in, then rinse thoroughly, avoiding the eyes. For pets with skin problems, ask your vet about a medicated shampoo instead.","descAr":"Bublo Shampoo من Future شامبو يومي ممتاز للكلاب والقطط، ينظف بلطف ويغذي لجلد صحي وفرو لامع. رغوته سهلة ويُشطف بسهولة ويترك رائحة منعشة لطيفة، فيصبح وقت الاستحمام أسرع وأسهل. بلل الفرو جيدًا ودلك الشامبو ثم اشطفه جيدًا مع تجنب العين. للحيوانات التي تعاني من مشاكل جلدية، اسأل طبيبك عن شامبو علاجي بدلًا منه.","hl":["Gentle cleansing", "Shiny coat", "Dogs & cats"],"hlAr":["تنظيف لطيف", "فرو لامع", "للكلاب والقطط"],"image":"future-bublo-shampoo.jpg","stock":true,"vetReview":true,"sample":false},
   {"id":"future-bublo-shampoo-2","pet":"both","cat":"grooming","name":"Bublo Shampoo","brand":"Future","price":250,"size":"1 L","desc":"Bublo Shampoo from Future is a premium everyday shampoo for dogs and cats, with gentle cleansing and nourishing care for healthy skin and a shiny coat. It lathers easily, rinses out cleanly and leaves a fresh, pleasant scent, so bath time is quicker and easier. The 1 litre bottle is great value for regular bathing. Wet the coat well, massage in, then rinse thoroughly, avoiding the eyes. For pets with skin problems, ask your vet about a medicated shampoo instead.","descAr":"Bublo Shampoo من Future شامبو يومي ممتاز للكلاب والقطط، ينظف بلطف ويغذي لجلد صحي وفرو لامع. رغوته سهلة ويُشطف بسهولة ويترك رائحة منعشة لطيفة، فيصبح وقت الاستحمام أسرع وأسهل. عبوة اللتر اقتصادية للاستحمام المنتظم. بلل الفرو جيدًا ودلك الشامبو ثم اشطفه جيدًا مع تجنب العين. للحيوانات التي تعاني من مشاكل جلدية، اسأل طبيبك عن شامبو علاجي بدلًا منه.","hl":["Gentle cleansing", "Shiny coat", "Great value size"],"hlAr":["تنظيف لطيف", "فرو لامع", "حجم اقتصادي"],"image":"future-bublo-shampoo.jpg","stock":true,"vetReview":true,"sample":false},
   {"id":"future-bublo-shampoo-scents-1","pet":"both","cat":"grooming","name":"Bublo Shampoo","brand":"Future","price":170,"size":"250 ml","desc":"Bublo Shampoo from Future is a premium pet shampoo for dogs and cats in fun scents such as Coconut, Candy and Cranberry. It cleans gently and nourishes for healthy skin and a shiny coat, and leaves your pet smelling fresh for days. The 250 ml size is handy for trying a new scent or for small pets. Wet the coat, massage in, rinse well and avoid the eyes. Pick your scent before adding it to the cart, subject to availability.","descAr":"Bublo Shampoo من Future شامبو ممتاز للكلاب والقطط بروائح مميزة مثل جوز الهند والحلوى والتوت البري. ينظف بلطف ويغذي لجلد صحي وفرو لامع، ويترك حيوانك برائحة منعشة لأيام. حجم 250 مل مناسب لتجربة رائحة جديدة أو للحيوانات الصغيرة. بلل الفرو ودلك الشامبو واشطفه جيدًا مع تجنب العين. اختر الرائحة التي تفضلها قبل الإضافة إلى السلة، حسب المتوفر.","hl":["Fun scents", "Gentle cleansing", "Shiny coat"],"hlAr":["روائح مميزة", "تنظيف لطيف", "فرو لامع"],"image":"future-bublo-shampoo-scents.jpg","scents":[{"id":"coconut","name":"Coconut","nameAr":"جوز الهند","image":"future-bublo-shampoo-coconut.jpg"},{"id":"candy","name":"Candy","nameAr":"الحلوى","image":"future-bublo-shampoo-candy.jpg"},{"id":"cranberry","name":"Cranberry","nameAr":"التوت البري","image":"future-bublo-shampoo-cranberry.jpg"},{"id":"passion-fruit","name":"Passion Fruit","nameAr":"الباشن فروت","image":"future-bublo-shampoo-passion-fruit.jpg"},{"id":"strawberry","name":"Strawberry","nameAr":"الفراولة","image":"future-bublo-shampoo-strawberry.jpg"},{"id":"marshmallow","name":"Marshmallow","nameAr":"المارشملو","image":"future-bublo-shampoo-marshmallow.jpg"}],"stock":true,"vetReview":true,"sample":false},

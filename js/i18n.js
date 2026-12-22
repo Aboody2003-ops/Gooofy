@@ -185,6 +185,8 @@
     "shop.search.ph": ["Search products", "ابحث عن منتجات"],
     "shop.brand.label": ["Brand", "الماركة"],
     "shop.brand.all": ["All brands", "كل الماركات"],
+    "shop.group.all": ["All", "الكل"],
+    "shop.group.label": ["Filter by type", "التصفية حسب النوع"],
     "shop.sort.label": ["Sort", "الترتيب"],
     "shop.sort.default": ["Sort: Default", "الترتيب: الافتراضي"],
     "shop.sort.low": ["Price: low to high", "السعر: من الأقل إلى الأعلى"],

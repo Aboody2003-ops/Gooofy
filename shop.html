@@ -40,6 +40,7 @@
         </select>
       </div>
     </div>
+    <div class="groups" id="groups" role="group" hidden></div>
     <div class="grid" id="grid" aria-live="polite"></div>
   </div>
 </main>
@@ -108,6 +109,31 @@
     catsEl.hidden = true;
   }
 
+  // Groups inside a category, for example Healthcare: Joint health, or Wet food: Tuna (lists are in js/products.js)
+  var groups = (pet && cat && (window.GOOFY_GROUPS || {})[cat] || []).filter(function (g) {
+    return P.some(function (p) { return p.cat === cat && S.isFor(p, pet) && g.items.indexOf(p.id) !== -1; });
+  });
+  if (groups.length < 2) groups = []; // one button alone would not help
+  var groupsEl = document.getElementById("groups");
+  groupsEl.setAttribute("aria-label", T("shop.group.label"));
+  var group = null;
+  function pickGroup(slug) {
+    group = groups.filter(function (g) { return g.slug === slug; })[0] || null;
+  }
+  pickGroup(params.get("group"));
+  function inGroup(p, g) { return !g || g.items.indexOf(p.id) !== -1; }
+  // Each button shows how many products it holds for the chosen brand and search words
+  function drawGroups(list) {
+    if (!groups.length) return;
+    groupsEl.hidden = false;
+    groupsEl.innerHTML = [null].concat(groups).map(function (g) {
+      var n = list.filter(function (p) { return inGroup(p, g); }).length;
+      var on = g === group;
+      return '<button type="button" class="group-btn" data-group="' + (g ? g.slug : "") + '" aria-pressed="' + on + '"' + (!n && !on && g ? " disabled" : "") + '>' +
+        S.esc(g ? S.loc(g, "name") : T("shop.group.all")) + ' <span>' + n + '</span></button>';
+    }).join("");
+  }
+
   // Product list
   var qInput = document.getElementById("s-q");
   var sortSel = document.getElementById("s-sort");
@@ -116,17 +142,23 @@
 
   // Brand filter: brands that exist in the current pet / category
   var scope = P.filter(function (p) { return S.isFor(p, pet) && (!cat || p.cat === cat); });
-  var seen = {};
-  scope.forEach(function (p) { if (p.brand) seen[p.brand] = true; });
-  var names = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
-  brandSel.innerHTML = '<option value="">' + S.esc(T("shop.brand.all")) + '</option>' + names.map(function (n) {
-    return '<option value="' + S.esc(n) + '">' + S.esc(n) + '</option>';
-  }).join("");
+  var names;
+  function fillBrands() {
+    var chosen = brandSel.value;
+    var seen = {};
+    scope.forEach(function (p) { if (p.brand && inGroup(p, group)) seen[p.brand] = true; });
+    names = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
+    brandSel.innerHTML = '<option value="">' + S.esc(T("shop.brand.all")) + '</option>' + names.map(function (n) {
+      return '<option value="' + S.esc(n) + '">' + S.esc(n) + '</option>';
+    }).join("");
+    brandSel.value = chosen;
+  }
+  fillBrands();
   brandSel.value = brand;
   if (brandSel.selectedIndex < 0) brandSel.value = "";
   sortSel.value = params.get("sort") || "";
   if (sortSel.selectedIndex < 0) sortSel.selectedIndex = 0;
-  if (names.length < 2 && !brand) brandSel.hidden = true;
+  if (names.length < 2 && !brand && !group) brandSel.hidden = true;
 
   function render() {
     var term = qInput.value.trim().toLowerCase();
@@ -140,6 +172,8 @@
       }
       return true;
     });
+    drawGroups(list);
+    if (group) list = list.filter(function (p) { return inGroup(p, group); });
     var s = sortSel.value;
     // Keep available products first and out-of-stock products at the bottom,
     // regardless of the selected price/name sort.
@@ -153,6 +187,7 @@
 
     var grid = document.getElementById("grid");
     var base = cat ? catLabel : (pet ? T("shop.list." + pet) : T("shop.list.all"));
+    if (group) base = S.loc(group, "name");
     if (brandSel.value) base = brandSel.value + (cat || pet ? ": " + base : "");
     document.getElementById("list-title").textContent = base + " (" + list.length + ")";
     if (!list.length) {
@@ -162,11 +197,11 @@
     }
     grid.innerHTML = list.map(Cmp.card).join("");
   }
-  // Keep the chosen brand, sort and search words in the page address, so that
+  // Keep the chosen group, brand, sort and search words in the page address, so that
   // coming back from a product page shows the same filtered list.
   function update() {
     var next = new URLSearchParams(location.search);
-    [["brand", brandSel.value], ["sort", sortSel.value], ["q", qInput.value.trim()]].forEach(function (pair) {
+    [["brand", brandSel.value], ["sort", sortSel.value], ["q", qInput.value.trim()], ["group", group ? group.slug : ""]].forEach(function (pair) {
       if (pair[1]) next.set(pair[0], pair[1]); else next.delete(pair[0]);
     });
     var qs = next.toString();
@@ -176,7 +211,24 @@
   qInput.addEventListener("input", update);
   sortSel.addEventListener("change", update);
   brandSel.addEventListener("change", update);
+  groupsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    // Tapping the chosen group again goes back to all
+    pickGroup(group && btn.dataset.group === group.slug ? "" : btn.dataset.group);
+    fillBrands();
+    var x = groupsEl.scrollLeft, slug = btn.dataset.group;
+    update();
+    groupsEl.scrollLeft = x;
+    var again = groupsEl.querySelector('[data-group="' + slug + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
   render();
+  // Phones: slide the group row so the chosen group is visible
+  if (group) {
+    var chosenBtn = groupsEl.querySelector('[aria-pressed="true"]');
+    if (chosenBtn) groupsEl.scrollLeft += chosenBtn.getBoundingClientRect().left - (window.innerWidth - chosenBtn.offsetWidth) / 2;
+  }
   // Some browsers refill the filter boxes after the page loads; match the list to them.
   window.addEventListener("pageshow", render);
 })();
