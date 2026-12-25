@@ -34,7 +34,7 @@
         '</div>' +
       '</div></div>' +
       '<header class="site-header"><div class="wrap hdr">' +
-        '<a class="brand" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="58" height="58">' +
+        '<a class="brand" href="index.html"><img src="assets/goofy-logo-small.webp" alt="" width="58" height="58">' +
           '<span class="brand-text"><span class="brand-name">' + "Goofy" + '</span><span class="brand-sub">' + e(T("brand.sub")) + '</span></span></a>' +
         '<button class="menu-btn" aria-expanded="false" aria-controls="nav"><span>' + e(T("menu")) + '</span></button>' +
         '<nav id="nav" class="nav" aria-label="Main">' +
@@ -70,7 +70,7 @@
       (G.instagram ? social(G.instagram, "ig", "Instagram") : "");
     return '' +
       '<footer class="site-footer" id="contact"><div class="wrap foot">' +
-        '<div class="foot-col wide"><a class="foot-logo" href="index.html"><img src="assets/goofy-logo-transparent.png" alt="" width="64" height="64"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></a></div>' +
+        '<div class="foot-col wide"><a class="foot-logo" href="index.html"><img src="assets/goofy-logo-small.webp" alt="" width="64" height="64"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a><a href="policies.html#terms">' + e(T("foot.terms")) + '</a></div>' +

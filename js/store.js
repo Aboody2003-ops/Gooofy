@@ -111,9 +111,18 @@
     placeholder: function (label) {
       return '<div class="ph" role="img" aria-label="' + Store.esc(I18N.t("photo.aria")) + '">' + Store.esc(label || I18N.t("photo")) + "</div>";
     },
+    // Small photo for shop cards, cart lines and thumbnails: assets/products/card/NAME.webp (made by tools/photos.py).
+    cardSrc: function (image) { return "assets/products/card/" + image.replace(/\.\w+$/, "") + ".webp"; },
     photo: function (p) {
       if (p.image) {
-        return '<img src="assets/products/' + Store.esc(p.image) + '" alt="' + Store.esc(I18N.loc(p, "name")) + '" loading="lazy">';
+        return '<img src="' + Store.esc(Store.cardSrc(p.image)) + '" data-full="' + Store.esc(p.image) + '" alt="' + Store.esc(I18N.loc(p, "name")) + '" loading="lazy" decoding="async">';
+      }
+      return Store.placeholder();
+    },
+    // Full-size photo for the product page. It is the first thing visitors look at, so it loads right away.
+    photoFull: function (p) {
+      if (p.image) {
+        return '<img src="assets/products/' + Store.esc(p.image) + '" alt="' + Store.esc(I18N.loc(p, "name")) + '" fetchpriority="high">';
       }
       return Store.placeholder();
     }
@@ -124,6 +133,14 @@
     var p = window.GOOFY_PRODUCTS.filter(function (x) { return x.id === o.id; })[0];
     if (p && !p.was && p.price != null && o.price > 0 && o.price < p.price) { p.was = p.price; p.price = o.price; }
   });
+
+  // A product photo with no small version yet still shows: use the full photo instead.
+  document.addEventListener("error", function (e) {
+    var full = e.target.getAttribute && e.target.getAttribute("data-full");
+    if (!full) return;
+    e.target.removeAttribute("data-full");
+    e.target.src = "assets/products/" + full;
+  }, true);
 
   window.Store = Store;
 })();

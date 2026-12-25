@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product | Goofy Pet Shop</title>
 <meta name="description" content="Product details from Goofy Pet Shop.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/favicon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261222-1800">
-<script src="js/config.js?v=20261222-1800"></script>
-<script src="js/i18n.js?v=20261222-1800"></script>
+<link rel="stylesheet" href="css/style.css?v=20261225-2230">
+<script src="js/config.js?v=20261225-2230"></script>
+<script src="js/i18n.js?v=20261225-2230"></script>
 </head>
 <body data-page="product">
 <div id="site-header"></div>
@@ -25,10 +25,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20261222-1800"></script>
-<script src="js/product-highlights.js?v=20261222-1800"></script>
-<script src="js/store.js?v=20261222-1800"></script>
-<script src="js/components.js?v=20261222-1800"></script>
+<script src="js/products.js?v=20261225-2230"></script>
+<script src="js/product-highlights.js?v=20261225-2230"></script>
+<script src="js/store.js?v=20261225-2230"></script>
+<script src="js/components.js?v=20261225-2230"></script>
 <script>
 (function () {
   var S = window.Store, T = window.I18N.t;
@@ -86,9 +86,9 @@
     return hit ? T("scent.label", { s: S.loc(hit, "name") }) : (isAr ? 'عرض الصورة ' : 'View image ') + (index + 1);
   }
   var thumbsHtml = galleryImages.length ? '<div class="prod-thumbs" role="group" aria-label="' + (isAr ? 'صور المنتج' : 'Product images') + '">' + galleryImages.map(function (src, index) {
-    return '<button class="prod-thumb' + (index === 0 ? ' active' : '') + '" type="button" data-product-image="' + S.esc(src) + '" aria-label="' + S.esc(thumbLabel(src, index)) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="assets/products/' + S.esc(src) + '" alt="" loading="lazy"></button>';
+    return '<button class="prod-thumb' + (index === 0 ? ' active' : '') + '" type="button" data-product-image="' + S.esc(src) + '" aria-label="' + S.esc(thumbLabel(src, index)) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="' + S.esc(S.cardSrc(src)) + '" data-full="' + S.esc(src) + '" alt="" loading="lazy"></button>';
   }).join("") + '</div>' : '';
-  var galleryHtml = '<div class="prod-gallery"><div class="prod-gallery-stage"><div class="prod-img">' + S.photo(p) +
+  var galleryHtml = '<div class="prod-gallery"><div class="prod-gallery-stage"><div class="prod-img">' + S.photoFull(p) +
     (p.stock ? '<span class="prod-stock-badge">' + (isAr ? 'متوفر' : 'In stock') + '</span>' : '') +
     '<button type="button" class="card-fav' + (saved ? ' is-active' : '') + '" data-fav="' + S.esc(p.id) + '" aria-label="' + S.esc(T(saved ? "card.fav.remove" : "card.fav.add")) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + heart + '</button></div>' + highlightsHtml + '</div>' + thumbsHtml + '</div>';
   var related = window.GOOFY_PRODUCTS.filter(function (item) {

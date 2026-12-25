@@ -67,7 +67,7 @@ Open `index.html` by double-clicking it. Everything works offline except the Goo
 - The cart is saved in each customer's own browser. There is no online payment and no stock counter; you confirm orders and payment on WhatsApp. When order volume grows, the same design can move to Shopify or WooCommerce.
 - The product list is in a file, so only someone comfortable editing text should change it. If you prefer a dashboard for adding products, Shopify is the better choice.
 - Visit requests are not confirmed until you reply. The form has no calendar of free slots, so you check your own schedule before confirming.
-- Keep product photos small (under about 200 KB each) so the site stays fast and within Netlify's free plan.
+- Product photos come in two sizes so the site stays fast: the full photo in `assets/products/` (product page) and a small copy with the same name in `assets/products/card/` (shop cards). After adding a photo, or replacing one, run `python3 tools/photos.py your-photo.jpg` and write `your-photo.webp` as the image in `js/products.js`. If you skip this, the full photo is used on the cards, which works but loads slower. If you replace a photo, give it a new file name so visitors don't see the old one.
 - All `[BRACKETS]` are placeholders, not real information.
 
 ## Design update v5 (20 Dec 2026)
