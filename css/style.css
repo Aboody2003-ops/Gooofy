@@ -1069,6 +1069,7 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .title-pet { display: none; }
   .brand-shop-logo { max-height: 48px; max-width: 46vw; }
   .tabs { flex: none; }
+  .tabs:not(.tabs-brand) { display: none; }
   .tab { padding: 6px 14px; font-size: .95rem; }
   .toolbar { padding-top: 0; flex-wrap: nowrap; }
   .toolbar h2 { font-size: 1rem; }
