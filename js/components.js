@@ -57,10 +57,11 @@
 
   // Phones: Dogs, Cats, Brands and Book a Visit always in view under the search box,
   // and they stay on top while the visitor scrolls. Dogs and Cats open their categories.
-  // Photo of each category: a product id. Change the id to change the photo.
+  // Photo of each category: a file in assets/tiles/ (product cut out, transparent background, 144 x 144),
+  // named after its product id. A category that is not listed shows its first product in stock.
   var TILE_PHOTOS = {
-    dogs: { "dry-food": "alpha-adult-dogs-1kg", "supplements": "bravecto-1000", "grooming": "omniguard-shampoo" },
-    cats: { "dry-food": "royal-canin-urinary-care-400g", "wet-food": "bestpet-adult-chicken-400g", "supplements": "vetplus-cystaid", "grooming": "future-quinorin-shampoo-1", "litter": "kiki-cat-lavender-5l" }
+    dogs: { "dry-food": "alpha-adult-dogs-1kg", "wet-food": "royal-canin-recovery-100g", "supplements": "bravecto-1000", "grooming": "omniguard-shampoo" },
+    cats: { "dry-food": "royal-canin-urinary-care-400g", "wet-food": "bestpet-adult-chicken-400g", "supplements": "primigo-boost-feline", "grooming": "future-quinorin-shampoo-1", "litter": "kiki-cat-lavender-5l" }
   };
   function quickNav() {
     var e = S.esc, now = new URLSearchParams(location.search);
@@ -76,8 +77,10 @@
       return '<div class="qn-panel ' + p + '" id="qn-' + p + '" hidden>' +
         tile("shop.html?pet=" + p, "assets/pets/" + (p === "dogs" ? "dog-corgi.webp" : "cat-orange.webp"), T("shop.all." + p), " qn-all") +
         C[p].map(function (c) {
-          var pick = S.product(TILE_PHOTOS[p][c.slug]) || window.GOOFY_PRODUCTS.filter(function (x) { return S.isFor(x, p) && x.cat === c.slug && x.stock && x.image; })[0];
-          return tile("shop.html?pet=" + p + "&amp;cat=" + c.slug, pick ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp", S.loc(c, "name"));
+          var href = "shop.html?pet=" + p + "&amp;cat=" + c.slug, cut = TILE_PHOTOS[p][c.slug];
+          if (cut) return tile(href, "assets/tiles/" + cut + ".webp", S.loc(c, "name"), " qn-cut");
+          var pick = window.GOOFY_PRODUCTS.filter(function (x) { return S.isFor(x, p) && x.cat === c.slug && x.stock && x.image; })[0];
+          return tile(href, pick ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp", S.loc(c, "name"));
         }).join("") + '</div>';
     }
     return '<nav class="quick-nav" aria-label="' + e(T("bar.label")) + '"><div class="qn-row">' + pet("dogs") + pet("cats") +

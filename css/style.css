@@ -1042,6 +1042,8 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .qn-tile span { width: 52px; height: 52px; max-width: 100%; border-radius: 50%; background: var(--butter-l); display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .dogs .qn-tile span { background: var(--mint); }
   .qn-tile img { width: 100%; height: 100%; object-fit: contain; padding: 9px; mix-blend-mode: multiply; }
+  /* Cut-out photos: only the product shows, with no background */
+  .qn-tile.qn-cut img { padding: 7px; mix-blend-mode: normal; }
   .qn-tile.qn-all { font-weight: 700; }
   .qn-tile.qn-all span { border: 2.5px solid var(--butter); }
   .qn-tile.qn-all img { object-fit: cover; object-position: 50% 20%; padding: 0; mix-blend-mode: normal; }
