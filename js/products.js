@@ -664,7 +664,7 @@ window.GOOFY_BRAND_LOGOS = {
   "Virbac": "virbac.webp",
   "Bravecto": "bravecto.webp",
   "Zoetis": "zoetis.webp",
-  "Forvet": "forvet.webp",
+  "Forvet": "forvet.svg",
   "VetPlus": "vetplus.webp",
   "Future": "future.webp",
   "VetExpert": "vetexpert.webp",
