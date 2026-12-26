@@ -1029,15 +1029,18 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .qn-item svg { transition: transform .15s; }
   .qn-item[aria-expanded="true"] svg { transform: rotate(180deg); }
   .qn-book, .qn-book:hover { min-height: 36px; padding: 0 12px; border-radius: 10px; background: var(--visit); color: #fff; }
-  .qn-panel { position: absolute; inset-inline: 0; top: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; padding: 16px var(--gut) 18px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 22px rgba(16,48,45,.14); }
+  .qn-panel { position: absolute; inset-inline: 0; top: 100%; display: flex; justify-content: space-between; gap: 6px; padding: 12px var(--gut) 14px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 22px rgba(16,48,45,.14); }
   .qn-panel[hidden] { display: none; }
   /* Dim the page behind the open panel, so a tap outside only closes it */
   body:has([data-qn][aria-expanded="true"])::after { content: ""; position: fixed; inset: 0; z-index: 45; background: rgba(16,48,45,.42); }
-  .qn-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font: 700 .88rem/1.3 var(--body); color: var(--ink); }
-  .qn-tile span { width: 100%; height: 84px; border-radius: 16px; background: var(--butter-l); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  /* Small round photos, all in one row */
+  .qn-tile { flex: 1 1 0; min-width: 0; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font: 600 .72rem/1.25 var(--body); color: var(--ink); }
+  .qn-tile span { width: 52px; height: 52px; max-width: 100%; border-radius: 50%; background: var(--butter-l); display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .dogs .qn-tile span { background: var(--mint); }
-  .qn-tile img { width: 100%; height: 100%; object-fit: contain; padding: 7px; mix-blend-mode: multiply; }
-  .qn-tile.qn-all img { object-fit: cover; object-position: 50% 22%; padding: 0; mix-blend-mode: normal; }
+  .qn-tile img { width: 100%; height: 100%; object-fit: contain; padding: 9px; mix-blend-mode: multiply; }
+  .qn-tile.qn-all { font-weight: 700; }
+  .qn-tile.qn-all span { border: 2.5px solid var(--butter); }
+  .qn-tile.qn-all img { object-fit: cover; object-position: 50% 20%; padding: 0; mix-blend-mode: normal; }
   /* Bars at the bottom replace the two floating buttons */
   .wa-float, .cart-float { display: none; }
   .bottom-bar, .buy-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 70; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,48,45,.08); padding-bottom: env(safe-area-inset-bottom); }
@@ -1097,4 +1100,4 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .summary { padding: 20px; scroll-margin-top: 60px; }
   .summary .field textarea { min-height: 60px; }
 }
-@media (max-width: 350px) { .qn-item { font-size: .85rem; padding: 0 4px; gap: 3px; } .qn-book, .qn-book:hover { padding: 0 8px; } }
+@media (max-width: 350px) { .qn-item { font-size: .85rem; padding: 0 4px; gap: 3px; } .qn-book, .qn-book:hover { padding: 0 8px; } .qn-panel { gap: 3px; } .qn-tile { font-size: .64rem; } .qn-tile span { width: 44px; height: 44px; } }
