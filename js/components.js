@@ -57,13 +57,29 @@
 
   // Phones: Dogs, Cats, Brands and Book a Visit always in view under the search box,
   // and they stay on top while the visitor scrolls. Dogs and Cats open their categories.
+  // Photo of each category: a product id. Change the id to change the photo.
+  var TILE_PHOTOS = {
+    dogs: { "dry-food": "alpha-adult-dogs-1kg", "supplements": "bravecto-1000", "grooming": "omniguard-shampoo" },
+    cats: { "dry-food": "royal-canin-urinary-care-400g", "wet-food": "bestpet-adult-chicken-400g", "supplements": "vetplus-cystaid", "grooming": "future-quinorin-shampoo-1", "litter": "kiki-cat-lavender-5l" }
+  };
   function quickNav() {
     var e = S.esc, now = new URLSearchParams(location.search);
     function pet(p) {
       return '<button type="button" class="qn-item' + (page === "shop" && now.get("pet") === p ? " is-here" : "") + '" data-qn="' + p + '" aria-expanded="false" aria-controls="qn-' + p + '">' + e(T("nav." + p)) +
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>';
     }
-    function panel(p) { return '<div class="qn-panel" id="qn-' + p + '" hidden>' + subLinks(p) + '</div>'; }
+    function tile(href, src, label, cls) {
+      return '<a class="qn-tile' + (cls || "") + '" href="' + href + '"><span><img src="' + e(src) + '" alt="" loading="lazy"></span>' + e(label) + '</a>';
+    }
+    // The categories of one pet, with a photo each. The first tile shows everything for that pet.
+    function panel(p) {
+      return '<div class="qn-panel ' + p + '" id="qn-' + p + '" hidden>' +
+        tile("shop.html?pet=" + p, "assets/pets/" + (p === "dogs" ? "dog-corgi.webp" : "cat-orange.webp"), T("shop.all." + p), " qn-all") +
+        C[p].map(function (c) {
+          var pick = S.product(TILE_PHOTOS[p][c.slug]) || window.GOOFY_PRODUCTS.filter(function (x) { return S.isFor(x, p) && x.cat === c.slug && x.stock && x.image; })[0];
+          return tile("shop.html?pet=" + p + "&amp;cat=" + c.slug, pick ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp", S.loc(c, "name"));
+        }).join("") + '</div>';
+    }
     return '<nav class="quick-nav" aria-label="' + e(T("bar.label")) + '"><div class="qn-row">' + pet("dogs") + pet("cats") +
       '<a class="qn-item' + (page === "brands" ? " is-here" : "") + '" href="brands.html">' + e(T("nav.brands")) + '</a>' +
       '<a class="qn-item qn-book" href="book.html">' + e(T("nav.book")) + '</a></div>' + panel("dogs") + panel("cats") + '</nav>';

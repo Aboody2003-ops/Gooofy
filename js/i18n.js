@@ -32,8 +32,6 @@
     "bar.search": ["Search", "بحث"],
     "bar.cart": ["Cart", "السلة"],
     "bar.wa": ["WhatsApp", "واتساب"],
-    "shelf.dogs": ["For dogs", "للكلاب"],
-    "shelf.cats": ["For cats", "للقطط"],
     "shop.more": ["Show more ({n} left)", "عرض المزيد (باقي {n})"],
     "shop.filter": ["Filter and sort", "فلتر وترتيب"],
     "shop.filter.done": ["Show products", "عرض المنتجات"],
