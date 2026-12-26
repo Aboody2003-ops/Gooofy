@@ -230,9 +230,11 @@ html[lang="ar"] .hd-eyebrow { letter-spacing: 0; }
 .tab + .tab { border-inline-start: 1.5px solid var(--ink); }
 .tab:hover { background: var(--wash); color: var(--ink); }
 .tab[aria-current="true"] { background: var(--ink); color: #fff; }
-.brand-jump { display: flex; flex-wrap: wrap; gap: 6px; }
-.brand-jump .chip { padding: 6px 12px; border: 1.5px solid var(--line-2); border-radius: 8px; margin: 0; }
-.brand-jump .chip:hover { border-color: var(--ink); }
+.brand-search { position: relative; max-width: 460px; }
+.brand-search svg { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); color: var(--teal); pointer-events: none; }
+.brand-search input { width: 100%; height: 52px; border: 1.5px solid var(--line-2); border-radius: var(--r-ctl); padding: 0 16px; padding-inline-start: 46px; font: 1.05rem var(--body); color: var(--ink); background: #fff; }
+.brand-search input:focus { outline: none; border-color: var(--teal); }
+.brand-search[hidden], .brand-tile[hidden] { display: none; }
 
 /* Brands */
 .brand-logo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }

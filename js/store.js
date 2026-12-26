@@ -160,6 +160,7 @@
     "wanpy": "وانبي ونبي", "forvet": "فورفيت", "vetplus": "فيت بلس فيتبلس", "vetexpert": "فيت اكسبرت", "future": "فيوتشر",
     "omniguard": "اومني جارد اومنيجارد", "alpha": "الفا", "kiki": "كيكي", "mi": "مي", "gato": "جاتو", "candy": "كاندي", "cat": "كات",
     "legends": "ليجندز", "doodzy": "دودزي", "primigo": "بريميجو", "quinorin": "كوينورين كينورين", "effitix": "ايفيتكس افيتكس",
+    "livisto": "ليفيستو لفيستو", "caninua": "كانينوا", "eva": "ايفا", "pharma": "فارما", "covalent": "كوفالنت", "otox": "اوتوكس", "pti": "بي تي اي", "vitara": "فيتارا",
     "urinary": "يوريناري", "renal": "رينال", "hairball": "هيربول", "kitten": "كيتن", "calciron": "كالسيرون", "mento": "مينتو", "fresh": "فريش",
     "samylin": "ساميلين", "bublo": "بوبلو", "shampoo": "شامبو", "spray": "سبراي بخاخ", "wipes": "مناديل وايبس", "litter": "رمل ليتر", "treat": "تريت تريتس"
   };
@@ -193,6 +194,15 @@
     // Names, brands, categories first. Only when nothing fits there, look inside the descriptions.
     var hits = list.filter(function (p) { return hasAll(main(p), terms); });
     return hits.length ? hits : list.filter(function (p) { return hasAll(main(p).concat(words(p.desc + " " + p.descAr)), terms); });
+  };
+
+  // Brands page search: English or Arabic spelling, with or without spaces ("best pet", "bestpet", "بست بيت").
+  Store.brandMatches = function (name, query) {
+    var terms = words(query);
+    if (!terms.length) return true;
+    var base = words(name), all = base.slice();
+    base.forEach(function (w) { all = all.concat(words(SOUNDS[w])); });
+    return hasAll(all, terms) || base.join("").indexOf(terms.join("")) === 0;
   };
 
   // A product photo with no small version yet still shows: use the full photo instead.

@@ -25,6 +25,10 @@ window.GOOFY = {
   // Out-of-stock products stay hidden here until they are back in stock.
   fleaTick: ["bravecto-1000", "future-quinorin-spot-on-cat-1", "zoetis-simparica-trio-22-44lb", "zoetis-revolution-cat-1dose", "virbac-effitix-10-20", "omniguard-flea-tick-spray", "future-quinorin-plus-1", "future-quinorin-spot-on-medium-dogs-1", "future-quinorin-spray-both-1", "bravecto-500", "zoetis-revolution-cat", "omniguard-antiparasitic-wipes", "zoetis-simparica-trio-2-5-5kg", "virbac-effitix-4-10", "future-quinorin-shampoo-1", "zoetis-revolution-dog-20-40lb-1dose", "bravecto-250", "future-quinorin-spot-on-small-dogs-1", "omniguard-shampoo", "zoetis-simparica-trio-20-40kg", "virbac-effitix-20-40", "future-quinorin-spray-dogs-1", "zoetis-revolution-dog-40-85lb-1dose", "future-quinorin-spot-on-large-dogs-1", "omniguard-flea-tick-spray-250ml", "bravecto-1400", "virbac-effitix-40-60", "zoetis-revolution-dog-20-40lb", "future-quinorin-shampoo-2", "zoetis-revolution-dog-40-85lb", "ixir-dropers-cat", "ixir-dropers-dog"],
 
+  // Home page "Dry and wet food" strip: everyday food for dogs and cats, in this order.
+  // Out-of-stock products stay hidden. Therapeutic diets are left out on purpose: a vet recommends those.
+  homeFood: ["alpha-adult-dogs-4kg", "royal-canin-sterilised-37-2kg", "bestpet-adult-salmon", "virbac-dog-adult-small-toy-1-5kg", "purina-felix-chicken-jelly", "alpha-cats-4kg", "alpha-puppies-4kg", "procat-kitten-chicken", "virbac-cat-adult-sterilised-1-5kg", "alpha-adult-small-toy-1kg", "wanpy-chicken-stew-70g", "royal-canin-mother-baby-400g", "virbac-dog-adult-large-medium", "purina-friskies-beef", "royal-canin-persian-pouch-85g", "alpha-adult-dogs-10kg"],
+
   // Offers section on the home page.
   // Launch offer card (25% off the first 10 home visits). Set to false once the 10 visits are booked.
   visitOffer: true,
