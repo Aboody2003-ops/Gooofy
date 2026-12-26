@@ -27,7 +27,7 @@ window.GOOFY = {
 
   // Home page "Dry and wet food" strip: everyday food for dogs and cats, in this order.
   // Out-of-stock products stay hidden. Therapeutic diets are left out on purpose: a vet recommends those.
-  homeFood: ["alpha-adult-dogs-4kg", "royal-canin-sterilised-37-2kg", "bestpet-adult-salmon", "virbac-dog-adult-small-toy-1-5kg", "purina-felix-chicken-jelly", "alpha-cats-4kg", "alpha-puppies-4kg", "procat-kitten-chicken", "virbac-cat-adult-sterilised-1-5kg", "alpha-adult-small-toy-1kg", "wanpy-chicken-stew-70g", "royal-canin-mother-baby-400g", "virbac-dog-adult-large-medium", "purina-friskies-beef", "royal-canin-persian-pouch-85g", "alpha-adult-dogs-10kg"],
+  homeFood: ["alpha-adult-dogs-4kg", "royal-canin-sterilised-37-2kg", "bestpet-kitten-chicken", "virbac-dog-adult-small-toy-1-5kg", "purina-felix-kitten-chicken", "alpha-cats-4kg", "alpha-puppies-4kg", "procat-adult-chicken-liver", "virbac-cat-adult-sterilised-1-5kg", "alpha-adult-small-toy-1kg", "wanpy-chicken-shrimp-85g", "royal-canin-mother-baby-400g", "virbac-dog-adult-large-medium", "purina-friskies-turkey", "royal-canin-persian-pouch-85g", "alpha-adult-dogs-1kg"],
 
   // Offers section on the home page.
   // Launch offer card (25% off the first 10 home visits). Set to false once the 10 visits are booked.
