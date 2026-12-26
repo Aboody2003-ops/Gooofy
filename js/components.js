@@ -9,7 +9,7 @@
   }
 
   function subLinks(pet) {
-    return C[pet].map(function (c) {
+    return '<a class="sub-all" href="shop.html?pet=' + pet + '">' + S.esc(T("shop.all." + pet)) + "</a>" + C[pet].map(function (c) {
       return '<a href="shop.html?pet=' + pet + "&amp;cat=" + c.slug + '">' + S.esc(S.loc(c, "name")) + "</a>";
     }).join("");
   }
@@ -52,7 +52,35 @@
         '<a class="cart-btn" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
           '<span class="count" data-cart-count>0</span></a>' +
-      '</div></header>';
+      '</div></header>' + quickNav();
+  }
+
+  // Phones: Dogs, Cats, Brands and Book a Visit always in view under the search box,
+  // and they stay on top while the visitor scrolls. Dogs and Cats open their categories.
+  function quickNav() {
+    var e = S.esc, now = new URLSearchParams(location.search);
+    function pet(p) {
+      return '<button type="button" class="qn-item' + (page === "shop" && now.get("pet") === p ? " is-here" : "") + '" data-qn="' + p + '" aria-expanded="false" aria-controls="qn-' + p + '">' + e(T("nav." + p)) +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>';
+    }
+    function panel(p) { return '<div class="qn-panel" id="qn-' + p + '" hidden>' + subLinks(p) + '</div>'; }
+    return '<nav class="quick-nav" aria-label="' + e(T("bar.label")) + '"><div class="qn-row">' + pet("dogs") + pet("cats") +
+      '<a class="qn-item' + (page === "brands" ? " is-here" : "") + '" href="brands.html">' + e(T("nav.brands")) + '</a>' +
+      '<a class="qn-item qn-book" href="book.html">' + e(T("nav.book")) + '</a></div>' + panel("dogs") + panel("cats") + '</nav>';
+  }
+
+  // Phones: bar at the bottom of every page (hidden by CSS where the product or cart page shows its own bar)
+  function bottomBar() {
+    var e = S.esc;
+    function item(tag, attrs, path, label, extra) {
+      return '<' + tag + ' class="bb-item" ' + attrs + '><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg><span>' + e(label) + '</span>' + (extra || "") + '</' + tag + '>';
+    }
+    return '<nav class="bottom-bar" aria-label="' + e(T("bar.label")) + '">' +
+      item("a", 'href="index.html"' + (page === "home" ? ' aria-current="page"' : ""), '<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>', T("bar.home")) +
+      item("button", 'type="button" data-open-search', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', T("bar.search")) +
+      item("a", 'href="cart.html"', '<path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>', T("bar.cart"), '<span class="count" data-cart-count>0</span>') +
+      item("a", 'class="bb-item bb-wa" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener"', '<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.7a3.5 3.5 0 0 1-1.7-1.7l.7-.8-1-2z"/>', T("bar.wa")).replace('class="bb-item" class="bb-item bb-wa"', 'class="bb-item bb-wa"') +
+      '</nav>';
   }
 
   function footer() {
@@ -89,6 +117,7 @@
       '<a class="cart-float" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
         '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
         '<span class="count" data-cart-count>0</span></a>' +
+      bottomBar() +
       '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
   }
 
@@ -171,6 +200,34 @@
         btn.setAttribute("aria-expanded", open ? "true" : "false");
       });
     }
+
+    // Phones: Dogs and Cats inside the menu open and close, so the menu stays short
+    if (nav) nav.addEventListener("click", function (e) {
+      var pill = e.target.closest(".has-sub > .pill");
+      if (!pill || window.innerWidth > 960) return;
+      e.preventDefault();
+      var box = pill.parentNode, open = !box.classList.contains("open");
+      Array.prototype.forEach.call(nav.querySelectorAll(".has-sub"), function (b) { b.classList.toggle("open", b === box && open); });
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    function closePanels(except) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-qn]"), function (b) {
+        var open = b === except && b.getAttribute("aria-expanded") !== "true";
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        document.getElementById("qn-" + b.getAttribute("data-qn")).hidden = !open;
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var q = e.target.closest("[data-qn]");
+      if (q || !e.target.closest(".qn-panel")) closePanels(q);
+      if (e.target.closest("[data-open-search]")) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.getElementById("hq").focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanels(null); });
+    if (page === "shop") document.getElementById("hq").value = new URLSearchParams(location.search).get("q") || "";
 
     document.addEventListener("click", function (e) {
       var fav = e.target.closest ? e.target.closest("[data-fav]") : null;

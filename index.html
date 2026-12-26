@@ -17,6 +17,8 @@
 <div id="site-header"></div>
 
 <main id="main">
+  <!-- Phones: every category in view at the top, no menu needed -->
+  <section class="shelf" id="shelf"></section>
   <section class="hero-car" aria-roledescription="carousel" data-i18n-aria="hs.aria" aria-label="Highlights">
     <div class="hs-view" id="hs-view" tabindex="0">
       <!-- Launch slides (dark style). To remove one, delete its whole <div class="hs-slide ..."> block. -->
@@ -168,6 +170,19 @@
     pk.innerHTML = ART.svg("dog", true) + ART.svg("cat", true);
   });
   document.getElementById("pets").innerHTML = html;
+
+  // Category shelf (phones): one product photo per category. Change a photo by changing its product id.
+  var SHELF = {
+    cats: { "dry-food": "royal-canin-urinary-care-400g", "wet-food": "bestpet-adult-chicken-400g", "supplements": "virbac-effitix-4-10x", "grooming": "future-quinorin-shampoo-1", "litter": "kiki-cat-lavender-5l" },
+    dogs: { "dry-food": "alpha-adult-dogs-1kg", "wet-food": "", "supplements": "bravecto-1000", "grooming": "omniguard-shampoo" }
+  };
+  document.getElementById("shelf").innerHTML = ["cats", "dogs"].map(function (pet) {
+    return '<div class="shelf-row ' + pet + '"><a class="shelf-h" href="shop.html?pet=' + pet + '"><img src="assets/pets/' + (pet === "dogs" ? "dog-corgi.webp" : "cat-orange.webp") + '" alt="" width="64" height="64"><b>' + S.esc(T("shelf." + pet)) + '</b></a>' +
+      C[pet].map(function (c) {
+        var p = S.product(SHELF[pet][c.slug]) || window.GOOFY_PRODUCTS.filter(function (x) { return S.isFor(x, pet) && x.cat === c.slug && x.stock && x.image; })[0];
+        return '<a class="shelf-item" href="shop.html?pet=' + pet + '&amp;cat=' + c.slug + '"><span>' + (p ? '<img src="' + S.esc(S.cardSrc(p.image)) + '" alt="">' : "") + '</span>' + S.esc(S.loc(c, "name")) + '</a>';
+      }).join("") + '</div>';
+  }).join("");
 
 
   // Brand chips (up to 12)

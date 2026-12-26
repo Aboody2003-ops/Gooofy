@@ -26,7 +26,8 @@
     <div class="chips" id="cats"></div>
     <div class="toolbar" id="toolbar">
       <h2 id="list-title"></h2>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="filter-btn" id="filter-btn" aria-expanded="false" aria-controls="filters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span data-i18n="shop.filter">Filter and sort</span></button>
+      <div class="filters" id="filters">
         <label class="sr" for="s-q" data-i18n="shop.search.label">Search in this list</label>
         <input id="s-q" type="search" placeholder="Search products" data-i18n-ph="shop.search.ph">
         <label class="sr" for="s-brand" data-i18n="shop.brand.label">Brand</label>
@@ -38,10 +39,12 @@
           <option value="high" data-i18n="shop.sort.high">Price: high to low</option>
           <option value="name" data-i18n="shop.sort.name">Name A to Z</option>
         </select>
+        <button type="button" class="btn filters-done" id="filters-done" data-i18n="shop.filter.done">Show products</button>
       </div>
     </div>
     <div class="groups" id="groups" role="group" hidden></div>
     <div class="grid" id="grid" aria-live="polite"></div>
+    <button type="button" class="btn more-btn" id="more" hidden></button>
   </div>
 </main>
 
@@ -80,7 +83,7 @@
   if (brandLogo) {
     titleEl.innerHTML = '<img class="brand-shop-logo" src="' + S.esc(brandLogo) + '" alt="' + S.esc(brand) + '">';
   } else {
-    titleEl.textContent = heading;
+    titleEl.innerHTML = catLabel ? '<span class="title-pet">' + S.esc(petLabel) + ': </span>' + S.esc(catLabel) : S.esc(heading);
     // Small round pet photo next to the Dogs / Cats title (same photos as the home page)
     if (pet) titleEl.insertAdjacentHTML("afterbegin", '<img class="shop-pet-photo" src="assets/pets/' + (pet === "dogs" ? "dog-corgi.webp" : "cat-orange.webp") + '" alt="" width="72" height="72">');
   }
@@ -108,6 +111,26 @@
   } else {
     catsEl.hidden = true;
   }
+  // Slide the category row so the chosen category shows in full
+  var chosenCat = catsEl.querySelector('[aria-current="true"]');
+  if (chosenCat) catsEl.scrollLeft += chosenCat.getBoundingClientRect().left - (window.innerWidth - chosenCat.offsetWidth) / 2;
+
+  // Phones show 24 products, then "Show more". The number shown is kept, so coming back from a product returns to the same place.
+  var STEP = 24, phone = window.matchMedia("(max-width: 760px)");
+  var shown = Math.max(STEP, (history.state && history.state.shown) || 0);
+  var moreBtn = document.getElementById("more");
+  moreBtn.addEventListener("click", function () {
+    var first = shown;
+    shown += STEP;
+    try { history.replaceState({ shown: shown }, ""); } catch (_) {}
+    render();
+    var next = document.querySelectorAll("#grid .card-name")[first];
+    if (next) next.focus({ preventScroll: true });
+  });
+  var filterBtn = document.getElementById("filter-btn"), filters = document.getElementById("filters");
+  function openFilters(open) { filters.classList.toggle("open", open); filterBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  filterBtn.addEventListener("click", function () { openFilters(!filters.classList.contains("open")); });
+  document.getElementById("filters-done").addEventListener("click", function () { openFilters(false); });
 
   // Groups inside a category, for example Healthcare: Joint health, or Wet food: Tuna (lists are in js/products.js)
   var groups = (pet && cat && (window.GOOFY_GROUPS || {})[cat] || []).filter(function (g) {
@@ -161,18 +184,15 @@
   if (names.length < 2 && !brand && !group) brandSel.hidden = true;
 
   function render() {
-    var term = qInput.value.trim().toLowerCase();
     var list = P.filter(function (p) {
       if (!S.isFor(p, pet)) return false;
       if (cat && p.cat !== cat) return false;
       if (brandSel.value && p.brand !== brandSel.value) return false;
-      if (term) {
-        var hay = [p.name, p.nameAr, p.brand, p.desc, p.descAr, S.catName(p.pet, p.cat), S.isBest(p) ? S.bestWords : ""].join(" ").toLowerCase();
-        if (hay.indexOf(term) === -1) return false;
-      }
       return true;
     });
+    list = S.search(list, qInput.value);
     drawGroups(list);
+    filterBtn.classList.toggle("on", !!(brandSel.value || sortSel.value));
     if (group) list = list.filter(function (p) { return inGroup(p, group); });
     var s = sortSel.value;
     // Keep available products first and out-of-stock products at the bottom,
@@ -189,23 +209,27 @@
     var base = cat ? catLabel : (pet ? T("shop.list." + pet) : T("shop.list.all"));
     if (group) base = S.loc(group, "name");
     if (brandSel.value) base = brandSel.value + (cat || pet ? ": " + base : "");
-    document.getElementById("list-title").textContent = base + " (" + list.length + ")";
+    document.getElementById("list-title").innerHTML = '<span class="lt-full">' + S.esc(base + " (" + list.length + ")") + '</span><span class="lt-short">' + S.esc(I18N.products(list.length)) + '</span>';
+    var part = phone.matches ? list.slice(0, shown) : list;
+    moreBtn.hidden = part.length === list.length;
+    moreBtn.textContent = T("shop.more", { n: list.length - part.length });
     if (!list.length) {
       grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>' + S.esc(T("shop.empty.h")) + '</h3><p class="muted">' + S.esc(T("shop.empty.p")) + '</p>' +
         '<a class="btn" href="' + S.waLink(T("shop.empty.msg")) + '" target="_blank" rel="noopener">' + S.esc(T("shop.empty.btn")) + '</a></div>';
       return;
     }
-    grid.innerHTML = list.map(Cmp.card).join("");
+    grid.innerHTML = part.map(Cmp.card).join("");
   }
   // Keep the chosen group, brand, sort and search words in the page address, so that
   // coming back from a product page shows the same filtered list.
   function update() {
+    shown = STEP;
     var next = new URLSearchParams(location.search);
     [["brand", brandSel.value], ["sort", sortSel.value], ["q", qInput.value.trim()], ["group", group ? group.slug : ""]].forEach(function (pair) {
       if (pair[1]) next.set(pair[0], pair[1]); else next.delete(pair[0]);
     });
     var qs = next.toString();
-    try { history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "")); } catch (_) {}
+    try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "")); } catch (_) {}
     render();
   }
   qInput.addEventListener("input", update);

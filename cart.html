@@ -37,6 +37,12 @@
   var root = document.getElementById("cart-root");
 
   var buddySeen = false;
+  function inForm() { return document.getElementById("o-phone").getBoundingClientRect().bottom < window.innerHeight - 70; }
+  function barLabel() {
+    var b = document.getElementById("order-bar");
+    if (b) b.textContent = T(inForm() ? "cart.sendshort" : "cart.next");
+  }
+  window.addEventListener("scroll", barLabel, { passive: true });
   function draw() {
     var items = S.cart();
     if (!items.length) {
@@ -80,8 +86,15 @@
         '<div class="err" id="o-err" role="alert"></div>' +
         '<button class="btn green" type="submit">' + S.esc(T("cart.btn")) + '</button>' +
         '<p class="muted" style="font-size:.9rem;margin:0">' + S.esc(T("cart.fine")) + '</p>' +
-      '</form></div>';
+      '</form></div>' +
+      // Phones: total and order button stay at the bottom. First tap goes to the form, then it sends.
+      '<div class="buy-bar"><span class="buy-price"><small>' + S.esc(T("cart.total")) + '</small>' + S.esc(S.price(t.sum)) + '</span><button type="button" class="btn green" id="order-bar">' + S.esc(T("cart.next")) + '</button></div>';
     buddySeen = true;
+    barLabel();
+    document.getElementById("order-bar").addEventListener("click", function () {
+      var form = document.getElementById("order");
+      if (inForm()) form.requestSubmit(); else form.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     document.getElementById("order").addEventListener("submit", send);
   }

@@ -85,7 +85,7 @@
     [/vitara-anti-diarrheal/, ["Digestive care|العناية بالهضم", "Diarrhea support|لدعم حالات الإسهال", "Liquid format|على هيئة سائل"]],
     [/royal-canin-kitten-gravy/, ["Kitten nutrition|تغذية للقطط الصغيرة", "In gravy|بالمرق", "Thin slices|شرائح رقيقة"]],
     [/royal-canin-kitten-jelly/, ["Kitten nutrition|تغذية للقطط الصغيرة", "In jelly|بالجيلي", "Thin slices|شرائح رقيقة"]],
-    [/royal-canin-mother-baby/, ["Mother & kitten care|للأم والصغار", "Growth nutrition|تغذية للنمو", "Dry food|غذاء جاف"]],
+    [/royal-canin-mother-baby/, ["Mother & kitten care|للأم والصغار", "Growth nutrition|تغذية للنمو", "Dry food|دراي فود"]],
     [/bestpet-adult-chicken-hairball/, ["Hairball care|العناية بكرات الشعر", "Chicken recipe|وصفة الدجاج", "In gravy|بالمرق"]],
     [/royal-canin-.*urinary-so/, ["Urinary tract support|دعم المسالك البولية", "Struvite dissolution|إذابة حصوات الستروفيت", "Reduced recurrence risk|تقليل خطر التكرار"]],
     [/royal-canin-.*urinary-care/, ["Urinary health|صحة المسالك البولية", "Mineral balance|توازن المعادن", "Daily nutrition|تغذية يومية"]],
@@ -97,13 +97,13 @@
     [/royal-canin-.*satiety/, ["Weight management|إدارة الوزن", "Satiety support|دعم الشبع", "Fibre-rich diet|غذاء غني بالألياف"]],
     [/royal-canin-.*hairball/, ["Hairball care|العناية بكرات الشعر", "Fibre support|دعم بالألياف", "Digestive passage|دعم المرور الهضمي"]],
     [/royal-canin-.*hair-skin/, ["Skin support|دعم الجلد", "Coat care|العناية بالفرو", "Daily nutrition|تغذية يومية"]],
-    [/royal-canin-cat-dental/, ["Dental care|العناية بالأسنان", "Plaque control|تقليل البلاك", "Dry food|غذاء جاف"]],
-    [/royal-canin-sensible/, ["Sensitive digestion|للهضم الحساس", "Daily nutrition|تغذية يومية", "Dry food|غذاء جاف"]],
-    [/royal-canin-persian/, ["Persian cats|للقطط الشيرازية", "Adult nutrition|تغذية للبالغين", "Wet food|غذاء رطب"]],
+    [/royal-canin-cat-dental/, ["Dental care|العناية بالأسنان", "Plaque control|تقليل البلاك", "Dry food|دراي فود"]],
+    [/royal-canin-sensible/, ["Sensitive digestion|للهضم الحساس", "Daily nutrition|تغذية يومية", "Dry food|دراي فود"]],
+    [/royal-canin-persian/, ["Persian cats|للقطط الشيرازية", "Adult nutrition|تغذية للبالغين", "Wet food|ويت فود"]],
     [/royal-canin-.*digestive/, ["Digestive care|العناية بالهضم", "Daily nutrition|تغذية يومية", "For cats|للقطط"]],
     [/royal-canin-.*sterilised/, ["Weight care|العناية بالوزن", "Controlled calories|سعرات مضبوطة", "Urinary support|دعم المسالك البولية"]],
     [/royal-canin-recovery/, ["Energy support|دعم الطاقة", "Easy to digest|سهل الهضم", "Soft mousse|موس ناعم"]],
-    [/royal-canin-sensitivity/, ["Dietary sensitivity|دعم الحساسية الغذائية", "Chicken & rice|دجاج وأرز", "Wet diet|غذاء رطب"]],
+    [/royal-canin-sensitivity/, ["Dietary sensitivity|دعم الحساسية الغذائية", "Chicken & rice|دجاج وأرز", "Wet diet|ويت فود"]],
     [/virbac-cat-kj/, ["Kidney support|دعم الكلى", "Joint support|دعم المفاصل", "Vet diet|غذاء علاجي بيطري"]],
     [/virbac-.*-g-digestive/, ["Digestive support|دعم الهضم", "Vet diet|غذاء علاجي بيطري", "Targeted nutrition|تغذية مخصصة"]],
     [/virbac-.*-w-weight/, ["Weight management|إدارة الوزن", "Diabetes support|دعم حالات السكري", "Vet diet|غذاء علاجي بيطري"]],
@@ -112,11 +112,11 @@
     [/virbac-cat-u-urinary/, ["Urinary support|دعم المسالك البولية", "Vet diet|غذاء علاجي بيطري", "For cats|للقطط"]],
     [/virbac-dog-k-kidney/, ["Kidney support|دعم الكلى", "Vet diet|غذاء علاجي بيطري", "For dogs|للكلاب"]],
     [/virbac-dog-a-hypoallergy/, ["Food intolerance care|دعم عدم تحمل الطعام", "Hydrolysed fish|بروتين سمك متحلل", "Vet diet|غذاء علاجي بيطري"]],
-    [/virbac-cat-adult-sterilised/, ["Adult nutrition|تغذية للبالغين", "For neutered cats|للقطط المعقمة", "Dry food|غذاء جاف"]],
-    [/virbac-cat-kitten-pre-neutered/, ["Kitten nutrition|تغذية للقطط الصغيرة", "Before neutering|قبل التعقيم", "Dry food|غذاء جاف"]],
-    [/virbac-dog-adult-large-medium/, ["Adult nutrition|تغذية للكلاب البالغة", "Medium & large dogs|للكلاب المتوسطة والكبيرة", "Dry food|غذاء جاف"]],
-    [/virbac-dog-adult-small-toy/, ["Adult nutrition|تغذية للكلاب البالغة", "Small & toy breeds|للسلالات الصغيرة", "Dry food|غذاء جاف"]],
-    [/virbac-dog-baby-large-medium/, ["Puppy nutrition|تغذية للجراء", "Medium & large breeds|للسلالات المتوسطة والكبيرة", "Dry food|غذاء جاف"]]
+    [/virbac-cat-adult-sterilised/, ["Adult nutrition|تغذية للبالغين", "For neutered cats|للقطط المعقمة", "Dry food|دراي فود"]],
+    [/virbac-cat-kitten-pre-neutered/, ["Kitten nutrition|تغذية للقطط الصغيرة", "Before neutering|قبل التعقيم", "Dry food|دراي فود"]],
+    [/virbac-dog-adult-large-medium/, ["Adult nutrition|تغذية للكلاب البالغة", "Medium & large dogs|للكلاب المتوسطة والكبيرة", "Dry food|دراي فود"]],
+    [/virbac-dog-adult-small-toy/, ["Adult nutrition|تغذية للكلاب البالغة", "Small & toy breeds|للسلالات الصغيرة", "Dry food|دراي فود"]],
+    [/virbac-dog-baby-large-medium/, ["Puppy nutrition|تغذية للجراء", "Medium & large breeds|للسلالات المتوسطة والكبيرة", "Dry food|دراي فود"]]
   ];
   var flavours = [
     [/tuna.*shrimp/, "Tuna & shrimp|تونة وروبيان"], [/chicken.*crab/, "Chicken & crab|دجاج وسرطان البحر"],
@@ -190,7 +190,7 @@
         if (flavours[j][0].test(id)) { flavour = flavours[j][1]; break; }
       }
       var text = (p.name + " " + (p.desc || "")).toLowerCase();
-      var texture = p.cat === "dry-food" ? "Dry food|غذاء جاف" : /jelly/.test(text) ? "In jelly|بالجيلي" : /gravy/.test(text) ? "In gravy|بالمرق" : /broth/.test(text) ? "Meat broth|مرق اللحم" : "Wet food|غذاء رطب";
+      var texture = p.cat === "dry-food" ? "Dry food|دراي فود" : /jelly/.test(text) ? "In jelly|بالجيلي" : /gravy/.test(text) ? "In gravy|بالمرق" : /broth/.test(text) ? "Meat broth|مرق اللحم" : "Wet food|ويت فود";
       var stage = /kitten|babycat/.test(text) ? "For kittens|للقطط الصغيرة" : /puppy|puppies/.test(text) ? "For puppies|للجراء" : /sterilis/.test(text) ? "For sterilised cats|للقطط المعقمة" : p.pet === "dogs" ? "For dogs|للكلاب" : "For cats|للقطط";
       list = [flavour || stage, texture, flavour ? stage : (/complete/.test(text) ? "Complete meal|وجبة كاملة" : "Daily feeding|للتغذية اليومية")];
       if (/complementary/.test(text)) list[2] = "Complementary food|غذاء تكميلي";

@@ -134,6 +134,67 @@
     if (p && !p.was && p.price != null && o.price > 0 && o.price < p.price) { p.was = p.price; p.price = o.price; }
   });
 
+  // Pack sizes written only in English get an Arabic version (30 ml -> 30 مل).
+  // A sizeAr written in products.js always wins.
+  function sizeAr(size) {
+    function count(n, word) { return n + " " + word + (n > 10 && n < 100 ? "ًا" : ""); } // 30 قرصًا, 100 قرص
+    var s = size
+      .replace(/^(\d+) strip x (\d+) tablets$/i, function (_, a, b) { return (a === "1" ? "شريط " : a + " شرائط × ") + count(b, "قرص"); })
+      .replace(/^(\d+) sachets × (\d+) g$/i, "$1 أكياس × $2 جم")
+      .replace(/^(\d+) g pouch$/i, "كيس $1 جم")
+      .replace(/(\d) ?droppers/i, "$1 أمبولات")
+      .replace(/(\d) ?ml\b/gi, "$1 مل").replace(/(\d) ?kg\b/gi, "$1 كجم").replace(/(\d) ?g\b/gi, "$1 جم").replace(/(\d) ?L\b/g, "$1 لتر")
+      .replace(/(\d) ?capsules/i, "$1 كبسولة").replace(/(\d+) ?tablets/i, function (_, n) { return count(n, "قرص"); }).replace(/(\d+) ?wipes/i, function (_, n) { return count(n, "منديل"); });
+    return /[a-z]/i.test(s) ? "" : s;
+  }
+  window.GOOFY_PRODUCTS.forEach(function (p) {
+    if (p.size && !p.sizeAr) { var a = sizeAr(p.size); if (a !== p.size) p.sizeAr = a; }
+  });
+
+  /* Search. Customers write brand names in Arabic letters, skip the hamza, and say "اكل قطط".
+     SOUNDS: the Arabic spellings people use for a word in the product name or brand. Add more here. */
+  var SOUNDS = {
+    "royal": "رويال", "canin": "كانين كنين كانن", "virbac": "فيرباك فايرباك", "bravecto": "برافيكتو برافكتو",
+    "zoetis": "زويتس زوتس", "simparica": "سيمباريكا سمباريكا", "trio": "تريو", "revolution": "ريفوليوشن ريفليوشن",
+    "bestpet": "بست بيست بيت بستبيت بيستبيت", "purina": "بورينا", "felix": "فيليكس فلكس", "procat": "بروكات برو كات",
+    "wanpy": "وانبي ونبي", "forvet": "فورفيت", "vetplus": "فيت بلس فيتبلس", "vetexpert": "فيت اكسبرت", "future": "فيوتشر",
+    "omniguard": "اومني جارد اومنيجارد", "alpha": "الفا", "kiki": "كيكي", "mi": "مي", "gato": "جاتو", "candy": "كاندي", "cat": "كات",
+    "legends": "ليجندز", "doodzy": "دودزي", "primigo": "بريميجو", "quinorin": "كوينورين كينورين", "effitix": "ايفيتكس افيتكس",
+    "urinary": "يوريناري", "renal": "رينال", "hairball": "هيربول", "kitten": "كيتن", "calciron": "كالسيرون", "mento": "مينتو", "fresh": "فريش",
+    "samylin": "ساميلين", "bublo": "بوبلو", "shampoo": "شامبو", "spray": "سبراي بخاخ", "wipes": "مناديل وايبس", "litter": "رمل ليتر", "treat": "تريت تريتس"
+  };
+  var CAT_WORDS = {
+    "dry-food": "dry food دراي فود اكل طعام جاف", "wet-food": "wet food ويت فود اكل طعام رطب باوتش",
+    "supplements": "healthcare رعايه صحيه دواء ادويه علاج فيتامينات", "grooming": "grooming عنايه نظافه استحمام", "litter": "litter رمل ليتر"
+  };
+  var PET_WORDS = { dogs: "dog dogs كلب كلاب", cats: "cat cats قطه قطط", both: "dog dogs cat cats كلب كلاب قطه قطط" };
+  function words(text) {
+    return String(text || "").toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .split(/[^a-z0-9\u0621-\u064A]+/).filter(Boolean)
+      .map(function (w) { return w.length > 4 ? w.replace(/^(وال|بال|لل|ال)/, "") : w; });
+  }
+  function hasAll(list, terms) {
+    return terms.every(function (t) { return list.some(function (w) { return w.indexOf(t) === 0; }); });
+  }
+  Store.search = function (list, query) {
+    var terms = words(query);
+    if (!terms.length) return list;
+    function main(p) {
+      if (!p._main) {
+        var base = words([p.name, p.nameAr, p.brand, p.id].join(" "));
+        var groups = ((window.GOOFY_GROUPS || {})[p.cat] || []).filter(function (g) { return g.items.indexOf(p.id) !== -1; })
+          .map(function (g) { return g.name + " " + g.nameAr; }).join(" ");
+        p._main = base.concat(words([base.map(function (w) { return SOUNDS[w] || ""; }).join(" "),
+          CAT_WORDS[p.cat], PET_WORDS[p.pet], groups, Store.isBest(p) ? Store.bestWords : ""].join(" ")));
+      }
+      return p._main;
+    }
+    // Names, brands, categories first. Only when nothing fits there, look inside the descriptions.
+    var hits = list.filter(function (p) { return hasAll(main(p), terms); });
+    return hits.length ? hits : list.filter(function (p) { return hasAll(main(p).concat(words(p.desc + " " + p.descAr)), terms); });
+  };
+
   // A product photo with no small version yet still shows: use the full photo instead.
   document.addEventListener("error", function (e) {
     var full = e.target.getAttribute && e.target.getAttribute("data-full");
