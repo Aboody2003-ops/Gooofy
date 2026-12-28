@@ -160,7 +160,7 @@
     "wanpy": "وانبي ونبي", "forvet": "فورفيت", "vetplus": "فيت بلس فيتبلس", "vetexpert": "فيت اكسبرت", "future": "فيوتشر",
     "omniguard": "اومني جارد اومنيجارد", "alpha": "الفا", "kiki": "كيكي", "mi": "مي", "gato": "جاتو", "candy": "كاندي", "cat": "كات",
     "legends": "ليجندز", "doodzy": "دودزي", "primigo": "بريميجو", "quinorin": "كوينورين كينورين", "effitix": "ايفيتكس افيتكس",
-    "livisto": "ليفيستو لفيستو", "caninua": "كانينوا", "eva": "ايفا", "pharma": "فارما", "covalent": "كوفالنت", "otox": "اوتوكس", "pti": "بي تي اي", "vitara": "فيتارا",
+    "livisto": "ليفيستو لفيستو", "caninua": "كانينوا", "eva": "ايفا", "pharma": "فارما", "covalent": "كوفالنت", "cova": "كوفا", "foam": "فوم", "vetalix": "فيتاليكس", "pronefra": "برونيفرا", "complivit": "كومبليفيت كومبليفت", "lunever": "لونيفر", "caninu": "كانينو", "otox": "اوتوكس", "pti": "بي تي اي", "vitara": "فيتارا",
     "urinary": "يوريناري", "renal": "رينال", "hairball": "هيربول", "kitten": "كيتن", "calciron": "كالسيرون", "mento": "مينتو", "fresh": "فريش",
     "samylin": "ساميلين", "bublo": "بوبلو", "shampoo": "شامبو", "spray": "سبراي بخاخ", "wipes": "مناديل وايبس", "litter": "رمل ليتر", "treat": "تريت تريتس"
   };

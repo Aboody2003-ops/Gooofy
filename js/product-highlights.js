@@ -78,7 +78,7 @@
     [/primigo-az/, ["Multivitamins|فيتامينات متعددة", "Chewable tablets|أقراص قابلة للمضغ", "Nutritional support|دعم غذائي"]],
     [/primigo-boost/, ["Supplement|مكمل غذائي", "Paste format|على هيئة معجون", "For pets|للحيوانات الأليفة"]],
     [/cova-foam/, ["No-rinse cleansing|تنظيف دون شطف", "Lavender scent|برائحة اللافندر", "Foam shampoo|شامبو رغوي"]],
-    [/cova-shampoo/, ["Antifungal care|مضاد للفطريات", "Antibacterial care|مضاد للبكتيريا", "Shampoo format|على هيئة شامبو"]],
+    [/cova-shampoo/, ["Everyday bath|للاستحمام العادي", "Two scents|رائحتان للاختيار", "Dogs & cats|للكلاب والقطط"]],
     [/otox-ear-drops/, ["Ear care|العناية بالأذن", "Ear drops|قطرات للأذن", "For cats & dogs|للقطط والكلاب"]],
     [/livisto-promovit/, ["Multivitamins|فيتامينات متعددة", "Minerals & amino acids|معادن وأحماض أمينية", "Daily supplement|مكمل يومي"]],
     [/pti-immunomax/, ["Supplement|مكمل غذائي", "For cats|للقطط", "Liquid format|على هيئة سائل"]],
