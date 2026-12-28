@@ -159,7 +159,7 @@
           '<a class="card-name" href="' + link + '">' + S.esc(S.loc(p, "name")) + '</a>' +
           // Stars show only once a product has real reviews (add rating: 4.8, reviews: 12 in products.js)
           (p.rating ? '<div class="card-rating" aria-label="' + S.esc(p.rating + " / 5") + '"><span aria-hidden="true">★</span> ' + S.esc(String(p.rating)) + (p.reviews ? ' <small>(' + S.esc(String(p.reviews)) + ')</small>' : '') + '</div>' : '') +
-          (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size") + (S.hasScents(p) ? " · " + T("scents.count", { n: p.scents.length }) : "")) + '</span>' : '') +
+          (S.loc(p, "size") ? '<span class="card-quantity">' + S.esc(S.loc(p, "size") + (S.hasScents(p) ? " · " + T("scents.count", { n: p.scents.filter(function (s) { return !S.scentOut(s); }).length }) : "")) + '</span>' : '') +
           '<div class="card-foot"><span class="price ' + (p.price == null ? "ask" : "has") + '">' + S.esc(S.price(p.price)) + '</span>' +
             S.wasPrice(p) +
             (!p.stock ? '<span class="oos">' + S.esc(T("card.oos")) + '</span>' : '') +

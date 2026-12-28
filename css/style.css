@@ -472,6 +472,13 @@ body[data-page="cart"] .cart-float { display: none; }
 button.variant-option { background: none; font: inherit; cursor: pointer; }
 .variant-option:hover { border-color: var(--teal, #24776f); }
 .scent-options .variant-option { min-height: 44px; padding: 7px 16px; }
+.variant-option.is-out { display: inline-flex; align-items: center; gap: 7px; border-style: dashed; background: #f3f4f5; color: #5d6670; }
+.variant-option.is-out svg { flex: none; color: #b3261e; }
+.variant-option.is-out span { text-decoration: line-through; }
+.variant-option.is-out:hover { border-color: #b3261e; }
+.prod-thumb.is-out { position: relative; }
+.prod-thumb.is-out img { opacity: .4; }
+.prod-thumb.is-out::after { content: ""; position: absolute; inset: 22%; pointer-events: none; background: linear-gradient(45deg, transparent 47%, #b3261e 47%, #b3261e 53%, transparent 53%), linear-gradient(-45deg, transparent 47%, #b3261e 47%, #b3261e 53%, transparent 53%); }
 .scent-need { margin: 0; color: #b3261e; font-weight: 600; font-size: .95rem; }
 .scent-need[hidden] { display: none; }
 .variant-option.active { border-color: var(--teal, #24776f); background: var(--teal, #24776f); color: #fff; }
@@ -484,6 +491,7 @@ button.variant-option { background: none; font: inherit; cursor: pointer; }
 .prod-img > img { width: 100%; height: clamp(230px, 29vw, 370px); object-fit: contain; background: transparent; }
 .prod-img .ph { min-height: 230px; }
 .prod-stock-badge { position: absolute; top: 12px; inset-inline-start: 12px; background: var(--butter-l); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 700 .75rem var(--body); }
+.prod-stock-badge.is-out { background: #b3261e; color: #fff; }
 .prod-img .card-fav { top: 10px; inset-inline-end: 10px; }
 .prod-highlights { display: grid; grid-template-rows: repeat(3, 1fr); gap: 8px; }
 .prod-highlight { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 8px 4px; border-radius: 15px; background: var(--mint); color: var(--teal-d); font: 700 .8rem/1.2 var(--body); overflow-wrap: anywhere; }

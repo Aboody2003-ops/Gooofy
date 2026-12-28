@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261228-2335b">
-<script src="js/config.js?v=20261228-2335b"></script>
-<script src="js/i18n.js?v=20261228-2335b"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229-0030">
+<script src="js/config.js?v=20261229-0030"></script>
+<script src="js/i18n.js?v=20261229-0030"></script>
 </head>
 <body data-page="cart" data-title="t.cart">
 <div id="site-header"></div>
@@ -27,10 +27,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20261228-2335b"></script>
-<script src="js/store.js?v=20261228-2335b"></script>
-<script src="js/art.js?v=20261228-2335b"></script>
-<script src="js/components.js?v=20261228-2335b"></script>
+<script src="js/products.js?v=20261229-0030"></script>
+<script src="js/store.js?v=20261229-0030"></script>
+<script src="js/art.js?v=20261229-0030"></script>
+<script src="js/components.js?v=20261229-0030"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
@@ -53,7 +53,7 @@
 
     var rows = items.map(function (i) {
       var p = S.product(i.id);
-      var sc = S.scent(p, i.scent), noScent = S.hasScents(p) && !sc;
+      var sc = S.scent(p, i.scent), noScent = S.hasScents(p) && !sc, scOut = S.scentOut(sc);
       var pname = S.loc(p, "name");
       var label = pname + (sc ? " - " + S.loc(sc, "name") : "");
       var line = p.price == null ? T("price.request") : S.price(p.price * i.qty);
@@ -63,9 +63,10 @@
           '<div class="muted" style="font-size:.9rem">' + S.esc([p.brand, S.loc(p, "size")].filter(Boolean).join(" · ")) + '</div>' +
           (sc ? '<div style="font-size:.9rem;font-weight:600">' + S.esc(T("scent.label", { s: S.loc(sc, "name") })) + '</div>' : "") +
           (noScent ? '<div class="notice" role="status">' + S.esc(T("cart.scent.pick")) + '</div>' : "") +
+          (p.stock && scOut ? '<div class="notice" role="status">' + S.esc(T("cart.scent.out")) + '</div>' : "") +
           (p.stock ? "" : '<div class="notice" role="status">' + S.esc(T("cart.stock")) + '</div>') +
           '<button type="button" class="linkbtn" data-remove="' + S.esc(i.key) + '">' + S.esc(T("cart.remove")) + '</button></div>' +
-        '<div class="qty"><button type="button" data-dec="' + S.esc(i.key) + '" aria-label="' + S.esc(T("cart.dec", { n: label })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-inc="' + S.esc(i.key) + '" aria-label="' + S.esc(T("cart.inc", { n: label })) + '"' + (p.stock ? "" : " disabled") + '>+</button></div>' +
+        '<div class="qty"><button type="button" data-dec="' + S.esc(i.key) + '" aria-label="' + S.esc(T("cart.dec", { n: label })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-inc="' + S.esc(i.key) + '" aria-label="' + S.esc(T("cart.inc", { n: label })) + '"' + (p.stock && !scOut ? "" : " disabled") + '>+</button></div>' +
         '<b style="min-width:110px;text-align:end">' + S.esc(line) + '</b></div>';
     }).join("");
 
@@ -106,7 +107,7 @@
     var addr = document.getElementById("o-addr").value.trim();
     var note = document.getElementById("o-note").value.trim();
     var err = document.getElementById("o-err");
-    if (S.cart().some(function (i) { var p = S.product(i.id); return !p || !p.stock; })) { err.textContent = T("cart.err.stock"); return; }
+    if (S.cart().some(function (i) { var p = S.product(i.id); return !p || !p.stock || S.scentOut(S.scent(p, i.scent)); })) { err.textContent = T("cart.err.stock"); return; }
     if (S.cart().some(function (i) { var p = S.product(i.id); return S.hasScents(p) && !S.scent(p, i.scent); })) { err.textContent = T("cart.err.scent"); return; }
     if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
     err.textContent = "";

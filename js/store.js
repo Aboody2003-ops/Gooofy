@@ -58,6 +58,8 @@
       return ((p && p.scents) || []).filter(function (s) { return s.id === scentId; })[0] || null;
     },
     hasScents: function (p) { return !!(p && p.scents && p.scents.length); },
+    // A scent marked "stock":false in products.js is shown with an X and cannot be ordered.
+    scentOut: function (s) { return !!s && s.stock === false; },
     count: function () {
       return Store.cart().reduce(function (n, i) { return n + i.qty; }, 0);
     },
