@@ -24,6 +24,7 @@ A simple pet shop website with no server and no monthly platform fee. Customers 
 Every page has a language button at the top ("العربية" / "English"). Arabic switches the whole site to right-to-left. The choice is remembered on the visitor's phone. You can also send a link that opens in Arabic by adding `?lang=ar`, for example `https://goofypetshop.com/?lang=ar`.
 
 - Which language a first-time visitor sees: `defaultLang` in `js/config.js` (`"auto"` follows their phone, `"ar"` or `"en"` forces one).
+- Light or dark colours for a first-time visitor: `defaultTheme` in `js/config.js` (`"auto"` follows their phone, `"light"` or `"dark"` forces one). The dark colours are at the end of `css/style.css`.
 - Product names, descriptions and sizes: add `nameAr`, `descAr`, `sizeAr` next to the English ones in `js/products.js`. If you skip them, the English text shows on the Arabic site.
 - Opening hours, delivery and payment text, service names and visit times also have Arabic versions in `js/config.js` (the lines ending in `Ar`).
 - Menu, buttons and messages: `js/i18n.js`. The FAQ, policies and About pages have the English and Arabic text side by side in each HTML file.
