@@ -45,6 +45,20 @@
     wasPrice: function (p) {
       return p.was ? '<s class="price-was"><span class="sr">' + Store.esc(I18N.t("price.was")) + ' </span>' + Store.esc(Store.price(p.was)) + '</s>' : '';
     },
+    // Buy more, pay less (tips.multi in js/config.js): the % off for this product at this quantity.
+    multiPct: function (p, qty) {
+      var m = (G.tips || {}).multi || {};
+      if (!p || p.price == null || (m.ids || []).indexOf(p.id) === -1) return 0;
+      return (qty >= 3 ? m.three : qty === 2 ? m.two : 0) || 0;
+    },
+    linePrice: function (p, qty) { return p.price == null ? null : Math.round(p.price * qty * (100 - Store.multiPct(p, qty)) / 100); },
+    // What the line would cost without the offer and without the quantity discount
+    lineBefore: function (p, qty) { return p.price == null ? null : ((G.tips || {}).savings && p.was ? p.was : p.price) * qty; },
+    // Free delivery: how much is still missing, 0 when reached, null when there is no free delivery
+    freeLeft: function () {
+      var from = (G.tips || {}).freeDeliveryFrom;
+      return from ? Math.max(0, from - Store.total().sum) : null;
+    },
     // Best sellers are the ids listed in js/config.js (bestSellers).
     isBest: function (p) { return (window.GOOFY.bestSellers || []).indexOf(p.id) !== -1; },
     // Extra words the shop search accepts for a best seller, in English and Arabic spellings.
@@ -85,7 +99,7 @@
       var sum = Store.cart().reduce(function (n, i) {
         var p = Store.product(i.id);
         if (p.price == null) { unknown = true; return n; }
-        return n + p.price * i.qty;
+        return n + Store.linePrice(p, i.qty);
       }, 0);
       return { sum: sum, unknown: unknown };
     },

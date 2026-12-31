@@ -29,6 +29,7 @@
 <script src="js/product-highlights.js?v=20261231-2359"></script>
 <script src="js/store.js?v=20261231-2359"></script>
 <script src="js/components.js?v=20261231-2359"></script>
+<script src="js/tips.js?v=20261231-2359"></script>
 <script>
 (function () {
   var S = window.Store, T = window.I18N.t;
@@ -130,10 +131,10 @@
       '<span class="prod-price' + (p.price == null ? ' ask' : '') + '">' + S.esc(S.price(p.price)) + '</span>' +
       S.wasPrice(p) +
       '<div class="prod-tags">' + productFacts.map(function (label) { return '<span>' + S.esc(label) + '</span>'; }).join("") + '</div>' +
-      variantsHtml + scentsHtml +
+      variantsHtml + scentsHtml + (p.stock ? window.Tips.multi(p) : '') +
       (p.stock ? '<div class="prod-buy-controls"><button class="btn prod-add" id="add" type="button">' + S.esc(T("card.add")) + '</button>' +
         '<div class="prod-secondary-actions"><div class="qty"><button type="button" id="minus" aria-label="' + S.esc(T("prod.dec")) + '">&minus;</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="' + S.esc(T("prod.inc")) + '">+</button></div>' +
-        '<a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div></div>'
+        '<a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div></div>' + window.Tips.promises()
         : '<span class="oos">' + S.esc(T("prod.oos")) + '</span>') +
       (S.loc(p, "short") ? '<p class="p-short">' + S.esc(S.loc(p, "short")) + '</p>' : "") +
       glanceHtml + '</div></div>' + detailsHtml + relatedHtml;
@@ -189,8 +190,20 @@
   if (scent) pickScent(scent);
   if (p.stock) {
     var q = document.getElementById("qty");
-    document.getElementById("minus").addEventListener("click", function () { qty = Math.max(1, qty - 1); q.textContent = qty; });
-    document.getElementById("plus").addEventListener("click", function () { qty = Math.min(20, qty + 1); q.textContent = qty; });
+    function setQty(n) {
+      qty = Math.min(20, Math.max(1, n));
+      q.textContent = qty;
+      // Buy more, pay less: mark the matching choice and show the price for this quantity
+      document.querySelectorAll("[data-multi]").forEach(function (b) {
+        b.setAttribute("aria-pressed", +b.getAttribute("data-multi") === Math.min(3, qty) ? "true" : "false");
+        document.querySelector(".buy-bar .buy-price").textContent = S.price(S.linePrice(p, qty));
+      });
+    }
+    document.getElementById("minus").addEventListener("click", function () { setQty(qty - 1); });
+    document.getElementById("plus").addEventListener("click", function () { setQty(qty + 1); });
+    document.querySelectorAll("[data-multi]").forEach(function (b) {
+      b.addEventListener("click", function () { setQty(+b.getAttribute("data-multi")); });
+    });
     document.getElementById("add").addEventListener("click", function () {
       if (scents.length && !scent) {
         var need = document.getElementById("scent-need");
@@ -200,7 +213,8 @@
         return;
       }
       S.add(p.id, qty, scent && scent.id);
-      window.Components.toast(T("toast.added") + (scent ? ": " + S.loc(scent, "name") : ""));
+      if ((window.GOOFY.tips || {}).drawer) window.Tips.open(p.id, scent && scent.id);
+      else window.Components.toast(T("toast.added") + (scent ? ": " + S.loc(scent, "name") : ""));
     });
   }
 })();

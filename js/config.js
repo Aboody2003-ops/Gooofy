@@ -39,6 +39,18 @@ window.GOOFY = {
   offers: [
   ],
 
+  // Sales tips. Each one is off until it is switched on here (true, or a number / list).
+  tips: {
+    freeDeliveryFrom: 0,      // order total in EGP that gets free delivery, e.g. 1000. 0 = no free delivery
+    freeDeliveryBar: false,   // 1. progress bar in the cart ("add X more for free delivery")
+    freeDeliveryNews: false,  // 2. free delivery message in the strip at the top of every page
+    promises: false,          // 3. delivery, payment and returns lines under "Add to cart"
+    multi: { two: 0, three: 0, ids: [] }, // 4. buy more, pay less: % off for 2 and for 3 or more, on these product ids
+    drawer: false,            // 5. the cart slides in after "Add to cart" on a product page
+    suggest: [],              // 6. product ids offered inside the cart, best ones first (no medicines)
+    savings: false            // 7. old price and "you save" inside the cart, for products in offers
+  },
+
   // Social pages shown as icons in the footer. Paste the full link, e.g. "https://facebook.com/yourpage".
   // Leave "" to hide that icon.
   facebook: "https://www.facebook.com/profile.php?id=61561441154354",
