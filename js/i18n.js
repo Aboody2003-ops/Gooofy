@@ -189,6 +189,8 @@
     "home.offers": ["Offers", "العروض"],
     "offer.visit.h": ["Home vet visits", "زيارات بيطرية منزلية"],
     "offer.visit.p": ["25% off our first 10 home visits. Limited slots available.", "خصم 25% على أول 10 زيارات منزلية. الأماكن محدودة."],
+    "offer.free.big": ["Free", "مجاني"],
+    "offer.free.p": ["On shop orders over {free} EGP, anywhere in Cairo.", "لطلبات المتجر فوق {free} جنيه، في كل القاهرة."],
     "price.was": ["Before", "قبل الخصم"],
     "home.food": ["Dry and wet food", "دراي فود وويت فود"],
     "home.tick": ["Flea and tick protection", "الحماية من البراغيث والقراد"],

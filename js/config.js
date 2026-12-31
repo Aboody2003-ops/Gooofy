@@ -16,7 +16,7 @@ window.GOOFY = {
   //   "auto" = dark if their phone/computer is set to dark mode, otherwise light
   //   "light" = always start light      "dark" = always start dark
   // Visitors can switch at any time with the moon / sun button at the top of every page.
-  defaultTheme: "auto",
+  defaultTheme: "light",
 
   // WhatsApp number in international format, digits only, no + or spaces.
   // Example: "201001234567". Orders are sent to this number.

@@ -86,13 +86,13 @@
     box.id = "drawer";
     box.className = "drawer";
     box.setAttribute("aria-labelledby", "drawer-h");
-    // The panel takes the focus when the cart opens, so no button looks selected
-    box.innerHTML = '<div class="drawer-in" tabindex="-1"></div>';
-    panel = box.firstChild;
+    box.tabIndex = -1;
+    box.innerHTML = '<div class="drawer-dim"></div><div class="drawer-in" tabindex="-1"></div>';
+    panel = box.lastChild;
     document.body.appendChild(box);
     box.addEventListener("click", function (ev) {
       var t = ev.target, b = t.closest("[data-dqty]");
-      if (t === box || t.closest("[data-close]")) { slideOut(); return; }
+      if (t === box || t.closest(".drawer-dim, [data-close]")) { slideOut(); return; }
       if (b) S.setQty(b.getAttribute("data-dqty"), Math.min(20, +b.getAttribute("data-n")));
     });
     box.addEventListener("cancel", function (ev) { ev.preventDefault(); slideOut(); }); // Esc, or back on Android
@@ -102,17 +102,22 @@
 
   function slideIn() {
     clearTimeout(closing); closing = 0;
-    if (!box.open) box.showModal();
-    panel.focus({ preventScroll: true });
-    box.scrollLeft = 0; // focusing a panel that is still off screen can scroll it into view, which skips the slide
-    void getComputedStyle(panel).transform; // start from outside the screen
-    box.classList.add("show");
+    if (!box.open) {
+      // Nothing inside may take the focus while it is still off screen: phone browsers scroll to the focused
+      // element, and the cart then seems to come from both sides. The dialog itself, always in place, takes it.
+      panel.style.visibility = "hidden";
+      box.showModal();
+      box.focus({ preventScroll: true });
+      panel.style.visibility = "";
+    }
+    // Let the browser draw the cart off screen first, then slide, so the first frames do not stutter
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (box.open && !closing) box.classList.add("show"); }); });
   }
   function slideOut() {
     if (closing || !box.open) return;
     panel.style.transform = "";
     box.classList.remove("show");
-    closing = setTimeout(function () { closing = 0; box.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+    closing = setTimeout(function () { closing = 0; box.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 340);
   }
 
   // Phones: drag the cart back to its side to close it
@@ -125,12 +130,17 @@
       side = document.documentElement.dir === "rtl" ? -1 : 1;
     }, { passive: true });
     box.addEventListener("touchmove", function (ev) {
-      if (drag === false) return;
+      if (drag === false) {
+        // Up and down scrolls the list, never the page behind it
+        var list = ev.target.closest(".drawer-body");
+        if (ev.cancelable && !(list && (list.scrollHeight > list.clientHeight || ev.target.closest(".suggest-row")))) ev.preventDefault();
+        return;
+      }
       var mx = (ev.touches[0].clientX - x) * side, my = Math.abs(ev.touches[0].clientY - y);
       if (drag === null) {
-        if (Math.abs(mx) < 8 && my < 8) return;
+        if (Math.abs(mx) < 8 && my < 8) { if (ev.cancelable && !ev.target.closest(".drawer-body")) ev.preventDefault(); return; }
         drag = mx > my; // up and down is normal scrolling
-        if (!drag) return;
+        if (!drag) { if (ev.cancelable && !ev.target.closest(".drawer-body")) ev.preventDefault(); return; }
         box.classList.add("dragging");
       }
       ev.preventDefault();
