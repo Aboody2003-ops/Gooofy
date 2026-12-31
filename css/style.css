@@ -1206,24 +1206,26 @@ html[dir="rtl"] .multi-opt { font-family: Cairo, sans-serif; }
 .suggest-card { flex: 0 0 122px; display: flex; flex-direction: column; gap: 4px; }
 .suggest-img { position: relative; aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
 .suggest-img img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
-.suggest-add, .suggest-add:hover { position: absolute; bottom: 6px; inset-inline-end: 6px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: var(--teal); color: #fff; cursor: pointer; }
+.suggest-add, .suggest-add:hover { position: absolute; bottom: 6px; inset-inline-end: 6px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: var(--teal); color: #fff; cursor: pointer; }
 .suggest-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .85rem; line-height: 1.4; color: var(--ink); }
 .suggest-card > b { margin-top: auto; font-size: .95rem; color: var(--teal-d); }
 
-.drawer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--ink); background: rgba(16,48,45,0); transition: background-color .28s ease; }
+.drawer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; overflow: clip; color: var(--ink); background: none; outline: none; touch-action: none; }
 .drawer::backdrop { background: none; }
-.drawer.show { background: rgba(16,48,45,.5); }
-.drawer-in { position: absolute; inset-block: 0; inset-inline-end: 0; width: min(420px, 90vw); display: flex; flex-direction: column; background: #fff; outline: none; transform: translateX(102%); transition: transform .28s cubic-bezier(.4,0,.6,1); will-change: transform; }
-html[dir="rtl"] .drawer-in { transform: translateX(-102%); }
-.drawer.show .drawer-in, html[dir="rtl"] .drawer.show .drawer-in { transform: none; transition: transform .38s cubic-bezier(.22,.8,.26,1); }
-.drawer.dragging .drawer-in, html[dir="rtl"] .drawer.dragging .drawer-in { transition: none; }
-@media (prefers-reduced-motion: reduce) { .drawer, .drawer .drawer-in, .drawer.show .drawer-in, html[dir="rtl"] .drawer.show .drawer-in { transition: none; } }
-@media (max-width: 760px) { html:has(.drawer[open]) { overflow: hidden; } } /* the page behind does not scroll */
+.drawer-dim { position: absolute; inset: 0; background: rgb(16,48,45); opacity: 0; transition: opacity .32s ease; }
+.drawer.show .drawer-dim { opacity: .5; transition-duration: .42s; }
+/* Only transform and opacity move, so the slide stays smooth on phones. English: right side. Arabic: left side. */
+.drawer-in { --away: 102%; position: absolute; inset-block: 0; inset-inline-end: 0; width: min(420px, 90vw); display: flex; flex-direction: column; background: #fff; outline: none; transform: translate3d(var(--away), 0, 0); transition: transform .32s cubic-bezier(.4,0,.7,.2); will-change: transform; }
+html[dir="rtl"] .drawer-in { --away: -102%; }
+.drawer.show .drawer-in { transform: translate3d(0, 0, 0); transition: transform .46s cubic-bezier(.3,.75,.2,1); }
+.drawer.dragging .drawer-in { transition: none; }
+@media (prefers-reduced-motion: reduce) { .drawer-dim, .drawer .drawer-in, .drawer.show .drawer-in { transition: none; } }
 .drawer header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 6px; }
 .drawer header h2 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
 .drawer .count { position: static; }
 .drawer-x { width: 48px; height: 48px; margin-inline-end: -4px; touch-action: manipulation; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; }
-.drawer-in, .drawer-body { touch-action: pan-y; }
+.drawer-body { touch-action: pan-y; }
+.drawer .suggest-row { touch-action: pan-x pan-y; }
 .drawer-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 18px 14px; }
 .drawer-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .drawer-row .thumb { flex: none; width: 68px; height: 68px; border-radius: 12px; overflow: hidden; }
@@ -1231,9 +1233,10 @@ html[dir="rtl"] .drawer-in { transform: translateX(-102%); }
 .drawer-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1.4; }
 .drawer-info > small { color: var(--ink-2); }
 .just { display: inline-flex; align-items: center; gap: 4px; color: var(--wa); font-size: .82rem; font-weight: 600; }
-.drawer-foot .qty span { min-width: 30px; }
+.drawer-foot .qty span { min-width: 26px; font-size: .95rem; }
 .drawer-foot { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin-top: 4px; }
-.drawer-foot .qty button { width: 40px; height: 42px; touch-action: manipulation; }
+.drawer-foot .qty button { position: relative; width: 32px; height: 30px; font-size: 1.1rem; line-height: 1; padding: 0; touch-action: manipulation; }
+.drawer-foot .qty button::after { content: ""; position: absolute; inset: -8px -3px; } /* small to look at, easy to tap */
 @media (max-width: 760px) { .drawer-in { width: min(420px, 92vw); } .drawer-row { gap: 10px; } .drawer-row .thumb { width: 56px; height: 56px; } }
 .drawer-price { margin-inline-start: auto; text-align: end; white-space: nowrap; color: var(--teal-d); }
 .drawer footer { display: grid; gap: 8px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,48,45,.08); }
