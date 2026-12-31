@@ -44,7 +44,7 @@ window.GOOFY = {
     freeDeliveryBar: true,    // progress bar in the cart ("add X more for free delivery")
     freeDeliveryNews: true,   // free delivery message in the strip at the top of every page
     promises: true,           // delivery, payment and returns lines under "Add to cart"
-    drawer: true,             // the cart slides in after "Add to cart" on a product page
+    drawer: true,             // the cart slides in after "Add to cart" and the + on product cards
     savings: true,            // old price and "you save" in the cart; shows only for products listed in offers
     // Suggestions inside the cart: product ids, best ones first. Everyday items only, no medicines. [] = off
     suggest: ["wanpy-creamy-tuna-shrimp-70g", "omniguard-grooming-wipes", "kiki-cat-lavender-5l", "omniguard-eye-wipes", "bestpet-adult-chicken-400g", "mi-gato-jasmine-5l", "omniguard-deodorizing-spray"],

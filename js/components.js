@@ -265,7 +265,9 @@
       var b = e.target.closest ? e.target.closest("[data-add]") : null;
       if (!b) return;
       S.add(b.getAttribute("data-add"), 1);
-      C2.toast(T("toast.added"));
+      // The cart slides in (js/tips.js), except on the cart page itself
+      if (tips.drawer && window.Tips && page !== "cart") window.Tips.open(b.getAttribute("data-add"));
+      else C2.toast(T("toast.added"));
     });
     document.addEventListener("goofy:cart", updateCount);
     navGlide(nav);
