@@ -110,15 +110,25 @@
   <section class="section">
     <div class="wrap stack">
       <div class="mq-head"><h2 data-i18n="home.offers">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-offers" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-offers" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-      <div class="offer-visit" id="offer-visit" hidden>
-        <div class="offer-pct"><b data-i18n="hs5.pct">25%</b><span data-i18n="hs5.off">OFF</span></div>
-        <div class="offer-text">
-          <h3 data-i18n="offer.visit.h">Home vet visits</h3>
-          <p data-i18n="offer.visit.p">25% off our first 10 home visits. Limited slots available.</p>
+      <!-- Offers side by side; swipe or use the arrows. Product offers from js/config.js are added at the end. -->
+      <div class="mq offers-row" id="mq-offers">
+        <div class="offer-visit" id="offer-visit">
+          <div class="offer-pct"><b data-i18n="hs5.pct">25%</b><span data-i18n="hs5.off">OFF</span></div>
+          <div class="offer-text">
+            <h3 data-i18n="offer.visit.h">Home vet visits</h3>
+            <p data-i18n="offer.visit.p">25% off our first 10 home visits. Limited slots available.</p>
+          </div>
+          <a class="btn visit" href="book.html" data-i18n="hs5.btn">Book yours now</a>
         </div>
-        <a class="btn visit" href="book.html" data-i18n="hs5.btn">Book yours now</a>
+        <div class="offer-visit offer-free" data-free>
+          <div class="offer-pct"><b data-i18n="offer.free.big">Free</b></div>
+          <div class="offer-text">
+            <h3 data-i18n="hs7.h">Free delivery</h3>
+            <p data-i18n="offer.free.p">On shop orders over 2,500 EGP, anywhere in Cairo.</p>
+          </div>
+          <a class="btn" href="shop.html" data-i18n="hs7.btn">Start shopping</a>
+        </div>
       </div>
-      <div class="mq" id="mq-offers"></div>
     </div>
   </section>
   <section class="section tint">
@@ -210,7 +220,10 @@
   function strip(id, items) {
     var el = document.getElementById(id);
     if (!items.length) { el.closest("section").hidden = true; return; }
-    el.innerHTML = items.map(window.Components.card).join("");
+    el.insertAdjacentHTML("beforeend", items.map(window.Components.card).join(""));
+    arrows(id, el);
+  }
+  function arrows(id, el) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-mq-target="' + id + '"]'), function (btn) {
       btn.addEventListener("click", function () {
         var direction = btn.getAttribute("data-mq-scroll") === "left" ? -1 : 1;
@@ -222,12 +235,15 @@
   strip("mq-best", best.length ? best : PL.slice(0, 8));
   strip("mq-tick", byIds(G.fleaTick || []));
   strip("mq-food", byIds(G.homeFood || []));
-  // Offers: the home visit card and the product offers, both set in js/config.js
-  var offers = byIds((G.offers || []).map(function (o) { return o.id; })).filter(function (p) { return p.was; });
+  // Offers: the home visit card, the free delivery card and the product offers, all set in js/config.js
   var offersRow = document.getElementById("mq-offers");
-  document.getElementById("offer-visit").hidden = !G.visitOffer;
-  if (offers.length || !G.visitOffer) strip("mq-offers", offers);
-  else { offersRow.hidden = true; offersRow.closest("section").querySelector(".mq-controls").hidden = true; }
+  if (!G.visitOffer) document.getElementById("offer-visit").remove();
+  if (!G.freeDeliveryOver) offersRow.querySelector(".offer-free").remove();
+  offersRow.insertAdjacentHTML("beforeend", byIds((G.offers || []).map(function (o) { return o.id; })).filter(function (p) { return p.was; }).map(window.Components.card).join(""));
+  offersRow.closest("section").hidden = !offersRow.children.length;
+  offersRow.classList.toggle("single", offersRow.children.length === 1);
+  offersRow.closest("section").querySelector(".mq-controls").hidden = offersRow.children.length < 2;
+  arrows("mq-offers", offersRow);
 })();
 
 // Hero carousel: swipe and dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
@@ -235,9 +251,12 @@
   var view = document.getElementById("hs-view");
   var freeSlide = view.querySelector(".hs-7");
   if (!window.GOOFY.freeDeliveryOver) freeSlide.remove();
-  else [["cat", ".van-cat"], ["dog", ".van-dog"]].forEach(function (d) { // same drawings as the rest of the site
-    freeSlide.querySelector(d[1]).innerHTML = GOOFY_ART.svg(d[0], true);
-  });
+  else {
+    [["cat", ".van-cat"], ["dog", ".van-dog"]].forEach(function (d) { // same drawings as the rest of the site
+      freeSlide.querySelector(d[1]).innerHTML = GOOFY_ART.svg(d[0], true);
+    });
+    document.querySelector(".offer-free .offer-pct").appendChild(freeSlide.querySelector(".van").cloneNode(true));
+  }
   var slides = view.querySelectorAll(".hs-slide"), dots = document.getElementById("hs-dots");
   var rtl = document.documentElement.dir === "rtl", cur = 0, hold = false, timer;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
