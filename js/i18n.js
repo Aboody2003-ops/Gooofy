@@ -241,7 +241,6 @@
     /* ---- product page ---- */
     "prod.description": ["Description", "الوصف"],
     "prod.related": ["You may also like", "قد يعجبك أيضًا"],
-    "prod.glance": ["At a glance", "نظرة سريعة"],
     "prod.for": ["For", "مناسب لـ"],
     "prod.category": ["Category", "الفئة"],
     "prod.brand": ["Brand", "الماركة"],

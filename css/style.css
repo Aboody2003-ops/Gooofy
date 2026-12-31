@@ -332,12 +332,6 @@ html[dir="rtl"] .brand-shop-logo { object-position: right center; }
 .qty button { width: 44px; height: 44px; border: 0; background: transparent; font: 700 1.3rem var(--body); cursor: pointer; color: var(--ink); border-radius: var(--r-ctl); }
 .qty button:hover { background: var(--wash); }
 .qty span { min-width: 36px; text-align: center; font-weight: 700; }
-.prod-info > .prod-glance { padding-top: 10px; }
-.prod-info > .prod-glance h2 { margin: 0 0 4px; font: 700 1.1rem var(--display); }
-.prod-facts { display: block; border-top: 1.5px solid var(--ink); }
-.prod-fact { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-.prod-fact b { color: var(--ink-2); font-weight: 600; }
-.prod-fact span { font-weight: 700; text-align: end; overflow-wrap: anywhere; }
 .prod-details { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: clamp(20px, 4vw, 56px); padding: 36px 0 48px; border-top: 1px solid var(--line); }
 .prod-details h2 { margin: 0 0 12px; font: 700 1.35rem var(--display); }
 .prod-description p { margin: 0; color: var(--ink); line-height: 1.7; max-width: 38em; }
@@ -511,9 +505,6 @@ button.variant-option { background: none; font: inherit; cursor: pointer; }
 .prod-tags span { padding: 5px 11px; border-radius: 999px; background: var(--mint); color: var(--teal-d); font: 700 .8rem var(--body); }
 .prod-info .p-short { margin: 0; color: var(--ink-2); }
 .prod-add { min-height: 52px; border-radius: 999px; font-size: 1.05rem; }
-.prod-info > .prod-glance { margin-top: 10px; padding: 16px; background: var(--wash); border: 1px solid var(--line); border-radius: 16px; }
-.prod-facts { border-top: 0; }
-.prod-fact:last-child { border-bottom: 0; }
 @media (max-width: 760px) {
   .prod { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px 0 24px; }
   .prod-gallery-stage { grid-template-columns: minmax(0, 1fr) minmax(65px, 21%); gap: 7px; }
