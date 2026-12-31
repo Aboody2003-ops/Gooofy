@@ -11,7 +11,6 @@
 
   var D = {
     /* ---- shared: header, footer, buttons ---- */
-    "skip": ["Skip to content", "تخطَّ إلى المحتوى"],
     "top.open": ["Open every day", "نعمل كل يوم"],
     "top.deliver": ["We deliver to all Cairo", "نوصّل لكل القاهرة"],
     "top.wa": ["WhatsApp: {n}", "واتساب: {n}"],

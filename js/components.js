@@ -25,7 +25,6 @@
     var cls = function (name) { return page === name ? ' aria-current="page"' : ""; };
     var e = S.esc;
     return '' +
-      '<a class="skip" href="#main">' + e(T("skip")) + '</a>' +
       '<div class="topbar news" role="region" aria-label="' + e(T("news.label")) + '"><div class="wrap news-in">' +
         '<div class="news-track" data-news aria-live="off">' +
           '<p class="news-item is-on">' + e(T("news.1")) + '</p>' +
