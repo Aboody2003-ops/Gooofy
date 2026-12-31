@@ -1130,6 +1130,16 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
 }
 @media (max-width: 350px) { .buy-wa { display: none; } .qn-item { font-size: .85rem; padding: 0 4px; gap: 3px; } .qn-book, .qn-book:hover { padding: 0 8px; } .qn-panel { gap: 3px; } .qn-tile { font-size: .64rem; } .qn-tile span { width: 44px; height: 44px; } }
 
+/* Free delivery slide: cream card, delivery van parked on its top edge */
+.hd-cream { background: var(--butter-l); color: var(--ink); position: relative; margin-top: 92px; }
+.hd-cream .van { position: absolute; bottom: calc(100% - 4px); inset-inline-end: 20px; width: 208px; height: auto; }
+.van-lines { stroke: #fff; }
+html[dir="rtl"] .hd-cream .van { transform: scaleX(-1); }
+.hs-7 .hero-text p { max-width: 30em; }
+.van, .van-cat, .van-cat .art { overflow: visible; }
+.hs-7 .hd-big, html[lang="ar"] .hs-7 .hd-big { white-space: nowrap; font-size: clamp(3.3rem, 5.2vw, 4.7rem); }
+
+/* ============================================================
    SALES TIPS (switched on in js/config.js, tips)
    ============================================================ */
 .free-bar { margin: 14px 0; padding: 12px 14px 14px; border-radius: 14px; background: var(--wash); }
@@ -1197,14 +1207,3 @@ html[dir="rtl"] .drawer[open] { animation-name: drawer-in-rtl; }
 .drawer-price { text-align: end; color: var(--teal-d); }
 .drawer footer { display: grid; gap: 8px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,48,45,.08); }
 .drawer footer .linkbtn { justify-self: center; min-height: 36px; }
-=======
-/* Free delivery slide: cream card, delivery van parked on its top edge */
-.hd-cream { background: var(--butter-l); color: var(--ink); position: relative; margin-top: 92px; }
-.hd-cream .van { position: absolute; bottom: calc(100% - 4px); inset-inline-end: 20px; width: 208px; height: auto; }
-.van-lines { stroke: #fff; }
-html[dir="rtl"] .hd-cream .van { transform: scaleX(-1); }
-.hs-7 .hero-text p { max-width: 30em; }
-.van, .van-cat, .van-cat .art { overflow: visible; }
-.hs-7 .hd-big, html[lang="ar"] .hs-7 .hd-big { white-space: nowrap; font-size: clamp(3.3rem, 5.2vw, 4.7rem); }
-
-/* =====================================================
