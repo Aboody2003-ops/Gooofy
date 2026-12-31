@@ -482,6 +482,7 @@ button.variant-option { background: none; font: inherit; cursor: pointer; }
 .scent-need { margin: 0; color: #b3261e; font-weight: 600; font-size: .95rem; }
 .scent-need[hidden] { display: none; }
 .variant-option.active { border-color: var(--teal, #24776f); background: var(--teal, #24776f); color: #fff; }
+.variant-option.active.is-out svg { color: #fff; }
 
 /* Product page gallery and details */
 .prod { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(24px, 4vw, 56px); }
