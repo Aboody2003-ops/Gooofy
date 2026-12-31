@@ -1129,3 +1129,12 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .summary .field textarea { min-height: 60px; }
 }
 @media (max-width: 350px) { .buy-wa { display: none; } .qn-item { font-size: .85rem; padding: 0 4px; gap: 3px; } .qn-book, .qn-book:hover { padding: 0 8px; } .qn-panel { gap: 3px; } .qn-tile { font-size: .64rem; } .qn-tile span { width: 44px; height: 44px; } }
+
+/* Free delivery slide: cream card, delivery van parked on its top edge */
+.hd-cream { background: var(--butter-l); color: var(--ink); position: relative; margin-top: 92px; }
+.hd-cream .van { position: absolute; bottom: calc(100% - 4px); inset-inline-end: 20px; width: 208px; height: auto; }
+.van-lines { stroke: #fff; }
+html[dir="rtl"] .hd-cream .van { transform: scaleX(-1); }
+.hs-7 .hero-text p { max-width: 30em; }
+.van, .van-cat, .van-cat .art { overflow: visible; }
+.hs-7 .hd-big, html[lang="ar"] .hs-7 .hd-big { white-space: nowrap; font-size: clamp(3.3rem, 5.2vw, 4.7rem); }

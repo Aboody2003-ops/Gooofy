@@ -68,6 +68,10 @@ window.GOOFY = {
     { en: "8 PM to 10 PM", ar: "من 8 إلى 10 مساءً" }
   ],
 
+  // Free delivery for shop orders above this total, in EGP. The home page slide, the cart, the WhatsApp
+  // order, the FAQ and the policies all use this number. Set to 0 to end the offer everywhere.
+  freeDeliveryOver: 2500,
+
   // Delivery and payment text shown in the cart. Edit to match reality.
   // (English text, then the same text in Arabic ending in "Ar".)
   deliveryNote: "All Cairo. Delivery fees and time are estimated and confirmed with your order.",

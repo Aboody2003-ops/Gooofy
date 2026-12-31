@@ -72,6 +72,35 @@
           </div>
         </div>
       </div>
+      <!-- Free delivery. The order total is freeDeliveryOver in js/config.js (0 removes this slide). -->
+      <div class="hs-slide hs-dark hs-7" data-free>
+        <div class="wrap hero-in hd">
+          <div class="hero-text">
+            <span class="hd-script" data-i18n="hs7.script">On us</span>
+            <h2 class="h1like hd-title" data-i18n="hs7.h">Free delivery</h2>
+            <p data-i18n="hs7.p">Stock up on everything your pet needs, and we'll bring it to your door anywhere in Cairo.</p>
+          </div>
+          <div class="hd-card hd-cream">
+            <svg class="van" viewBox="0 0 330 178" fill="none" stroke="#15332F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="van-lines"><path d="M4 70H26M12 96H26M2 122H26"/></g>
+              <svg class="van-cat" x="62" y="0" width="96" height="60" viewBox="0 20 240 150"></svg>
+              <path d="M36 62Q36 50 48 50H196V152H48Q36 152 36 140Z" fill="#fff"/>
+              <path d="M36 118H196V152H48Q36 152 36 140Z" fill="#E3A840"/>
+              <g fill="#4B978D" stroke="none"><ellipse cx="116" cy="97" rx="14" ry="11"/><ellipse cx="98" cy="83" rx="5" ry="7" transform="rotate(-22 98 83)"/><ellipse cx="110" cy="75" rx="5" ry="7.5"/><ellipse cx="123" cy="75" rx="5" ry="7.5"/><ellipse cx="134" cy="83" rx="5" ry="7" transform="rotate(22 134 83)"/></g>
+              <path d="M196 62H250Q262 62 268 73L286 106L304 112Q314 116 314 126V140Q314 152 302 152H196Z" fill="#E3A840"/>
+              <path d="M210 76H246Q252 76 255 82L268 108H210Z" fill="#D8ECE8"/>
+              <svg class="van-dog" x="200" y="50" width="86" height="59" viewBox="0 18 260 178"></svg>
+              <path d="M206 109H272" stroke-width="6"/><path d="M212 126H226"/>
+              <path d="M314 126H303V136H314" fill="#F9E7C6"/>
+              <g class="van-wheel"><circle cx="84" cy="154" r="21" fill="#15332F"/><circle cx="84" cy="154" r="9" fill="#F9E7C6"/></g>
+              <g class="van-wheel"><circle cx="256" cy="154" r="21" fill="#15332F"/><circle cx="256" cy="154" r="9" fill="#F9E7C6"/></g>
+            </svg>
+            <div class="hd-eyebrow" data-i18n="hs7.eyebrow">On orders over</div>
+            <div class="hd-big" data-i18n="hs7.big">2,500 EGP</div>
+            <a class="btn big dark" href="shop.html" data-i18n="hs7.btn">Start shopping</a>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="hs-bar"><div class="wrap hs-bar-in">
       <div class="hs-dots" id="hs-dots"></div>
@@ -203,6 +232,11 @@
 // Hero carousel: swipe and dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
 (function () {
   var view = document.getElementById("hs-view");
+  var freeSlide = view.querySelector(".hs-7");
+  if (!window.GOOFY.freeDeliveryOver) freeSlide.remove();
+  else [["cat", ".van-cat"], ["dog", ".van-dog"]].forEach(function (d) { // same drawings as the rest of the site
+    freeSlide.querySelector(d[1]).innerHTML = GOOFY_ART.svg(d[0], true);
+  });
   var slides = view.querySelectorAll(".hs-slide"), dots = document.getElementById("hs-dots");
   var rtl = document.documentElement.dir === "rtl", cur = 0, hold = false, timer;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
