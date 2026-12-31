@@ -1130,14 +1130,50 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
 }
 @media (max-width: 350px) { .buy-wa { display: none; } .qn-item { font-size: .85rem; padding: 0 4px; gap: 3px; } .qn-book, .qn-book:hover { padding: 0 8px; } .qn-panel { gap: 3px; } .qn-tile { font-size: .64rem; } .qn-tile span { width: 44px; height: 44px; } }
 
-/* Free delivery slide: cream card, delivery van parked on its top edge */
-.hd-cream { background: var(--butter-l); color: var(--ink); position: relative; margin-top: 92px; }
-.hd-cream .van { position: absolute; bottom: calc(100% - 4px); inset-inline-end: 20px; width: 208px; height: auto; }
+/* Free delivery slide: same orange card as the first slide, delivery van parked on its top edge */
+.hd-van { background: var(--butter); color: var(--ink); position: relative; margin-top: 92px; }
+.hd-van .van { position: absolute; bottom: calc(100% - 4px); inset-inline-end: 20px; width: 208px; height: auto; }
 .van-lines { stroke: #fff; }
-html[dir="rtl"] .hd-cream .van { transform: scaleX(-1); }
+html[dir="rtl"] .hd-van .van { transform: scaleX(-1); }
 .hs-7 .hero-text p { max-width: 30em; }
 .van, .van-cat, .van-cat .art { overflow: visible; }
 .hs-7 .hd-big, html[lang="ar"] .hs-7 .hd-big { white-space: nowrap; font-size: clamp(3.3rem, 5.2vw, 4.7rem); }
+
+/* Phones: shorter home slides, so the products below show sooner (31 Dec 2026) */
+@media (max-width: 760px) {
+  .hero-car .hero-in { padding-top: 22px; padding-bottom: 42px; gap: 16px; }
+  .hero-car .hero-text { gap: 6px; }
+  .hero-car .hero-text p { font-size: 1.05rem; line-height: 1.5; }
+  .hero-car .hd-script { font-size: 1.35rem; }
+  .hero-car .hd-script.signature, html[lang="ar"] .hero-car .hd-script.signature { font-size: 1.6rem; }
+  .hero-car .hd .hd-title { font-size: 2.5rem; }
+  html[lang="ar"] .hero-car .hd .hd-title { font-size: 2.3rem; }
+  .hero-car .hd-card { padding: 16px 18px 20px; gap: 9px; }
+  .hero-car .hd-eyebrow { font-size: 1.15rem; line-height: 1.4; }
+  .hero-car .hd-big, html[lang="ar"] .hero-car .hd-big { font-size: 3rem; line-height: 1.15; }
+  .hero-car .hd-sub { font-size: 1.05rem; line-height: 1.4; }
+  .hero-car .hd-pill { padding: 4px 14px; font-size: .88rem; margin-bottom: 2px; }
+  .hero-car .btn.big { min-height: 46px; font-size: 1.02rem; }
+  .hero-car .hd-logos { gap: 8px; }
+  .hero-car .hd-logos img { height: 46px; padding: 8px 10px; }
+  .hero-car .has-peek { margin-top: 42px; }
+  .hero-car .peek { top: -46px; }
+  .hero-car .peek .art { width: 94px; }
+  .hero-car .hd-van { margin-top: 70px; }
+  .hero-car .hd-van .van { width: 156px; }
+}
+
+/* Home slides: the same height in Arabic and English (Arabic letters need taller lines) */
+html[lang="ar"] .hs-5 .hd-big { white-space: nowrap; line-height: 1.05; font-size: clamp(3rem, 6.6vw, 5.6rem); }
+@media (min-width: 761px) and (max-width: 1200px) { .hero-car .hs-slide { min-height: 482px; } }
+@media (max-width: 760px) {
+  .hero-car .hs-slide { min-height: 460px; }
+  html[lang="ar"] .hero-car .hd-card { gap: 8px; }
+  html[lang="ar"] .hero-car .hd-big { line-height: 1.02; }
+  .site-header .brand { height: 51px; }
+}
+@media (max-width: 350px) { .hero-car .hs-slide { min-height: 504px; } }
+@media (max-width: 760px) { html[lang="ar"] .hero-car .hs-7 .hd-big { line-height: 1.15; } } /* room for the dots under the letters */
 
 /* ============================================================
    SALES TIPS (switched on in js/config.js, tips)
@@ -1204,6 +1240,6 @@ html[dir="rtl"] .drawer[open] { animation-name: drawer-in-rtl; }
 .just { display: inline-flex; align-items: center; gap: 4px; color: var(--wa); font-size: .82rem; font-weight: 600; }
 .drawer-foot { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; margin-top: 4px; }
 .drawer-foot .qty button { width: 38px; height: 36px; }
-.drawer-price { text-align: end; color: var(--teal-d); }
+.drawer-price { text-align: end; white-space: nowrap; color: var(--teal-d); }
 .drawer footer { display: grid; gap: 8px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,48,45,.08); }
 .drawer footer .linkbtn { justify-self: center; min-height: 36px; }

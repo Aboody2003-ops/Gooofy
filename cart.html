@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261231-2359">
-<script src="js/config.js?v=20261231-2359"></script>
-<script src="js/i18n.js?v=20261231-2359"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101-0130">
+<script src="js/config.js?v=20270101-0130"></script>
+<script src="js/i18n.js?v=20270101-0130"></script>
 </head>
 <body data-page="cart" data-title="t.cart">
 <div id="site-header"></div>
@@ -27,11 +27,11 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20261231-2359"></script>
-<script src="js/store.js?v=20261231-2359"></script>
-<script src="js/art.js?v=20261231-2359"></script>
-<script src="js/components.js?v=20261231-2359"></script>
-<script src="js/tips.js?v=20261231-2359"></script>
+<script src="js/products.js?v=20270101-0130"></script>
+<script src="js/store.js?v=20270101-0130"></script>
+<script src="js/art.js?v=20270101-0130"></script>
+<script src="js/components.js?v=20270101-0130"></script>
+<script src="js/tips.js?v=20270101-0130"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
@@ -72,16 +72,16 @@
         '<b style="min-width:110px;text-align:end">' + S.esc(line) + X.was(p, i.qty) + '</b></div>';
     }).join("");
 
-    var t = S.total(), free = S.freeLeft() === 0;
+    var t = S.total(), free = S.freeLeft() === 0, bar = X.freeBar(); // when the free delivery bar shows, the note below does not repeat it
     root.innerHTML = '<div class="cart-layout">' +
       '<div class="cart-items">' +
         // Goofy dog sitting on the line with a speech bubble (the bubble links back to the shop)
         (window.GOOFY_ART ? '<div class="cart-buddy' + (buddySeen ? '' : ' pop') + '"><a class="buddy-bubble" href="shop.html">' + S.esc(T("cart.buddy")) + '</a><span class="buddy-dog">' + GOOFY_ART.svg("dog", true) + '</span></div>' : '') +
-        X.freeBar() + rows + X.suggest() + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn ghost small" href="shop.html">' + S.esc(T("cart.keep")) + '</a><button type="button" class="btn ghost small" data-clear>' + S.esc(T("cart.clear")) + '</button></div></div>' +
+        bar + rows + X.suggest() + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn ghost small" href="shop.html">' + S.esc(T("cart.keep")) + '</a><button type="button" class="btn ghost small" data-clear>' + S.esc(T("cart.clear")) + '</button></div></div>' +
       '<form class="summary form" id="order" novalidate>' +
         '<h2 style="font-size:1.6rem">' + S.esc(T("cart.send.h")) + '</h2>' +
         '<div class="sum-line"><span>' + S.esc(T("cart.total")) + '</span><span>' + S.esc(S.price(t.sum)) + '</span></div>' + X.saved() +
-        '<div class="notice"><b>' + S.esc(T("cart.delivery")) + '</b> ' + S.esc(free ? T("free.yes") : S.loc(G, "deliveryNote") + (G.freeDeliveryOver ? " " + T("free.rule") : "")) + '<br><b>' + S.esc(T("cart.payment")) + '</b> ' + S.esc(S.loc(G, "paymentNote")) + '</div>' +
+        '<div class="notice"><b>' + S.esc(T("cart.delivery")) + '</b> ' + S.esc(free ? T(bar ? "free.time" : "free.yes") : S.loc(G, "deliveryNote") + (G.freeDeliveryOver && !bar ? " " + T("free.rule") : "")) + '<br><b>' + S.esc(T("cart.payment")) + '</b> ' + S.esc(S.loc(G, "paymentNote")) + '</div>' +
         '<div class="field"><label for="o-name">' + S.esc(T("f.name")) + '</label><input id="o-name" autocomplete="name"></div>' +
         '<div class="field"><label for="o-phone">' + S.esc(T("f.phone")) + '</label><input id="o-phone" type="tel" autocomplete="tel"></div>' +
         '<div class="field"><label for="o-addr">' + S.esc(T("f.addr")) + '</label><textarea id="o-addr" autocomplete="street-address"></textarea></div>' +

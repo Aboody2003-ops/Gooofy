@@ -39,15 +39,17 @@ window.GOOFY = {
   offers: [
   ],
 
-  // Sales tips. Each one is off until it is switched on here (true, or a list). Tips 1 to 3 use freeDeliveryOver above.
+  // Sales tips (Abdallah, 31 Dec 2026). true = on, false = off. The free delivery ones use freeDeliveryOver in this file.
   tips: {
-    freeDeliveryBar: false,   // 1. progress bar in the cart ("add X more for free delivery")
-    freeDeliveryNews: false,  // 2. free delivery message in the strip at the top of every page
-    promises: false,          // 3. delivery, payment and returns lines under "Add to cart"
-    multi: { two: 0, three: 0, ids: [] }, // 4. buy more, pay less: % off for 2 and for 3 or more, on these product ids
-    drawer: false,            // 5. the cart slides in after "Add to cart" on a product page
-    suggest: [],              // 6. product ids offered inside the cart, best ones first (no medicines)
-    savings: false            // 7. old price and "you save" inside the cart, for products in offers
+    freeDeliveryBar: true,    // progress bar in the cart ("add X more for free delivery")
+    freeDeliveryNews: true,   // free delivery message in the strip at the top of every page
+    promises: true,           // delivery, payment and returns lines under "Add to cart"
+    drawer: true,             // the cart slides in after "Add to cart" on a product page
+    savings: true,            // old price and "you save" in the cart; shows only for products listed in offers
+    // Suggestions inside the cart: product ids, best ones first. Everyday items only, no medicines. [] = off
+    suggest: ["wanpy-creamy-tuna-shrimp-70g", "omniguard-grooming-wipes", "kiki-cat-lavender-5l", "omniguard-eye-wipes", "bestpet-adult-chicken-400g", "mi-gato-jasmine-5l", "omniguard-deodorizing-spray"],
+    // Buy more, pay less: % off for 2 pieces and for 3 or more, on the product ids listed. Off until the discount is decided.
+    multi: { two: 0, three: 0, ids: [] }
   },
 
   // Social pages shown as icons in the footer. Paste the full link, e.g. "https://facebook.com/yourpage".
