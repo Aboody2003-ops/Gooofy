@@ -35,7 +35,7 @@
     "shop.more": ["Show more ({n} left)", "عرض المزيد (باقي {n})"],
     "shop.filter": ["Filter and sort", "فلتر وترتيب"],
     "shop.filter.done": ["Show products", "عرض المنتجات"],
-    "cart.next": ["Continue order", "كمّل الطلب"],
+    "cart.next": ["Continue to checkout", "إتمام الطلب"],
     "cart.sendshort": ["Send on WhatsApp", "أرسل على واتساب"],
     "cart.aria": ["Cart", "السلة"],
     "foot.shop": ["Shop", "المتجر"],

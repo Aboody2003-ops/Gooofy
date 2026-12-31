@@ -70,39 +70,109 @@
     },
     // 5. Sliding cart
     open: function (id, scentId) {
-      var box = document.getElementById("drawer");
-      if (!box) {
-        box = document.createElement("dialog");
-        box.id = "drawer";
-        box.className = "drawer";
-        box.setAttribute("aria-labelledby", "drawer-h");
-        document.body.appendChild(box);
-        box.addEventListener("click", function (ev) {
-          var t = ev.target, b = t.closest("[data-dqty]");
-          if (t === box || t.closest("[data-close]")) { box.close(); return; }
-          if (b) S.setQty(b.getAttribute("data-dqty"), Math.min(20, +b.getAttribute("data-n")));
-        });
-        document.addEventListener("goofy:cart", function () { if (box.open) { if (S.count()) draw(); else box.close(); } });
-      }
       added = scentId ? id + "|" + scentId : id;
-      function draw() {
-        var at = box.querySelector(".drawer-body"), top = at ? at.scrollTop : 0, t = S.total();
-        var items = S.cart().slice().sort(function (a, b) { return (b.key === added) - (a.key === added); });
-        box.innerHTML = '<div class="drawer-in"><header><h2 id="drawer-h">' + e(T("cart.h")) + ' <span class="count">' + S.count() + '</span></h2><button type="button" class="drawer-x" data-close aria-label="' + e(T("tip.close")) + '">' + svg('<path d="M6 6l12 12M18 6L6 18"/>', 22) + '</button></header>' +
-          '<div class="drawer-body">' + Tips.freeBar() + items.map(function (i) {
-            var p = S.product(i.id), sc = S.scent(p, i.scent), k = e(i.key), name = S.loc(p, "name");
-            return '<div class="drawer-row"><div class="thumb">' + S.photo(sc ? { image: sc.image, name: name } : p) + '</div><div class="drawer-info"><b>' + e(name) + '</b>' +
-              '<small>' + e([S.loc(p, "size"), sc && S.loc(sc, "name")].filter(Boolean).join(" · ")) + '</small>' + (i.key === added ? '<span class="just">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 14) + e(T("tip.added")) + '</span>' : '') +
-              '<div class="drawer-foot"><div class="qty"><button type="button" data-dqty="' + k + '" data-n="' + (i.qty - 1) + '" aria-label="' + e(T("cart.dec", { n: name })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-dqty="' + k + '" data-n="' + (i.qty + 1) + '" aria-label="' + e(T("cart.inc", { n: name })) + '">+</button></div>' +
-              '<b class="drawer-price">' + e(S.price(S.linePrice(p, i.qty))) + Tips.was(p, i.qty) + '</b></div></div></div>';
-          }).join("") + Tips.suggest() + '</div>' +
-          '<footer><div class="sum-line"><span>' + e(T("cart.total")) + '</span><span>' + e(S.price(t.sum)) + '</span></div>' + Tips.saved() +
-          '<a class="btn green" href="cart.html">' + e(T("cart.next")) + '</a><button type="button" class="linkbtn" data-close>' + e(T("tip.more")) + '</button></footer></div>';
-        box.querySelector(".drawer-body").scrollTop = top;
-      }
+      if (!box) build();
+      var wasOpen = box.open && !closing;
       draw();
-      if (!box.open) box.showModal();
+      if (!wasOpen) slideIn();
+      else box.querySelector(".drawer-body").scrollTo({ top: 0, behavior: "smooth" }); // added from the suggestions: show it
     }
   };
+
+  var box, panel, closing = 0;
+
+  function build() {
+    box = document.createElement("dialog");
+    box.id = "drawer";
+    box.className = "drawer";
+    box.setAttribute("aria-labelledby", "drawer-h");
+    // The panel takes the focus when the cart opens, so no button looks selected
+    box.innerHTML = '<div class="drawer-in" tabindex="-1"></div>';
+    panel = box.firstChild;
+    document.body.appendChild(box);
+    box.addEventListener("click", function (ev) {
+      var t = ev.target, b = t.closest("[data-dqty]");
+      if (t === box || t.closest("[data-close]")) { slideOut(); return; }
+      if (b) S.setQty(b.getAttribute("data-dqty"), Math.min(20, +b.getAttribute("data-n")));
+    });
+    box.addEventListener("cancel", function (ev) { ev.preventDefault(); slideOut(); }); // Esc, or back on Android
+    document.addEventListener("goofy:cart", function () { if (box.open) { if (S.count()) draw(); else slideOut(); } });
+    swipe();
+  }
+
+  function slideIn() {
+    clearTimeout(closing); closing = 0;
+    if (!box.open) box.showModal();
+    panel.focus({ preventScroll: true });
+    box.scrollLeft = 0; // focusing a panel that is still off screen can scroll it into view, which skips the slide
+    void getComputedStyle(panel).transform; // start from outside the screen
+    box.classList.add("show");
+  }
+  function slideOut() {
+    if (closing || !box.open) return;
+    panel.style.transform = "";
+    box.classList.remove("show");
+    closing = setTimeout(function () { closing = 0; box.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+  }
+
+  // Phones: drag the cart back to its side to close it
+  function swipe() {
+    var x, y, dx, drag, side;
+    box.addEventListener("touchstart", function (ev) {
+      drag = null; dx = 0;
+      if (ev.touches.length > 1 || ev.target.closest(".suggest-row")) { drag = false; return; }
+      x = ev.touches[0].clientX; y = ev.touches[0].clientY;
+      side = document.documentElement.dir === "rtl" ? -1 : 1;
+    }, { passive: true });
+    box.addEventListener("touchmove", function (ev) {
+      if (drag === false) return;
+      var mx = (ev.touches[0].clientX - x) * side, my = Math.abs(ev.touches[0].clientY - y);
+      if (drag === null) {
+        if (Math.abs(mx) < 8 && my < 8) return;
+        drag = mx > my; // up and down is normal scrolling
+        if (!drag) return;
+        box.classList.add("dragging");
+      }
+      ev.preventDefault();
+      dx = Math.max(0, mx);
+      panel.style.transform = "translateX(" + dx * side + "px)";
+    }, { passive: false });
+    function end() {
+      if (!drag) return;
+      drag = false;
+      box.classList.remove("dragging");
+      if (dx > 70) slideOut(); else panel.style.transform = "";
+    }
+    box.addEventListener("touchend", end);
+    box.addEventListener("touchcancel", end);
+  }
+
+  function draw() {
+    var body = panel.querySelector(".drawer-body"), top = body ? body.scrollTop : 0, row = panel.querySelector(".suggest-row"), left = row ? row.scrollLeft : 0;
+    var bar = panel.querySelector(".free-track i"), width = bar && box.open ? bar.style.width : "";
+    // Remember the + or - that was pressed, so it stays usable from the keyboard after the redraw
+    var act = document.activeElement, key = act && panel.contains(act) && act.getAttribute("data-dqty"), more = key && act.hasAttribute("data-more");
+    var t = S.total(), items = S.cart().slice().sort(function (a, b) { return (b.key === added) - (a.key === added); });
+    panel.innerHTML = ('<header><h2 id="drawer-h">' + e(T("cart.h")) + ' <span class="count">' + S.count() + '</span></h2><button type="button" class="drawer-x" data-close aria-label="' + e(T("tip.close")) + '">' + svg('<path d="M6 6l12 12M18 6L6 18"/>', 24) + '</button></header>' +
+      '<div class="drawer-body">' + Tips.freeBar() + items.map(function (i) {
+        var p = S.product(i.id), sc = S.scent(p, i.scent), k = e(i.key), name = S.loc(p, "name");
+        return '<div class="drawer-row"><div class="thumb">' + S.photo(sc ? { image: sc.image, name: name } : p) + '</div><div class="drawer-info"><b>' + e(name) + '</b>' +
+          '<small>' + e([S.loc(p, "size"), sc && S.loc(sc, "name")].filter(Boolean).join(" · ")) + '</small>' + (i.key === added ? '<span class="just">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 14) + e(T("tip.added")) + '</span>' : '') +
+          '<div class="drawer-foot"><div class="qty"><button type="button" data-dqty="' + k + '" data-n="' + (i.qty - 1) + '" aria-label="' + e(T("cart.dec", { n: name })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-more data-dqty="' + k + '" data-n="' + (i.qty + 1) + '" aria-label="' + e(T("cart.inc", { n: name })) + '">+</button></div>' +
+          '<b class="drawer-price">' + e(S.price(S.linePrice(p, i.qty))) + Tips.was(p, i.qty) + '</b></div></div></div>';
+      }).join("") + Tips.suggest() + '</div>' +
+      '<footer><div class="sum-line"><span>' + e(T("cart.total")) + '</span><span>' + e(S.price(t.sum)) + '</span></div>' + Tips.saved() +
+      '<a class="btn green" href="cart.html">' + e(T("cart.next")) + '</a><button type="button" class="drawer-more" data-close>' + e(T("tip.more")) + '</button></footer>')
+      .replace(/ loading="lazy" decoding="async"/g, ""); // photos must not blink when the quantity changes
+    panel.querySelector(".drawer-body").scrollTop = top;
+    if ((row = panel.querySelector(".suggest-row"))) row.scrollLeft = left;
+    // The free delivery bar grows from where it was
+    bar = panel.querySelector(".free-track i");
+    if (bar && width) { var now = bar.style.width; bar.style.width = width; void bar.offsetWidth; bar.style.width = now; }
+    if (key) {
+      var again = Array.prototype.filter.call(panel.querySelectorAll("[data-dqty]"), function (b) { return b.getAttribute("data-dqty") === key && b.hasAttribute("data-more") === more; })[0];
+      (again || panel).focus({ preventScroll: true });
+    }
+  }
   window.Tips = Tips;
 })();
