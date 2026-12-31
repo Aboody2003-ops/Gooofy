@@ -18,7 +18,7 @@
     freeBar: function () {
       var left = S.freeLeft();
       if (!tips.freeDeliveryBar || left == null) return "";
-      var pct = Math.round((1 - left / tips.freeDeliveryFrom) * 100);
+      var pct = Math.round((1 - left / G.freeDeliveryOver) * 100);
       return '<div class="free-bar' + (left ? "" : " done") + '" role="status"><p>' + svg(VAN, 20) + '<span>' + e(left ? T("tip.free.left", { p: S.price(left) }) : T("tip.free.done")) + '</span></p>' +
         '<div class="free-track"><i style="width:' + pct + '%"></i></div></div>';
     },
@@ -26,7 +26,7 @@
     promises: function () {
       if (!tips.promises) return "";
       function row(icon, a, b) { return '<li>' + svg(icon, 22) + '<span><b>' + e(a) + '</b>' + (b ? '<small>' + e(b) + '</small>' : '') + '</span></li>'; }
-      return '<ul class="promises">' + row(VAN, T("tip.p.delivery"), tips.freeDeliveryFrom ? T("tip.p.free", { p: S.price(tips.freeDeliveryFrom) }) : "") +
+      return '<ul class="promises">' + row(VAN, T("tip.p.delivery"), G.freeDeliveryOver ? T("tip.p.free", { p: S.price(G.freeDeliveryOver) }) : "") +
         row(PAY, T("tip.p.pay")) + row(BACK, T("tip.p.return"), T("tip.p.return2")) + '</ul>';
     },
     // 4. Buy more, pay less

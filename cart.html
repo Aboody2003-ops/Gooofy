@@ -72,7 +72,7 @@
         '<b style="min-width:110px;text-align:end">' + S.esc(line) + X.was(p, i.qty) + '</b></div>';
     }).join("");
 
-    var t = S.total();
+    var t = S.total(), free = S.freeLeft() === 0;
     root.innerHTML = '<div class="cart-layout">' +
       '<div class="cart-items">' +
         // Goofy dog sitting on the line with a speech bubble (the bubble links back to the shop)
@@ -81,7 +81,7 @@
       '<form class="summary form" id="order" novalidate>' +
         '<h2 style="font-size:1.6rem">' + S.esc(T("cart.send.h")) + '</h2>' +
         '<div class="sum-line"><span>' + S.esc(T("cart.total")) + '</span><span>' + S.esc(S.price(t.sum)) + '</span></div>' + X.saved() +
-        '<div class="notice"><b>' + S.esc(T("cart.delivery")) + '</b> ' + S.esc(S.freeLeft() === 0 ? T("tip.free.note") : S.loc(G, "deliveryNote")) + '<br><b>' + S.esc(T("cart.payment")) + '</b> ' + S.esc(S.loc(G, "paymentNote")) + '</div>' +
+        '<div class="notice"><b>' + S.esc(T("cart.delivery")) + '</b> ' + S.esc(free ? T("free.yes") : S.loc(G, "deliveryNote") + (G.freeDeliveryOver ? " " + T("free.rule") : "")) + '<br><b>' + S.esc(T("cart.payment")) + '</b> ' + S.esc(S.loc(G, "paymentNote")) + '</div>' +
         '<div class="field"><label for="o-name">' + S.esc(T("f.name")) + '</label><input id="o-name" autocomplete="name"></div>' +
         '<div class="field"><label for="o-phone">' + S.esc(T("f.phone")) + '</label><input id="o-phone" type="tel" autocomplete="tel"></div>' +
         '<div class="field"><label for="o-addr">' + S.esc(T("f.addr")) + '</label><textarea id="o-addr" autocomplete="street-address"></textarea></div>' +
@@ -120,7 +120,7 @@
       var sc = S.scent(p, i.scent);
       return i.qty + " x " + S.loc(p, "name") + (sc ? " - " + T("scent.label", { s: S.loc(sc, "name") }) : "") + (p.size ? " (" + S.loc(p, "size") + ")" : "") + " - " + (p.price == null ? T("msg.onreq") : S.price(S.linePrice(p, i.qty)));
     });
-    var msg = T("msg.order") + "\n\n" + lines.join("\n") + "\n\n" + T("msg.total") + S.price(t.sum) + (t.unknown ? T("msg.plus") : "") + (S.freeLeft() === 0 ? "\n" + T("tip.free.msg") : "") +
+    var msg = T("msg.order") + "\n\n" + lines.join("\n") + "\n\n" + T("msg.total") + S.price(t.sum) + (t.unknown ? T("msg.plus") : "") + (S.freeLeft() === 0 ? "\n" + T("msg.free") : "") +
       "\n" + (name ? "\n" + T("msg.name") + name : "") + (phone ? "\n" + T("msg.phone") + phone : "") + (addr ? "\n" + T("msg.addr") + addr : "") + (note ? "\n" + T("msg.notes") + note : "");
     window.open(S.waLink(msg), "_blank", "noopener");
   }

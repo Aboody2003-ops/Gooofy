@@ -39,9 +39,8 @@ window.GOOFY = {
   offers: [
   ],
 
-  // Sales tips. Each one is off until it is switched on here (true, or a number / list).
+  // Sales tips. Each one is off until it is switched on here (true, or a list). Tips 1 to 3 use freeDeliveryOver above.
   tips: {
-    freeDeliveryFrom: 0,      // order total in EGP that gets free delivery, e.g. 1000. 0 = no free delivery
     freeDeliveryBar: false,   // 1. progress bar in the cart ("add X more for free delivery")
     freeDeliveryNews: false,  // 2. free delivery message in the strip at the top of every page
     promises: false,          // 3. delivery, payment and returns lines under "Add to cart"
@@ -79,6 +78,10 @@ window.GOOFY = {
     { en: "5 PM to 8 PM", ar: "من 5 إلى 8 مساءً" },
     { en: "8 PM to 10 PM", ar: "من 8 إلى 10 مساءً" }
   ],
+
+  // Free delivery for shop orders above this total, in EGP. The home page slide, the cart, the WhatsApp
+  // order, the FAQ and the policies all use this number. Set to 0 to end the offer everywhere.
+  freeDeliveryOver: 2500,
 
   // Delivery and payment text shown in the cart. Edit to match reality.
   // (English text, then the same text in Arabic ending in "Ar".)

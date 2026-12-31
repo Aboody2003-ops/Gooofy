@@ -30,7 +30,7 @@
         '<div class="news-track" data-news aria-live="off">' +
           '<p class="news-item is-on">' + e(T("news.1")) + '</p>' +
           '<p class="news-item"><span class="news-long">' + e(T("news.2")) + '</span><span class="news-short">' + e(T("news.2s")) + '</span></p>' +
-          (tips.freeDeliveryNews && tips.freeDeliveryFrom ? '<p class="news-item">' + e(T("news.free", { p: S.price(tips.freeDeliveryFrom) })) + '</p>' : '') +
+          (tips.freeDeliveryNews && G.freeDeliveryOver ? '<p class="news-item">' + e(T("news.free", { p: S.price(G.freeDeliveryOver) })) + '</p>' : '') +
           '<p class="news-item">' + e(T("news.3")) + '</p>' +
         '</div>' +
       '</div></div>' +

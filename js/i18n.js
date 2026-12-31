@@ -81,11 +81,9 @@
     "card.fav.remove": ["Remove from favorites", "أزل من المفضلة"],
     "card.rating.none": ["No ratings yet", "لا توجد تقييمات بعد"],
     "card.oos": ["Out of stock", "غير متوفر"],
-    "news.free": ["Free delivery on orders from {p}", "توصيل مجاني للطلبات من أول {p}"],
-    "tip.free.left": ["Add {p} more for free delivery", "فاضل {p} والتوصيل يبقى مجاني"],
+    "news.free": ["Free delivery on orders over {p}", "توصيل مجاني للطلبات فوق {p}"],
+    "tip.free.left": ["Add over {p} more for free delivery", "ضيف بأكتر من {p} والتوصيل يبقى مجاني"],
     "tip.free.done": ["Free delivery is yours", "التوصيل بقى مجاني على طلبك"],
-    "tip.free.note": ["All Cairo. Delivery is free on this order. We confirm the time with you.", "كل القاهرة. التوصيل مجاني على الطلب ده، ونأكد معاك الميعاد."],
-    "tip.free.msg": ["Free delivery", "توصيل مجاني"],
     "tip.save": ["You save {p}", "وفّرت {p}"],
     "tip.multi.h": ["Buy more, pay less", "خد أكتر وادفع أقل"],
     "tip.multi.1": ["1 piece", "قطعة واحدة"],
@@ -95,7 +93,7 @@
     "tip.multi.save": ["Save {p}", "وفّر {p}"],
     "tip.suggest": ["You may also need", "ممكن تحتاج كمان"],
     "tip.p.delivery": ["We deliver to all Cairo", "بنوصّل لكل القاهرة"],
-    "tip.p.free": ["Free from {p}", "مجاني للطلبات من أول {p}"],
+    "tip.p.free": ["Free over {p}", "مجاني للطلبات فوق {p}"],
     "tip.p.pay": ["Pay on delivery or by mobile wallet", "ادفع عند الاستلام أو بالمحفظة"],
     "tip.p.return": ["Returns within 3 days", "استرجاع خلال 3 أيام"],
     "tip.p.return2": ["For unopened, unused products", "للمنتجات المقفولة اللي ما استُعملتش"],
@@ -173,6 +171,16 @@
     "hs6.h": ["Picked by vets", "اختيار الأطباء"],
     "hs6.p": ["Food, healthcare and grooming products chosen by our veterinarians.", "أغذية ومنتجات رعاية وعناية اختارها أطباؤنا البيطريون."],
     "hs6.btn": ["Shop all brands", "تسوق كل الماركات"],
+    // Free delivery slide. {free} is the order total set in freeDeliveryOver, js/config.js.
+    "hs7.script": ["On us", "على حسابنا"],
+    "hs7.h": ["Free delivery", "توصيل مجاني"],
+    "hs7.p": ["Stock up on everything your pet needs, and we'll bring it to your door anywhere in Cairo.", "اطلب كل ما يحتاجه حيوانك الأليف، ونوصّله لباب بيتك في أي مكان في القاهرة."],
+    "hs7.eyebrow": ["On orders over", "للطلبات فوق"],
+    "hs7.big": ["{free} EGP", "{free} جنيه"],
+    "hs7.btn": ["Start shopping", "ابدأ التسوق"],
+    "free.rule": ["Delivery is free on shop orders over {free} EGP.", "التوصيل مجاني لطلبات المتجر فوق {free} جنيه."],
+    "free.yes": ["Free! Your order is over {free} EGP. We confirm the delivery time with your order.", "مجاني! طلبك فوق {free} جنيه. نؤكد معك موعد التوصيل مع الطلب."],
+    "msg.free": ["Delivery: free (order over {free} EGP)", "التوصيل: مجاني (الطلب فوق {free} جنيه)"],
     "card.best": ["Best seller", "الأكثر مبيعًا"],
     "home.best": ["Best sellers", "الأكثر مبيعًا"],
     "home.offers": ["Offers", "العروض"],
@@ -374,6 +382,7 @@
   function t(key, vars) {
     var e = D[key];
     var s = e ? e[isAr ? 1 : 0] : key;
+    s = s.split("{free}").join((G.freeDeliveryOver || 0).toLocaleString("en-US"));
     if (vars) {
       Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
     }
@@ -408,6 +417,7 @@
 
   function apply() {
     var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    if (!G.freeDeliveryOver) all("[data-free]", function (el) { el.remove(); });
     all("[data-i18n]", function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     all("[data-i18n-ph]", function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     all("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });

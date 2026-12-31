@@ -54,10 +54,10 @@
     linePrice: function (p, qty) { return p.price == null ? null : Math.round(p.price * qty * (100 - Store.multiPct(p, qty)) / 100); },
     // What the line would cost without the offer and without the quantity discount
     lineBefore: function (p, qty) { return p.price == null ? null : ((G.tips || {}).savings && p.was ? p.was : p.price) * qty; },
-    // Free delivery: how much is still missing, 0 when reached, null when there is no free delivery
+    // Free delivery (freeDeliveryOver in js/config.js): how much is still missing, 0 when reached, null when there is no offer
     freeLeft: function () {
-      var from = (G.tips || {}).freeDeliveryFrom;
-      return from ? Math.max(0, from - Store.total().sum) : null;
+      var over = G.freeDeliveryOver, sum = Store.total().sum;
+      return !over ? null : sum > over ? 0 : Math.max(1, over - sum);
     },
     // Best sellers are the ids listed in js/config.js (bestSellers).
     isBest: function (p) { return (window.GOOFY.bestSellers || []).indexOf(p.id) !== -1; },
