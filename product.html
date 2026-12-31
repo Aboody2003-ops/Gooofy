@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20270101-0200">
-<script src="js/config.js?v=20270101-0200"></script>
-<script src="js/i18n.js?v=20270101-0200"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101-0230">
+<script src="js/config.js?v=20270101-0230"></script>
+<script src="js/i18n.js?v=20270101-0230"></script>
 </head>
 <body data-page="product">
 <div id="site-header"></div>
@@ -25,11 +25,11 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270101-0200"></script>
-<script src="js/product-highlights.js?v=20270101-0200"></script>
-<script src="js/store.js?v=20270101-0200"></script>
-<script src="js/components.js?v=20270101-0200"></script>
-<script src="js/tips.js?v=20270101-0200"></script>
+<script src="js/products.js?v=20270101-0230"></script>
+<script src="js/product-highlights.js?v=20270101-0230"></script>
+<script src="js/store.js?v=20270101-0230"></script>
+<script src="js/components.js?v=20270101-0230"></script>
+<script src="js/tips.js?v=20270101-0230"></script>
 <script>
 (function () {
   var S = window.Store, T = window.I18N.t;
@@ -52,15 +52,7 @@
   var petUrl = "shop.html?pet=" + linkPet, catUrl = petUrl + "&amp;cat=" + p.cat;
   document.getElementById("crumbs").innerHTML = '<a href="index.html">' + S.esc(T("home")) + '</a> &nbsp;/&nbsp; <a href="' + petUrl + '">' + S.petName(linkPet) + '</a> &nbsp;/&nbsp; <a href="' + catUrl + '">' + S.esc(S.catName(p.pet, p.cat)) + '</a> &nbsp;/&nbsp; <b>' + S.esc(pname) + '</b>';
 
-  var detailFacts = [
-    [T("prod.for"), S.petName(p.pet)],
-    [T("prod.category"), S.catName(p.pet, p.cat)],
-  ];
   var sizeLabel = S.loc(p, "size");
-  if (sizeLabel) detailFacts.push([T("prod.size"), sizeLabel]);
-  var glanceHtml = '<section class="prod-glance" aria-labelledby="prod-glance-title"><h2 id="prod-glance-title">' + S.esc(T("prod.glance")) + '</h2><div class="prod-facts">' +
-    detailFacts.map(function (fact) { return '<div class="prod-fact"><b>' + S.esc(fact[0]) + '</b><span>' + S.esc(fact[1]) + '</span></div>'; }).join("") +
-  '</div></section>';
   var detailsHtml = '<section class="prod-details" aria-labelledby="prod-details-title">' +
     '<section class="prod-description"><h2 id="prod-details-title">' + S.esc(T("prod.description")) + '</h2><p>' + S.esc(S.loc(p, "desc") || "") + '</p></section>' +
     '<p class="prod-label-note">' + S.esc(T("prod.label.note")) + '</p>' +
@@ -137,7 +129,7 @@
         '<a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div></div>' + window.Tips.promises()
         : '<span class="oos">' + S.esc(T("prod.oos")) + '</span>') +
       (S.loc(p, "short") ? '<p class="p-short">' + S.esc(S.loc(p, "short")) + '</p>' : "") +
-      glanceHtml + '</div></div>' + detailsHtml + relatedHtml;
+      '</div></div>' + detailsHtml + relatedHtml;
 
   // Phones: price and "Add to cart" stay at the bottom of the screen
   if (p.stock) {

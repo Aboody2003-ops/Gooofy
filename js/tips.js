@@ -1,5 +1,5 @@
 /* Sales tips: free delivery bar, buy more pay less, promises, suggestions, sliding cart.
-   Every one is switched on or off in js/config.js (tips). Used by product.html and cart.html. */
+   Every one is switched on or off in js/config.js (tips). Loaded on every page that shows products. */
 (function () {
   var G = window.GOOFY, S = window.Store, T = window.I18N.t, e = S.esc, tips = G.tips || {};
 
@@ -11,6 +11,7 @@
   var BACK = '<path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/>';
   var PLUS = '<path d="M12 5v14M5 12h14"/>';
 
+  var added = ""; // the cart line that was added last, marked "Just added"
   function saving(p, qty) { return p.price == null ? 0 : S.lineBefore(p, qty) - S.linePrice(p, qty); }
 
   var Tips = {
@@ -83,7 +84,7 @@
         });
         document.addEventListener("goofy:cart", function () { if (box.open) { if (S.count()) draw(); else box.close(); } });
       }
-      var added = scentId ? id + "|" + scentId : id;
+      added = scentId ? id + "|" + scentId : id;
       function draw() {
         var at = box.querySelector(".drawer-body"), top = at ? at.scrollTop : 0, t = S.total();
         var items = S.cart().slice().sort(function (a, b) { return (b.key === added) - (a.key === added); });
