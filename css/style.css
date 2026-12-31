@@ -1224,9 +1224,10 @@ html[dir="rtl"] .multi-opt { font-family: Cairo, sans-serif; }
 .drawer-dim { position: absolute; inset: 0; background: rgb(16,48,45); opacity: 0; transition: opacity .32s ease; }
 .drawer.show .drawer-dim { opacity: .5; transition-duration: .42s; }
 /* Only transform and opacity move, so the slide stays smooth on phones. English: right side. Arabic: left side. */
-.drawer-in { --away: 102%; position: absolute; inset-block: 0; inset-inline-end: 0; width: min(420px, 90vw); display: flex; flex-direction: column; background: var(--surface); outline: none; transform: translate3d(var(--away), 0, 0); transition: transform .32s cubic-bezier(.4,0,.7,.2); will-change: transform; }
+.drawer-in { --away: 102%; position: absolute; inset-block: 0; inset-inline-end: 0; width: min(420px, 90vw); display: flex; flex-direction: column; background: var(--surface); outline: none; transform: translateX(var(--away)); transition: transform .32s cubic-bezier(.4,0,.7,.2); }
 html[dir="rtl"] .drawer-in { --away: -102%; }
-.drawer.show .drawer-in { transform: translate3d(0, 0, 0); transition: transform .46s cubic-bezier(.3,.75,.2,1); }
+/* "none" once it is open (and no will-change): a panel left on its own layer has softer, blurry text on computers */
+.drawer.show .drawer-in { transform: none; transition: transform .46s cubic-bezier(.3,.75,.2,1); }
 .drawer.dragging .drawer-in { transition: none; }
 @media (prefers-reduced-motion: reduce) { .drawer-dim, .drawer .drawer-in, .drawer.show .drawer-in { transition: none; } }
 .drawer header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 6px; }
