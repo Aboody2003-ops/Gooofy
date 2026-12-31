@@ -1162,3 +1162,15 @@ html[dir="rtl"] .hd-van .van { transform: scaleX(-1); }
   .hero-car .hd-van { margin-top: 70px; }
   .hero-car .hd-van .van { width: 156px; }
 }
+
+/* Home slides: the same height in Arabic and English (Arabic letters need taller lines) */
+html[lang="ar"] .hs-5 .hd-big { white-space: nowrap; line-height: 1.05; font-size: clamp(3rem, 6.6vw, 5.6rem); }
+@media (min-width: 761px) and (max-width: 1200px) { .hero-car .hs-slide { min-height: 482px; } }
+@media (max-width: 760px) {
+  .hero-car .hs-slide { min-height: 460px; }
+  html[lang="ar"] .hero-car .hd-card { gap: 8px; }
+  html[lang="ar"] .hero-car .hd-big { line-height: 1.02; }
+  .site-header .brand { height: 51px; }
+}
+@media (max-width: 350px) { .hero-car .hs-slide { min-height: 504px; } }
+@media (max-width: 760px) { html[lang="ar"] .hero-car .hs-7 .hd-big { line-height: 1.15; } } /* room for the dots under the letters */

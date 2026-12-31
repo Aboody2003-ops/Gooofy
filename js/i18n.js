@@ -155,7 +155,7 @@
     // Free delivery slide. {free} is the order total set in freeDeliveryOver, js/config.js.
     "hs7.script": ["On us", "على حسابنا"],
     "hs7.h": ["Free delivery", "توصيل مجاني"],
-    "hs7.p": ["Stock up on everything your pet needs, and we'll bring it to your door anywhere in Cairo.", "اطلب كل ما يحتاجه حيوانك الأليف، ونوصّله لباب بيتك في أي مكان في القاهرة."],
+    "hs7.p": ["Everything your pet needs, brought to your door anywhere in Cairo.", "اطلب كل ما يحتاجه حيوانك الأليف، ونوصّله لباب بيتك في أي مكان في القاهرة."],
     "hs7.eyebrow": ["On orders over", "للطلبات فوق"],
     "hs7.big": ["{free} EGP", "{free} جنيه"],
     "hs7.btn": ["Start shopping", "ابدأ التسوق"],
