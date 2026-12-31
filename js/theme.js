@@ -17,7 +17,7 @@
     // Colour of the browser's own bar on phones
     var m = document.querySelector('meta[name="theme-color"]');
     if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
-    m.content = mode === "dark" ? "#245A53" : "#4B978D";
+    m.content = mode === "dark" ? "#1F4F48" : "#4B978D";
     document.dispatchEvent(new CustomEvent("goofy:theme"));
   }
   window.Theme = {

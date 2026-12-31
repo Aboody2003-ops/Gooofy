@@ -1279,13 +1279,22 @@ html[data-theme="dark"] {
   --teal-dt: #96D8CC;
   --tie-t: #F2B75F;
   --wa-t: #5FCF97;
-  --hero: #2B655D;
+  --hero: #1C443E;
 }
 /* Coloured areas: calmer greens, so the page does not glow */
-html[data-theme="dark"] :is(.topbar, .band) { background: #245A53; }
+html[data-theme="dark"] :is(.topbar, .band) { background: #1F4F48; }
 html[data-theme="dark"] .hero-car { background: var(--hero); }
 html[data-theme="dark"] .hs-dark { background-color: var(--hero); }
 html[data-theme="dark"] :is(.how, .site-footer) { background: #0A1514; }
+/* Home slides: dark cards with the brand orange as a line and as text, and light mint buttons */
+html[data-theme="dark"] .hero-car .hd-card { background: #14231F; color: var(--ink); border: 2px solid #E3A840; }
+html[data-theme="dark"] .hero-car :is(.hd-script, .hd-eyebrow, .hd-big) { color: #F4C56A; }
+html[data-theme="dark"] .hero-car .hd-title { color: #FFF6E8; }
+html[data-theme="dark"] .hero-car .hero-text p { color: #CFE3DE; }
+html[data-theme="dark"] .hero-car :is(.btn.dark, .hs-5 .btn.visit) { background: #8FD6CA; border-color: #8FD6CA; color: #10302B; --edge: #4F9A8E; }
+html[data-theme="dark"] .hero-car :is(.btn.dark, .hs-5 .btn.visit):hover { background: #A9E3D9; border-color: #A9E3D9; color: #10302B; }
+html[data-theme="dark"] .hs-7 .hd-van .van { bottom: calc(100% - 2px); }
+html[data-theme="dark"] .offer-pct { background: var(--butter-l); color: #F4C56A; }
 /* Photos and logos have white backgrounds: they sit on a soft light tile and blend into it */
 html[data-theme="dark"] :is(.card-img, .prod-img, .prod-thumb, .thumb, .suggest-img, .home-brand-logo, .brand-mark.logo-clean) img { background: transparent; mix-blend-mode: multiply; }
 html[data-theme="dark"] :is(.thumb, .prod-thumb) { background: var(--photo); }
@@ -1294,7 +1303,7 @@ html[data-theme="dark"] :is(.card-img, .prod-img, .thumb, .suggest-img) .ph { co
 html[data-theme="dark"] .brand-mark.logo-clean img { padding: 8px 12px; object-position: center; }
 html[data-theme="dark"] .brand-shop-logo { background: var(--photo); padding: 10px 16px; border-radius: 14px; }
 /* The dog and cat get a light outline where they stand on the dark page */
-html[data-theme="dark"] :is(.empty-art, .buddy-dog, .band-wrap .peek, .book-box .peek) .art { filter: drop-shadow(1.5px 0 0 #EAF3F1) drop-shadow(-1.5px 0 0 #EAF3F1) drop-shadow(0 -1.5px 0 #EAF3F1); }
+html[data-theme="dark"] :is(.empty-art .art, .buddy-dog .art, .peek .art, .hd-van .van) { filter: drop-shadow(1.5px 0 0 #EAF3F1) drop-shadow(-1.5px 0 0 #EAF3F1) drop-shadow(0 -1.5px 0 #EAF3F1); }
 /* Small pieces with their own colours */
 html[data-theme="dark"] .hdr .lang-btn:hover { background: var(--mint); }
 html[data-theme="dark"] .search input::placeholder { color: #93ACA7; }
