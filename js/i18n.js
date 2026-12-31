@@ -18,6 +18,8 @@
     "top.nonum": ["WhatsApp number coming soon", "رقم واتساب قريبًا"],
     "lang.other": ["العربية", "English"],
     "lang.aria": ["Switch to Arabic", "Switch to English"],
+    "theme.dark": ["Dark mode", "الوضع الداكن"],
+    "theme.light": ["Light mode", "الوضع الفاتح"],
     "brand.sub": ["PET SHOP", "PET SHOP"],
     "menu": ["Menu", "القائمة"],
     "nav.dogs": ["Dogs", "الكلاب"],

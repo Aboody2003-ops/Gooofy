@@ -12,6 +12,12 @@ window.GOOFY = {
   // Visitors can switch at any time with the button at the top of every page.
   defaultLang: "auto",
 
+  // Colours the site opens in for a first-time visitor:
+  //   "auto" = dark if their phone/computer is set to dark mode, otherwise light
+  //   "light" = always start light      "dark" = always start dark
+  // Visitors can switch at any time with the moon / sun button at the top of every page.
+  defaultTheme: "auto",
+
   // WhatsApp number in international format, digits only, no + or spaces.
   // Example: "201001234567". Orders are sent to this number.
   whatsapp: "201551914463",

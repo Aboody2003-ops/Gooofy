@@ -49,6 +49,9 @@
           '<label class="sr" for="hq">' + e(T("search.label")) + '</label>' +
           '<input id="hq" name="q" type="search" placeholder="' + e(T("search.ph")) + '">' +
         '</form>' +
+        '<button type="button" class="theme-btn" id="theme-btn">' +
+          '<svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>' +
+          '<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>' +
         '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
         '<a class="cart-btn" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
@@ -195,6 +198,19 @@
 
     var lb = document.getElementById("lang-btn");
     if (lb) lb.addEventListener("click", function () { window.I18N.setLang(window.I18N.isAr ? "en" : "ar"); });
+
+    // Moon / sun button (js/theme.js)
+    var tb = document.getElementById("theme-btn");
+    function themeLabel() {
+      var label = T(window.Theme.isDark() ? "theme.light" : "theme.dark");
+      tb.setAttribute("aria-label", label);
+      tb.title = label;
+    }
+    if (tb && window.Theme) {
+      themeLabel();
+      tb.addEventListener("click", window.Theme.toggle);
+      document.addEventListener("goofy:theme", themeLabel);
+    }
 
     // News strip: one message at a time, slides sideways every 4.5 s, pauses on hover
     var track = document.querySelector("[data-news]");
