@@ -1369,7 +1369,7 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
 .hc-visit .hc-sub { background: var(--visit); color: #fff; }
 .hc-dots { display: flex; justify-content: center; }
 .hc-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
-.hc-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 9px; background: var(--line-2); transition: width .2s; }
+.hc-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 9px; background: var(--line-2); }
 .hc-dots button[aria-current="true"]::before { width: 22px; background: var(--teal-t); }
 /* Computers: one wide rounded slide in the middle, with a piece of the one before and the one after showing */
 @media (min-width: 1200px) {
@@ -1446,7 +1446,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270101-1930) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270101-2000) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1463,5 +1463,7 @@ html[lang="ar"] .ny-sticker { font-size: .84rem; line-height: 1.35; }
   .ny-sticker { width: 138px; height: 138px; inset: auto auto 34px 37%; transform: rotate(-10deg); font-size: 1.32rem; }
   html[lang="ar"] .ny-sticker { inset: auto 37% 34px auto; transform: rotate(10deg); font-size: 1.24rem; }
 }
+/* Computers: the slides are moved by the script in index.html, one card at a time */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) { .hc-row { overflow-x: hidden; overscroll-behavior-x: contain; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; } }
 /* Clear sheet over the page (under the header) while it scrolls: see js/components.js */
 .scroll-sheet { position: fixed; inset: 0; z-index: 40; }
