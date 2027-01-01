@@ -394,13 +394,13 @@
   root.lang = lang;
   root.dir = isAr ? "rtl" : "ltr";
 
-  // Arabic fonts are only downloaded for Arabic visitors.
-  if (isAr && document.head) {
+  // Ask for this language's two main fonts early, so the words do not change shape after the page shows.
+  (isAr ? ["alexandria-arabic", "cairo-arabic"] : ["fredoka-latin", "figtree-latin"]).forEach(function (n) {
     var f = document.createElement("link");
-    f.rel = "stylesheet";
-    f.href = "https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=Cairo:wght@400;600;700&display=swap";
+    f.rel = "preload"; f.as = "font"; f.type = "font/woff2"; f.crossOrigin = "anonymous";
+    f.href = "assets/fonts/" + n + ".woff2";
     document.head.appendChild(f);
-  }
+  });
 
   function t(key, vars) {
     var e = D[key];

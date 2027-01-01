@@ -322,6 +322,14 @@
     });
   }
 
+  // Chrome and Edge: fetch a page as soon as a finger or the mouse is on its link, so it opens faster. Other browsers ignore this.
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    var ahead = document.createElement("script");
+    ahead.type = "speculationrules";
+    ahead.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: "a[href*='.html']" }, eagerness: "moderate" }] });
+    document.head.appendChild(ahead);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
