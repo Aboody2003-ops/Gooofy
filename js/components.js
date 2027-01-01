@@ -24,6 +24,15 @@
     }).join("");
   }
 
+  // Every brand with a logo, shown when the visitor points at Brands. New brands appear here by themselves.
+  function brandLinks() {
+    var list = S.brands();
+    // "See all brands" fills what is left of the last row (6 logos per row)
+    return list.map(function (b) {
+      return '<a class="home-brand-logo" href="' + S.brandUrl(b.name) + '" title="' + S.esc(b.name) + '" aria-label="' + S.esc(b.name) + '"><img src="' + S.esc(S.brandLogo(b.name)) + '" alt="" loading="lazy"></a>';
+    }).join("") + '<a class="brand-pop-all" style="grid-column:span ' + (6 - list.length % 6) + '" href="brands.html">' + S.esc(T("home.allbrands")) + "</a>";
+  }
+
   function hoursText() { return S.loc(G, "hours"); }
   var FAV_KEY = "goofy_favorites_v1";
   function favorites() {
@@ -50,7 +59,7 @@
         '<nav id="nav" class="nav" aria-label="Main">' +
           '<div class="has-sub"><a class="pill" href="shop.html?pet=dogs"' + cls("dogs") + '>' + e(T("nav.dogs")) + '</a><div class="sub">' + subLinks("dogs") + '</div></div>' +
           '<div class="has-sub"><a class="pill" href="shop.html?pet=cats"' + cls("cats") + '>' + e(T("nav.cats")) + '</a><div class="sub">' + subLinks("cats") + '</div></div>' +
-          '<a class="plain" href="brands.html"' + cls("brands") + '>' + e(T("nav.brands")) + '</a>' +
+          '<div class="has-brands"><a class="plain" href="brands.html"' + cls("brands") + '>' + e(T("nav.brands")) + '</a><div class="brand-pop"><div class="brand-pop-in">' + brandLinks() + '</div></div></div>' +
           '<a class="plain" href="book.html"' + cls("book") + '>' + e(T("nav.book")) + '</a>' +
           '<a class="plain" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + e(T("nav.contact")) + '</a>' +
         '</nav>' +
@@ -265,6 +274,12 @@
       window.addEventListener("mousemove", function (e) { if (e.movementX || e.movementY) lift(); }, { passive: true });
     }
 
+    // Get the brand logos as soon as the mouse reaches the menu, so they are ready when the brands open
+    var menu = document.getElementById("nav");
+    if (menu) menu.addEventListener("mouseenter", function () {
+      Array.prototype.forEach.call(menu.querySelectorAll(".brand-pop img"), function (i) { i.loading = "eager"; });
+    }, { once: true });
+
     var btn = document.querySelector(".menu-btn");
     var nav = document.getElementById("nav");
     if (btn && nav) {
@@ -333,7 +348,7 @@
     glide.className = "nav-glide";
     glide.setAttribute("aria-hidden", "true");
     nav.appendChild(glide);
-    var items = nav.querySelectorAll(":scope > .has-sub > .pill, :scope > .plain");
+    var items = nav.querySelectorAll(":scope > .has-sub > .pill, :scope > .has-brands > .plain, :scope > .plain");
     var home = nav.querySelector('[aria-current="page"]');
     // On the shop page, rest on Dogs or Cats when one is chosen
     var pet = new URLSearchParams(location.search).get("pet");
