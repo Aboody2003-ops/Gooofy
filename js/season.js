@@ -1,11 +1,13 @@
-/* New Year look on the home page: party hats on the hero pets and on the drawn dog and cat, and confetti.
+/* New Year look on the home page: party hats on the hero pets and on the drawn dog and cat, and the offer sticker.
    On / off and the end date: newYear in js/config.js. The colours and the lights are at the end of css/style.css. */
 (function () {
   if (!window.GOOFY.isNewYear) return;
 
   // One party hat. The middle of its base is at 0,0; it is 100 wide and about 130 tall.
-  function hat(id, a, b, x, y, size, turn) {
-    return '<defs><clipPath id="' + id + 'c"><path d="M-50 0L-3 -116Q0 -121 3 -116L50 0Q0 24 -50 0Z"/></clipPath>' +
+  // "above": the outline of the head, for a pet whose hat sits behind it; the part below that line is hidden.
+  function hat(id, a, b, x, y, size, turn, above) {
+    return (above ? '<clipPath id="' + id + 'k"><path d="' + above + '"/></clipPath><g clip-path="url(#' + id + 'k)">' : "") +
+      '<defs><clipPath id="' + id + 'c"><path d="M-50 0L-3 -116Q0 -121 3 -116L50 0Q0 24 -50 0Z"/></clipPath>' +
       '<linearGradient id="' + id + 'g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>' +
       '<radialGradient id="' + id + 'p" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#F3E3C0"/><stop offset="1" stop-color="#C9AE78"/></radialGradient>' +
       '<radialGradient id="' + id + 's"><stop offset="0" stop-color="#2A1608" stop-opacity=".5"/><stop offset="1" stop-color="#2A1608" stop-opacity="0"/></radialGradient></defs>' +
@@ -16,7 +18,7 @@
       '<rect x="-50" y="-122" width="100" height="146" fill="url(#' + id + 'g)"/></g>' +
       '<path d="M-50 0Q0 24 50 0" fill="none" stroke="url(#' + id + 'p)" stroke-width="13" stroke-linecap="round" stroke-dasharray="1 9"/>' +
       '<path d="M-50 0Q0 24 50 0" fill="none" stroke="#F3E3C0" stroke-width="8" stroke-linecap="round"/>' +
-      '<circle cx="0" cy="-118" r="15" fill="url(#' + id + 'p)"/><circle cx="0" cy="-118" r="14.5" fill="none" stroke="#F3E3C0" stroke-width="6" stroke-dasharray="2 4"/></g>';
+      '<circle cx="0" cy="-118" r="15" fill="url(#' + id + 'p)"/><circle cx="0" cy="-118" r="14.5" fill="none" stroke="#F3E3C0" stroke-width="6" stroke-dasharray="2 4"/></g>' + (above ? "</g>" : "");
   }
 
   // Still confetti around the pet: x, y pairs, drawn in the hero's own picture so it stays in place on every screen
@@ -38,14 +40,15 @@
     "hc-visit": ["#CC2F1E", "#F7C25C", [408, 396, 1.06, -15], [1579, 150, 1.05, -15]],
     "hc-dogs": ["#1F6A60", "#FFF0D2", [434, 372, 0.86, -4], [1597, 118, 0.86, -4]],
     "hc-cats": ["#E3A840", "#CC2F1E", [414, 418, 0.95, -22], [1580, 182, 0.84, -22]],
-    "hc-skin": ["#E3A840", "#FFF0D2", [289, 455, 0.95, -2], [1493, 228, 0.9, -2]],
+    "hc-skin": ["#E3A840", "#FFF0D2", [298, 446, 0.92, 5, "M0 0H868V451H370Q360 444 347 440Q334 434 320 434Q306 438 294 437Q280 433 267 434Q250 434 233 441Q220 444 210 452H0Z"],
+      [1499, 237, 0.82, 5, "M0 0H3200V242H1562Q1554 236 1541 233Q1531 228 1520 228Q1508 231 1496 230Q1486 227 1475 228Q1460 228 1445 234Q1437 236 1430 242H0Z"]],
     "hc-delivery": ["#2F7D72", "#F7C25C", [403, 524, 1.15, -9], [1575, 294, 1, -9]]
   };
   Object.keys(HEROES).forEach(function (name) {
     var pic = document.querySelector("#hc-row ." + name + " picture"), h = HEROES[name];
     if (!pic) return;
     function layer(cls, box, at, paper, size) {
-      return '<svg class="ny-hero ' + cls + '" viewBox="0 0 ' + box + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + bits(paper, size) + hat(name + cls, h[0], h[1], at[0], at[1], at[2], at[3]) + "</svg>";
+      return '<svg class="ny-hero ' + cls + '" viewBox="0 0 ' + box + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + bits(paper, size) + hat(name + cls, h[0], h[1], at[0], at[1], at[2], at[3], at[4]) + "</svg>";
     }
     pic.insertAdjacentHTML("beforeend", layer("ny-tall", "868 1363", h[2], TALL, 1.1) + layer("ny-wide", "3200 860", h[3], WIDE, 0.8));
   });
@@ -60,21 +63,5 @@
       var svg = document.querySelector(p[0]);
       if (svg) svg.insertAdjacentHTML("beforeend", '<g stroke="none">' + hat.apply(null, p.slice(1)) + "</g>");
     });
-  });
-
-  // Falling confetti: a few seconds, once per visit, and never for people who asked their device for less movement
-  var seen = true;
-  try { seen = sessionStorage.getItem("goofy_ny"); sessionStorage.setItem("goofy_ny", "1"); } catch (e) {}
-  if (seen || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  window.addEventListener("load", function () {
-    var box = document.createElement("div"), html = "", n = window.innerWidth < 700 ? 36 : 70;
-    box.className = "ny-fall"; box.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < n; i++) {
-      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;--c:" + PAPER[i % 4] + ";--dx:" + Math.round(Math.random() * 120 - 60) + "px;--r:" + Math.round(Math.random() * 900 + 360) +
-        "deg;animation-delay:" + (Math.random() * 1.6).toFixed(2) + "s;animation-duration:" + (2.6 + Math.random() * 1.8).toFixed(2) + 's"' + (i % 3 ? "" : ' class="dot"') + "></i>";
-    }
-    box.innerHTML = html;
-    document.body.appendChild(box);
-    setTimeout(function () { box.remove(); }, 6500);
   });
 })();

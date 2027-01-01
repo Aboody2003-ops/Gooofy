@@ -193,6 +193,11 @@
     var f = document.getElementById("site-footer");
     if (h) h.innerHTML = header();
     if (h && G.isNewYear) h.insertAdjacentHTML("afterend", '<div class="ny-lights" aria-hidden="true"></div>');
+    // New Year lights: every second bulb glows, then the others. Rests while they are out of view.
+    var lights = document.querySelector(".ny-lights");
+    if (lights && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () {
+      if (!document.hidden && window.scrollY < 200) lights.classList.toggle("b");
+    }, 1100);
     if (f) f.innerHTML = footer();
     updateCount();
 
