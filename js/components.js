@@ -22,7 +22,7 @@
     return '<a class="sub-all" href="shop.html?pet=' + pet + '">' + S.esc(T("shop.all." + pet)) + "</a>" + C[pet].map(function (c) {
       // Pointing at a category with cards opens them beside the list
       var n = S.cardsFor(pet, c.slug).length;
-      if (n) return '<div class="sub-care"><a href="shop.html?pet=' + pet + '&amp;cat=' + c.slug + '">' + S.esc(S.loc(c, "name")) + ARROW + '</a><div class="care-pop" style="--n:' + Math.min(n, 5) + '">' + groupCards(pet, c.slug) + "</div></div>";
+      if (n) return '<div class="sub-care"><a href="shop.html?pet=' + pet + '&amp;cat=' + c.slug + '">' + S.esc(S.loc(c, "name")) + ARROW + '</a><div class="care-pop" style="--n:' + (n === 6 ? 3 : Math.min(n, 5)) + '">' + groupCards(pet, c.slug) + "</div></div>";
       return '<a href="shop.html?pet=' + pet + "&amp;cat=" + c.slug + '">' + S.esc(S.loc(c, "name")) + "</a>";
     }).join("");
   }

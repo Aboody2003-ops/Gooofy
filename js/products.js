@@ -51,7 +51,7 @@ window.GOOFY_CATEGORIES = {
 };
 
 /* Groups: the picture cards of a category in the top menu (GOOFY_CARDS below: dry food, wet food,
-   Healthcare & Grooming), and the filter buttons under the category title (dry food, wet food, litter).
+   litter, Healthcare & Grooming), and the filter buttons under the category title (dry food, wet food, litter).
      Dry food by type, wet food by pack, litter by scent, Healthcare by what it is for.
      tile = the picture on the card: assets/home/card-NAME.webp. It can be different for dogs and cats.
      tint = the colour of its filter button; the small picture on the button is assets/home/chip-NAME.webp
@@ -193,34 +193,34 @@ window.GOOFY_GROUPS = {
     ] }
   ],
   "litter": [
-    { slug: "lavender", name: "Lavender", nameAr: "لافندر", items: [
+    { slug: "lavender", tile: "scent-lavender", tint: "#D6CCFA", name: "Lavender", nameAr: "لافندر", items: [
       "kiki-cat-lavender-5l",
       "kiki-cat-lavender-10l",
       "mi-gato-lavender-5l"
     ] },
-    { slug: "baby-powder", name: "Baby powder", nameAr: "بودرة الأطفال", items: [
+    { slug: "baby-powder", tile: "scent-babypowder", tint: "#FFD0E0", name: "Baby powder", nameAr: "بودرة الأطفال", items: [
       "kiki-cat-baby-powder-5l",
       "kiki-cat-baby-powder-10l",
       "mi-gato-baby-powder-5l"
     ] },
-    { slug: "jasmine", name: "Jasmine", nameAr: "ياسمين", items: [
+    { slug: "jasmine", tile: "scent-jasmine", tint: "#BFE0A3", name: "Jasmine", nameAr: "ياسمين", items: [
       "mi-gato-jasmine-5l"
     ] },
-    { slug: "lemon", name: "Lemon", nameAr: "ليمون", items: [
+    { slug: "lemon", tile: "scent-lemon", tint: "#FFE795", name: "Lemon", nameAr: "ليمون", items: [
       "candy-cat-lemon-5l"
     ] },
-    { slug: "mountain-fresh", name: "Mountain fresh", nameAr: "نسيم الجبل", items: [
+    { slug: "mountain-fresh", tile: "scent-mountain", tint: "#BDEBF0", name: "Mountain fresh", nameAr: "نسيم الجبل", items: [
       "kiki-cat-mountain-fresh-5l",
       "kiki-cat-mountain-fresh-10l"
     ] },
-    { slug: "cleany", name: "Cleany", nameAr: "Cleany", items: [
+    { slug: "cleany", tile: "scent-soap", tint: "#B9DFF8", short: "Soap", shortAr: "صابون", name: "Soap (Cleany)", nameAr: "صابون (Cleany)", items: [
       "kiki-cat-cleany-5l",
       "kiki-cat-cleany-10l"
     ] },
-    { slug: "natura", name: "Natura (light scent)", nameAr: "Natura", items: [
+    { slug: "natura", tile: "scent-natura", tint: "#DDEBA0", short: "Natura", shortAr: "Natura", name: "Natura (light scent)", nameAr: "Natura", items: [
       "kiki-cat-natura-5l"
     ] },
-    { slug: "charcoal", name: "Activated charcoal", nameAr: "الفحم النشط", items: [
+    { slug: "charcoal", tile: "scent-charcoal", tint: "#EAD8BC", name: "Activated charcoal", nameAr: "الفحم النشط", items: [
       "kiki-cat-activated-charcoal-5l"
     ] }
   ],
@@ -469,6 +469,7 @@ window.GOOFY_FLAVOURS = {
 window.GOOFY_CARDS = {
   "dry-food": { tile: { dogs: "alldog", cats: "allcat" }, name: "All dry food", nameAr: "كل الدراي فود" },
   "wet-food": { tile: "allwet", name: "All wet food", nameAr: "كل الويت فود" },
+  "litter": { tile: "scent-allscent", name: "All litter", nameAr: "كل أنواع الرمل" },
   "care": { page: true, tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية" }
 };
 
