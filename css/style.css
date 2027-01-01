@@ -1457,6 +1457,14 @@ html.ny .hd-maroon .hd-eyebrow { text-transform: none; letter-spacing: 0; backgr
 .ny-fall i.dot { width: 10px; height: 10px; border-radius: 50%; }
 @keyframes ny-fall { 80% { opacity: 1; } to { transform: translate3d(var(--dx), 105vh, 0) rotate3d(1, .6, .4, var(--r)); opacity: 0; } }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
-@media (max-width: 1199px) { .ny-wide { display: none; } html.ny .hc-visit .hc-sub { font-size: .79rem; white-space: nowrap; line-height: 1.63; } }
+@media (max-width: 1199px) { .ny-wide { display: none; } 
+  /* Two lines in the label of the visit card: the photo sits a little lower, to leave room for the hat */
+  html.ny .hc-visit .hc-sub { white-space: pre; line-height: 1.35; padding: 4px 16px; font-size: .84rem; }
+  html.ny .hc-visit .hc-sub::first-line { font-size: .95rem; }
+  html.ny .hc-visit picture { position: absolute; inset: 0; transform: translateY(13px); -webkit-mask: linear-gradient(transparent, #000 60px); mask: linear-gradient(transparent, #000 60px); }
+ }
 @media (prefers-reduced-motion: reduce) { .ny-lights::before, .ny-lights::after { animation: none; opacity: .7; } }
 @media (max-width: 960px) { body:not([data-page="home"]) .ny-lights { margin-bottom: -8px; } }
+/* The Arabic title of the visit card is longer than the others: a little smaller, so it stays clear of the dog */
+html[lang="ar"] .hc-visit .hc-text h2 { font-size: 1.5rem; line-height: 1.375; }
+@media (min-width: 1200px) { html[lang="ar"] .hc-visit .hc-text h2 { font-size: calc(var(--slide) * .0335); } }
