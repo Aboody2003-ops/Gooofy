@@ -1524,3 +1524,16 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
   .care-row .ht b, html[lang="ar"] .care-row .ht b { top: 10px; inset-inline: 4px; font-size: .84rem; }
   .care-cards h2 { margin-bottom: 10px; font-size: 1.1rem; }
 }
+
+/* Computers: pointing at Brands in the menu drops down the logos of all brands */
+.brand-pop { display: none; }
+@media (min-width: 961px) {
+  .brand-pop { position: absolute; inset-inline-start: 0; top: 100%; width: 720px; padding-top: 10px; z-index: 60; filter: drop-shadow(0 12px 18px rgba(16,48,45,.14)); }
+  .has-brands:hover .brand-pop, .has-brands:focus-within .brand-pop { display: block; }
+  .brand-pop-in { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+  .brand-pop .home-brand-logo { height: 64px; padding: 0 12px; border-radius: 16px; }
+  .brand-pop .home-brand-logo:hover { border-color: var(--teal-logo); box-shadow: 0 0 0 1px var(--teal-logo); }
+  .brand-pop .home-brand-logo img { height: 38px; }
+  .brand-pop-all { text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 16px; background: var(--mint); color: var(--teal-dt); font-weight: 700; }
+  .brand-pop-all:hover { background: var(--teal-logo); color: #fff; }
+}
