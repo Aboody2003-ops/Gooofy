@@ -36,7 +36,20 @@
     petName: function (pet) { return I18N.t(pet === "cats" ? "pet.cats" : (pet === "both" ? "pet.both" : "pet.dogs")); },
     // true when a product is for the chosen pet ("both" products show under dogs and cats)
     isFor: function (p, pet) { return !pet || p.pet === pet || p.pet === "both"; },
+    // "care" holds the products of "supplements" and "grooming", and old links with those names still work.
+    catSlug: function (slug) {
+      var parts = window.GOOFY_CAT_PARTS || {};
+      return Object.keys(parts).filter(function (k) { return parts[k].indexOf(slug) !== -1; })[0] || slug;
+    },
+    inCat: function (p, slug) { return !slug || Store.catSlug(p.cat) === Store.catSlug(slug); },
+    // The groups of a category that have products for this pet: [{ group, list }]
+    groupsFor: function (pet, slug) {
+      return ((window.GOOFY_GROUPS || {})[slug] || []).map(function (g) {
+        return { group: g, list: window.GOOFY_PRODUCTS.filter(function (p) { return Store.inCat(p, slug) && Store.isFor(p, pet) && g.items.indexOf(p.id) !== -1; }) };
+      }).filter(function (x) { return x.list.length; });
+    },
     catName: function (pet, slug) {
+      slug = Store.catSlug(slug);
       var list = window.GOOFY_CATEGORIES[pet === "both" ? "dogs" : pet] || [];
       var hit = list.filter(function (c) { return c.slug === slug; })[0];
       return hit ? I18N.loc(hit, "name") : slug;

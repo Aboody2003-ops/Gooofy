@@ -47,7 +47,7 @@
   // Products for both dogs and cats: use the pet the visitor came from (default dogs) for the links.
   var ctx = new URLSearchParams(location.search).get("pet");
   var linkPet = p.pet === "both" ? (ctx === "cats" ? "cats" : "dogs") : p.pet;
-  var petUrl = "shop.html?pet=" + linkPet, catUrl = petUrl + "&amp;cat=" + p.cat;
+  var petUrl = "shop.html?pet=" + linkPet, catUrl = petUrl + "&amp;cat=" + S.catSlug(p.cat);
   document.getElementById("crumbs").innerHTML = '<a href="index.html">' + S.esc(T("home")) + '</a> &nbsp;/&nbsp; <a href="' + petUrl + '">' + S.petName(linkPet) + '</a> &nbsp;/&nbsp; <a href="' + catUrl + '">' + S.esc(S.catName(p.pet, p.cat)) + '</a> &nbsp;/&nbsp; <b>' + S.esc(pname) + '</b>';
 
   var sizeLabel = S.loc(p, "size");

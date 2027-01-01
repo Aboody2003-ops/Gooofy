@@ -32,20 +32,21 @@
      sample    true marks a demo product. Delete the sample products before launch.
    ============================================================ */
 
-/* Categories: "name" is English, "nameAr" is the Arabic name shown on the Arabic site. */
+/* Categories: "name" is English, "nameAr" is the Arabic name shown on the Arabic site.
+   "care" is one category that holds every product whose cat is "supplements" or "grooming"
+   (GOOFY_CAT_PARTS). Its groups are in GOOFY_CARE below. */
+window.GOOFY_CAT_PARTS = { care: ["supplements", "grooming"] };
 window.GOOFY_CATEGORIES = {
   dogs: [
     { slug: "dry-food", name: "Dry food", nameAr: "دراي فود" },
     { slug: "wet-food", name: "Wet food", nameAr: "ويت فود" },
-    { slug: "supplements", name: "Healthcare", nameAr: "الرعاية الصحية" },
-    { slug: "grooming", name: "Grooming", nameAr: "العناية بالحيوان" }
+    { slug: "care", name: "Healthcare & Grooming", nameAr: "الصحة والعناية" }
   ],
   cats: [
     { slug: "dry-food", name: "Dry food", nameAr: "دراي فود" },
     { slug: "wet-food", name: "Wet food", nameAr: "ويت فود" },
-    { slug: "supplements", name: "Healthcare", nameAr: "الرعاية الصحية" },
-    { slug: "grooming", name: "Grooming", nameAr: "العناية بالحيوان" },
-    { slug: "litter", name: "Litter", nameAr: "رمل القطط" }
+    { slug: "litter", name: "Litter", nameAr: "رمل القطط" },
+    { slug: "care", name: "Healthcare & Grooming", nameAr: "الصحة والعناية" }
   ]
 };
 
@@ -410,6 +411,34 @@ window.GOOFY_SETS = [
   { slug: "fresh", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", items: [
     "future-bublo-perfume-1", "omniguard-deodorizing-spray", "omniguard-grooming-wipes", "omniguard-eye-wipes"] }
 ];
+
+/* Groups inside "Healthcare & Grooming", in the order customers see them.
+     set    take the products of this collection (GOOFY_SETS above)
+     groups take the products of these Healthcare groups (GOOFY_GROUPS above)
+     items  extra product ids
+     photo  the product shown in the small circle (if it is in stock), otherwise one is chosen by itself
+   So a new product only has to be added to GOOFY_SETS or GOOFY_GROUPS. A group with no products hides itself. */
+window.GOOFY_CARE = [
+  { slug: "shampoo", name: "Shampoos", nameAr: "شامبوهات", set: "shampoo", groups: ["shampoo"], photo: "cova-shampoo" },
+  { slug: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", set: "skin", groups: ["skin"] },
+  { slug: "flea-tick", name: "Flea & tick", nameAr: "البراغيث والقراد", set: "flea-tick", groups: ["flea-tick"] },
+  { slug: "ears", name: "Ear care", nameAr: "العناية بالأذن", set: "ears", groups: ["ears"] },
+  { slug: "dental", name: "Dental care", nameAr: "العناية بالأسنان", set: "dental" },
+  { slug: "vitamins", name: "Vitamins", nameAr: "فيتامينات", set: "vitamins", groups: ["vitamins", "calcium"] },
+  { slug: "fresh", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", set: "fresh", items: ["vetexpert-eye-cleanser"], photo: "omniguard-grooming-wipes" },
+  { slug: "dewormers", name: "Dewormers", nameAr: "أدوية الديدان", groups: ["dewormers"] },
+  { slug: "joints", name: "Joint health", nameAr: "صحة المفاصل", groups: ["joints"] },
+  { slug: "digestion", name: "Digestion", nameAr: "الهضم", groups: ["digestion"], photo: "vetexpert-bioprotect" },
+  { slug: "liver-kidney", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك", groups: ["liver-kidney"] },
+  { slug: "wounds", name: "Wound care", nameAr: "العناية بالجروح", groups: ["wounds"] },
+  { slug: "other", name: "Other care", nameAr: "رعاية أخرى", groups: ["respiratory", "blood-parasites"] }
+];
+window.GOOFY_GROUPS.care = window.GOOFY_CARE.map(function (c) {
+  var ids = (c.items || []).slice();
+  window.GOOFY_SETS.forEach(function (s) { if (s.slug === c.set) ids = s.items.concat(ids); });
+  window.GOOFY_GROUPS.supplements.forEach(function (g) { if ((c.groups || []).indexOf(g.slug) !== -1) ids = ids.concat(g.items); });
+  return { slug: c.slug, photo: c.photo, name: c.name, nameAr: c.nameAr, items: ids.filter(function (id, i) { return ids.indexOf(id) === i; }) };
+});
 
 window.GOOFY_PRODUCTS = [
   { id: "vetplus-synoquin-small", pet: "dogs", cat: "supplements", name: "Synoquin Small Breed Tablets", nameAr: "Synoquin أقراص للكلاب الصغيرة", brand: "VetPlus", price: 1550, size: "", sizeAr: "", desc: "Synoquin Small Breed is a daily joint supplement from VetPlus, made for small dogs under 10 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات الصغيرة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب الصغيرة أقل من 10 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for small-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب الصغيرة.", image: "vetplus-synoquin-small.webp", stock: true, vetReview: true, sample: false },

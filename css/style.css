@@ -1472,3 +1472,42 @@ html[lang="ar"] .ny-sticker { font-size: .84rem; line-height: 1.35; }
 @media (min-width: 1200px) and (hover: hover) and (pointer: fine) { .hc-row { overflow-x: hidden; overscroll-behavior-x: contain; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; } }
 /* Clear sheet over the page (under the header) while it scrolls: see js/components.js */
 .scroll-sheet { position: fixed; inset: 0; z-index: 40; }
+
+/* Healthcare & Grooming: one category, its groups show when you point at it (computers) or tap it (phones) */
+.chips-box { position: relative; min-width: 0; }
+.chip .arrow, .sub-care > a .arrow { margin-inline-start: 7px; }
+.care-pop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; width: 470px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.chips-pop { position: absolute; top: calc(100% + 6px); z-index: 30; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(680px, 100%); box-shadow: 0 14px 26px rgba(16,48,45,.16); }
+.chips-pop::before { content: ""; position: absolute; inset: -8px 0 100%; } /* the gap under the button still counts as the panel */
+.care-pop[hidden], .care-grid[hidden] { display: none; }
+.care-item { display: flex; align-items: center; gap: 12px; font-weight: 600; line-height: 1.3; }
+.care-item span { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #fff; border: 1.5px solid var(--line); }
+.care-item img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.care-pop .care-item, .sub .care-pop .care-item { padding: 7px 9px; border: 0; border-radius: 12px; }
+.care-pop .care-item:hover, .care-pop .care-item:focus-visible { background: var(--mint); }
+.care-all, .sub .care-pop .care-all { grid-column: 1 / -1; margin-top: 6px; padding: 11px; border: 0; border-radius: 12px; background: var(--wash); text-align: center; font-weight: 700; }
+.care-all:hover, .sub .care-pop .care-all:hover { background: var(--mint); }
+.sub .sub-care > a { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; white-space: nowrap; }
+.sub-care > a .arrow { transform: rotate(-90deg); }
+html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
+@media (min-width: 961px) {
+  .sub-care .care-pop { position: absolute; inset-inline-start: calc(100% + 8px); top: 10px; visibility: hidden; opacity: 0; transition: opacity .12s, visibility 0s .2s; }
+  .sub-care .care-pop::before { content: ""; position: absolute; inset-block: 0; inset-inline: -10px 100%; }
+  .sub-care:hover .care-pop, .sub-care:focus-within .care-pop { visibility: visible; opacity: 1; transition-delay: 0s; }
+  .sub .sub-care:hover > a { background: var(--mint); }
+}
+@media (max-width: 960px) {
+  .sub-care .care-pop { display: none; }
+  .sub .sub-care > a { border: 0; border-radius: 8px; }
+  .qn-panel { flex-wrap: wrap; }
+  button.qn-tile { padding: 0; border: 0; background: none; cursor: pointer; }
+  .qn-tile b { font-weight: inherit; }
+  .qn-tile .arrow { width: 10px; height: 10px; margin-inline-start: 3px; vertical-align: -1px; transition: transform .15s; }
+  .qn-tile[aria-expanded="true"] { color: var(--teal-t); font-weight: 700; }
+  .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--teal-t); }
+  .qn-tile[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .care-grid { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); max-height: calc(100dvh - 330px); overflow-y: auto; overscroll-behavior: contain; }
+  .care-grid .care-item { gap: 9px; min-height: 48px; padding: 3px 4px; font-size: .9rem; }
+  .care-grid .care-item span { width: 40px; height: 40px; }
+  .care-grid .care-all { margin-top: 4px; }
+}
