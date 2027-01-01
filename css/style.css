@@ -1446,11 +1446,11 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270101-2200) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270101-2340) repeat-x center top; }
 /* Trial of soft glowing lights (?lights=1, js/components.js) */
-.ny-lights.glow { background-image: url(../assets/season/bulbs.svg?v=20270101-2200); }
-.ny-lights.glow::before, .ny-lights.glow::after { content: ""; position: absolute; inset: 0; background: url(../assets/season/glow-a.svg?v=20270101-2200) repeat-x center top; will-change: opacity; transition: opacity 2s ease-in-out; }
-.ny-lights.glow::after { background-image: url(../assets/season/glow-b.svg?v=20270101-2200); }
+.ny-lights.glow { background-image: url(../assets/season/bulbs.svg?v=20270101-2340); }
+.ny-lights.glow::before, .ny-lights.glow::after { content: ""; position: absolute; inset: 0; background: url(../assets/season/glow-a.svg?v=20270101-2340) repeat-x center top; will-change: opacity; transition: opacity 2s ease-in-out; }
+.ny-lights.glow::after { background-image: url(../assets/season/glow-b.svg?v=20270101-2340); }
 .ny-lights.glow:not(.b)::after, .ny-lights.glow.b::before { opacity: .2; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
