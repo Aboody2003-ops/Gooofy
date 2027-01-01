@@ -1,0 +1,10 @@
+{
+  // Settings for Cloudflare: serves this folder as the website.
+  // "name" must stay the same as the project name in Cloudflare.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "gooofy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
