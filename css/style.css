@@ -1466,3 +1466,5 @@ html[lang="ar"] .ny-sticker { font-size: .84rem; line-height: 1.35; }
   .ny-sticker { width: 138px; height: 138px; inset: auto auto 34px 37%; transform: rotate(-10deg); font-size: 1.32rem; }
   html[lang="ar"] .ny-sticker { inset: auto 37% 34px auto; transform: rotate(10deg); font-size: 1.24rem; }
 }
+/* Clear sheet over the page (under the header) while it scrolls: see js/components.js */
+.scroll-sheet { position: fixed; inset: 0; z-index: 40; }

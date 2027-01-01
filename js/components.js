@@ -233,6 +233,20 @@
       }, 4500);
     }
 
+    // Computers: while the page scrolls, a clear sheet lies over it, so the cards passing under the mouse do not
+    // run their hover effects (each one redrew the page, and scrolling stuttered). It goes as soon as the scroll stops or the mouse moves.
+    if (window.matchMedia && matchMedia("(hover: hover)").matches) {
+      var sheet = document.createElement("div"), sheetTimer;
+      sheet.className = "scroll-sheet"; sheet.hidden = true; sheet.setAttribute("aria-hidden", "true");
+      document.body.appendChild(sheet);
+      var lift = function () { clearTimeout(sheetTimer); sheet.hidden = true; };
+      window.addEventListener("scroll", function () {
+        sheet.hidden = false;
+        clearTimeout(sheetTimer); sheetTimer = setTimeout(lift, 150);
+      }, { passive: true });
+      window.addEventListener("mousemove", function (e) { if (e.movementX || e.movementY) lift(); }, { passive: true });
+    }
+
     var btn = document.querySelector(".menu-btn");
     var nav = document.getElementById("nav");
     if (btn && nav) {
