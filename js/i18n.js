@@ -9,7 +9,20 @@
   var G = window.GOOFY || {};
   var KEY = "goofy_lang";
 
+  // New Year look (newYear in js/config.js). While it is on, a text whose key ends in "@ny" replaces the usual one.
+  var d = new Date(), ny = G.newYear || {};
+  G.isNewYear = !!ny.on && d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) <= ny.until;
+  if (G.isNewYear) document.documentElement.classList.add("ny");
+
   var D = {
+    /* ---- New Year texts (see newYear in config.js) ---- */
+    "news.1@ny": ["🎉 Happy New Year from Goofy Pet Shop!", "🎉 سنة جديدة سعيدة من Goofy Pet Shop!"],
+    "news.2@ny": ["New Year offer: 25% off your first home visit, for the first 10 bookings only", "عرض السنة الجديدة: خصم 25% على أول زيارة منزلية، لأول 10 حجوزات فقط"],
+    "news.2s@ny": ["New Year offer: 25% off a home visit (first 10)", "عرض السنة الجديدة: خصم 25% على الزيارة (لأول 10)"],
+    "hs5.eyebrow@ny": ["New Year Offer", "عرض السنة الجديدة"],
+    "hc.visit.p@ny": ["New Year 25% off: first 10 visits", "خصم السنة الجديدة 25% لأول 10 زيارات"],
+    "offer.visit.h@ny": ["New Year offer: home vet visits", "عرض السنة الجديدة: زيارات منزلية"],
+
     /* ---- shared: header, footer, buttons ---- */
     "top.open": ["Open every day", "نعمل كل يوم"],
     "top.deliver": ["We deliver to all Cairo", "نوصّل لكل القاهرة"],
@@ -415,7 +428,7 @@
   });
 
   function t(key, vars) {
-    var e = D[key];
+    var e = (G.isNewYear && D[key + "@ny"]) || D[key];
     var s = e ? e[isAr ? 1 : 0] : key;
     s = s.split("{free}").join((G.freeDeliveryOver || 0).toLocaleString("en-US"));
     if (vars) {

@@ -41,6 +41,9 @@ window.GOOFY = {
   // Offers section on the home page.
   // Launch offer card (25% off the first 10 home visits). Set to false once the 10 visits are booked.
   visitOffer: true,
+  // New Year look: lights under the header, party hats, confetti, and the 25% visit offer named "New Year offer".
+  // It ends by itself after the "until" date (year-month-day). To stop it earlier, set on to false.
+  newYear: { on: true, until: "2027-01-15" },
   // Product offers: one line per product, with its id and the new lower price in EGP. Example:
   //   { id: "forvet-mento-fresh", price: 150 },
   // The site then shows the old price crossed out and uses the new price everywhere, including the
