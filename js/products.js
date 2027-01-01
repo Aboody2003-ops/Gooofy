@@ -53,7 +53,7 @@ window.GOOFY_CATEGORIES = {
 /* Groups: the picture cards of a category that opens on cards (GOOFY_CARDS below: dry food, wet food,
    Healthcare & Grooming), or the filter buttons under the category title (litter).
      Dry food by type, wet food by pack, litter by scent, Healthcare by what it is for.
-     tile = the picture on the card: assets/home/tile-NAME-phone.webp. It can be different for dogs and cats.
+     tile = the picture on the card: assets/home/card-NAME.webp. It can be different for dogs and cats.
    "items" is the list of product ids in each group. A product can be in more than one
    group (example: a flea shampoo is in "Flea & tick" and in "Medicated shampoo").
    When you add a new product, add its id here too. If you forget, it still shows
@@ -498,7 +498,7 @@ window.GOOFY_SETS = [
      set    take the products of this collection (GOOFY_SETS above)
      groups take the products of these Healthcare groups (GOOFY_GROUPS above)
      items  extra product ids
-     tile   the picture on its card: assets/home/tile-NAME-phone.webp
+     tile   the picture on its card: assets/home/card-NAME.webp
    So a new product only has to be added to GOOFY_SETS or GOOFY_GROUPS. A group with no products hides itself. */
 window.GOOFY_CARE = [
   { slug: "shampoo", tile: "shampoo", name: "Shampoos", nameAr: "شامبوهات", set: "shampoo", groups: ["shampoo"] },

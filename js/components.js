@@ -12,7 +12,7 @@
   // The picture cards of a category (dry food, wet food, Healthcare & Grooming) for one pet, like the ones on the home page
   function groupCard(pet, slug, g, href) {
     var tile = typeof g.tile === "object" ? g.tile[pet] : g.tile;
-    return '<a class="ht" href="' + (href || "shop.html?pet=" + pet + "&amp;cat=" + slug + "&amp;group=" + g.slug) + '"><img src="assets/home/tile-' + tile + '-phone.webp" alt="" width="534" height="708" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
+    return '<a class="ht" href="' + (href || "shop.html?pet=" + pet + "&amp;cat=" + slug + "&amp;group=" + g.slug) + '"><img src="assets/home/card-' + tile + '.webp" alt="" width="534" height="960" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
   }
   function groupCards(pet, slug) {
     return S.cardsFor(pet, slug).map(function (g) { return groupCard(pet, slug, g); }).join("");
