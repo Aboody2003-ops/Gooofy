@@ -35,6 +35,9 @@ window.GOOFY = {
   // Out-of-stock products stay hidden. Therapeutic diets are left out on purpose: a vet recommends those.
   homeFood: ["virbac-dog-adult-small-toy-1-5kg", "royal-canin-sterilised-37-2kg", "bestpet-adult-chicken-400g", "alpha-kittens-1kg", "virbac-dog-adult-large-medium", "purina-felix-chicken-jelly", "legends-kitten-1kg", "virbac-cat-adult-sterilised-1-5kg", "wanpy-creamy-tuna-shrimp-14g", "virbac-dog-baby-large-medium", "royal-canin-mother-baby-400g", "purina-friskies-chicken", "doodzy-cat-junior-1kg", "bestpet-kitten-chicken", "virbac-dog-adult-small-toy", "royal-canin-persian-pouch-85g"],
 
+  // Brand logos on the home page, in this order (names as in js/products.js). "See all brands" opens the rest.
+  homeBrands: ["Royal Canin", "Virbac", "Legends", "Wanpy", "Purina", "Bestpet", "Kiki Cat", "Alpha"],
+
   // Offers section on the home page.
   // Launch offer card (25% off the first 10 home visits). Set to false once the 10 visits are booked.
   visitOffer: true,

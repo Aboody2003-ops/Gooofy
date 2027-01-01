@@ -9,42 +9,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400..700&family=Pacifico&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20270101-0430">
-<script src="js/config.js?v=20270101-0430"></script>
-<script src="js/i18n.js?v=20270101-0430"></script>
-<script src="js/theme.js?v=20270101-0430"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101-0500">
+<script src="js/config.js?v=20270101-0500"></script>
+<script src="js/i18n.js?v=20270101-0500"></script>
+<script src="js/theme.js?v=20270101-0500"></script>
 </head>
 <body data-page="home" data-title="t.home" data-desc="d.home">
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="hero-car" aria-roledescription="carousel" data-i18n-aria="hs.aria" aria-label="Highlights">
-    <div class="hs-view" id="hs-view" tabindex="0">
-      <!-- Launch slides (dark style). To remove one, delete its whole <div class="hs-slide ..."> block. -->
-      <div class="hs-slide hs-dark hs-4">
-        <div class="wrap hero-in hd">
-          <div class="hero-text">
-            <span class="hd-script signature" data-i18n="hs4.script">Goofy Pet Shop</span>
-            <h1 class="h1like hd-title" data-i18n="hs4.h">We're live!</h1>
-            <p data-i18n="hs4.p">Everything your pet needs, at your door.</p>
-          </div>
-          <div class="hd-card hd-butter has-peek">
-            <div class="peek" data-peek></div>
-            <div class="hd-eyebrow" data-i18n="hs4.card">Where would you like to start?</div>
-            <a class="btn big dark" href="shop.html?pet=dogs" data-i18n="dog.shop">Shop for Dogs</a>
-            <a class="btn big dark" href="shop.html?pet=cats" data-i18n="cat.shop">Shop for Cats</a>
-            <a class="btn big ghost" href="book.html" data-i18n="home.visit.cta">Book a Visit</a>
-          </div>
-        </div>
-      </div>
-      <div class="hs-slide hs-dark hs-5">
-        <div class="wrap hero-in hd">
-          <div class="hero-text">
-            <span class="hd-script" data-i18n="hs5.script">Launch offer</span>
-            <h2 class="h1like hd-title" data-i18n="hs5.h">Home visits</h2>
-            <p data-i18n="hs5.p">Vaccination, deworming, grooming and check-ups, done at home by our vets.</p>
-          </div>
-          <div class="hd-card hd-maroon">
+  <section class="hero-cards" data-i18n-aria="hs.aria" aria-label="Highlights">
+    <h1 class="sr-only" data-i18n="hs4.script">Goofy Pet Shop</h1>
+    <!-- Photo cards. Phones: small cards, swipe sideways. Computers: one full-width slide at a time. To remove one, delete its whole <div class="hc-card ..."> block. -->
+    <div class="hc-row" id="hc-row">
+      <div class="hc-card hc-visit">
+        <picture><source media="(min-width: 1121px)" srcset="assets/home/hero-visit-wide.webp"><img src="assets/home/hero-visit.webp" alt=""></picture>
+        <a class="hc-link" href="book.html" data-i18n-aria="hc.visit" aria-label="Vet visits at home"></a>
+        <div class="hc-in">
+          <div class="hc-text"><h2 data-i18n="hc.visit">Vet visits at home</h2><span class="hc-sub" data-i18n="hc.visit.p">25% off first 10 visits</span><p data-i18n="hs5.p">Vaccination, deworming, grooming and check-ups, done at home by our vets.</p></div>
+          <div class="hd-card hd-maroon" id="hc-offer">
             <div class="hd-eyebrow" data-i18n="hs5.eyebrow">ENJOY</div>
             <div class="hd-big"><span data-i18n="hs5.pct">25%</span> <span data-i18n="hs5.off">OFF</span></div>
             <div class="hd-sub" data-i18n="hs5.sub">on our first 10 home visits</div>
@@ -53,34 +36,35 @@
           </div>
         </div>
       </div>
-      <div class="hs-slide hs-dark hs-6">
-        <div class="wrap hero-in hd">
-          <div class="hero-text">
-            <span class="hd-script" data-i18n="hs6.script">Trusted brands</span>
-            <h2 class="h1like hd-title" data-i18n="hs6.h">Picked by vets</h2>
-            <p data-i18n="hs6.p">Food, healthcare and grooming products chosen by our veterinarians.</p>
-          </div>
-          <div class="hd-card hd-mint">
-            <div class="hd-logos">
-              <img src="assets/brands/royal-canin.svg" alt="Royal Canin" loading="lazy">
-              <img src="assets/brands/virbac.webp" alt="Virbac" loading="lazy">
-              <img src="assets/brands/zoetis.webp" alt="Zoetis" loading="lazy">
-              <img src="assets/brands/bravecto.webp" alt="Bravecto" loading="lazy">
-              <img src="assets/brands/forvet.svg" alt="Forvet" loading="lazy">
-              <img src="assets/brands/vetplus.webp" alt="VetPlus" loading="lazy">
-            </div>
-            <a class="btn big dark" href="brands.html" data-i18n="hs6.btn">Shop all brands</a>
+      <div class="hc-card hc-dogs">
+        <picture><source media="(min-width: 1121px)" srcset="assets/home/hero-dogs-wide.webp"><img src="assets/home/hero-dogs.webp" alt=""></picture>
+        <a class="hc-link" href="shop.html?pet=dogs" data-i18n-aria="hc.dogs" aria-label="All for your dog"></a>
+        <div class="hc-in">
+          <div class="hc-text"><h2 data-i18n="hc.dogs">All for your dog</h2><span class="hc-sub" data-i18n="hc.dogs.p">Food, care and more</span><p data-i18n="hs4.p">Everything your pet needs, at your door.</p></div>
+          <div class="hd-card hd-butter">
+            <div class="hd-eyebrow" data-i18n="hc.pick">What do you need today?</div>
+            <div class="hc-cats-list"><a href="shop.html?pet=dogs&amp;cat=dry-food" data-i18n="hc.cat.dry-food">Dry food</a><a href="shop.html?pet=dogs&amp;cat=wet-food" data-i18n="hc.cat.wet-food">Wet food</a><a href="shop.html?pet=dogs&amp;cat=supplements" data-i18n="hc.cat.supplements">Healthcare</a><a href="shop.html?pet=dogs&amp;cat=grooming" data-i18n="hc.cat.grooming">Grooming</a></div>
+            <a class="btn big dark" href="shop.html?pet=dogs" data-i18n="dog.shop">Shop for Dogs</a>
           </div>
         </div>
       </div>
-      <!-- Free delivery. The order total is freeDeliveryOver in js/config.js (0 removes this slide). -->
-      <div class="hs-slide hs-dark hs-7" data-free>
-        <div class="wrap hero-in hd">
-          <div class="hero-text">
-            <span class="hd-script" data-i18n="hs7.script">On us</span>
-            <h2 class="h1like hd-title" data-i18n="hs7.h">Free delivery</h2>
-            <p data-i18n="hs7.p">Everything your pet needs, brought to your door anywhere in Cairo.</p>
+      <div class="hc-card hc-cats">
+        <picture><source media="(min-width: 1121px)" srcset="assets/home/hero-cats-wide.webp"><img src="assets/home/hero-cats.webp" alt=""></picture>
+        <a class="hc-link" href="shop.html?pet=cats" data-i18n-aria="hc.cats" aria-label="All for your cat"></a>
+        <div class="hc-in">
+          <div class="hc-text"><h2 data-i18n="hc.cats">All for your cat</h2><span class="hc-sub" data-i18n="hc.cats.p">Food, litter and care</span><p data-i18n="hs4.p">Everything your pet needs, at your door.</p></div>
+          <div class="hd-card hd-butter">
+            <div class="hd-eyebrow" data-i18n="hc.pick">What do you need today?</div>
+            <div class="hc-cats-list"><a href="shop.html?pet=cats&amp;cat=dry-food" data-i18n="hc.cat.dry-food">Dry food</a><a href="shop.html?pet=cats&amp;cat=wet-food" data-i18n="hc.cat.wet-food">Wet food</a><a href="shop.html?pet=cats&amp;cat=litter" data-i18n="hc.cat.litter">Litter</a><a href="shop.html?pet=cats&amp;cat=supplements" data-i18n="hc.cat.supplements">Healthcare</a><a href="shop.html?pet=cats&amp;cat=grooming" data-i18n="hc.cat.grooming">Grooming</a></div>
+            <a class="btn big dark" href="shop.html?pet=cats" data-i18n="cat.shop">Shop for Cats</a>
           </div>
+        </div>
+      </div>
+      <div class="hc-card hc-delivery" data-free>
+        <picture><source media="(min-width: 1121px)" srcset="assets/home/hero-delivery-wide.webp"><img src="assets/home/hero-delivery.webp" alt=""></picture>
+        <a class="hc-link" href="shop.html" data-i18n-aria="hs7.h" aria-label="Free delivery"></a>
+        <div class="hc-in">
+          <div class="hc-text"><h2 data-i18n="hs7.h">Free delivery</h2><span class="hc-sub" data-i18n="hc.free.p">On orders over 2,500 EGP</span><p data-i18n="hs7.p">Everything your pet needs, brought to your door anywhere in Cairo.</p></div>
           <div class="hd-card hd-van">
             <svg class="van" viewBox="0 0 330 178" fill="none" stroke="#15332F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <g class="van-lines"><path d="M4 70H26M12 96H26M2 122H26"/></g>
@@ -103,9 +87,7 @@
         </div>
       </div>
     </div>
-    <div class="hs-bar"><div class="wrap hs-bar-in">
-      <div class="hs-dots" id="hs-dots"></div>
-    </div></div>
+    <div class="hc-dots" id="hc-dots"></div>
   </section>
   <!-- From here down, sections alternate: white, light green ("tint"), white... Keep the pattern when adding one. -->
   <section class="section">
@@ -122,7 +104,21 @@
           <a class="btn visit" href="book.html" data-i18n="hs5.btn">Book yours now</a>
         </div>
         <div class="offer-visit offer-free" data-free>
-          <div class="offer-pct"><b data-i18n="offer.free.big">Free</b></div>
+          <div class="offer-pct"><b data-i18n="offer.free.big">Free</b>
+            <svg class="van" viewBox="0 0 330 178" fill="none" stroke="#15332F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="van-lines"><path d="M4 70H26M12 96H26M2 122H26"/></g>
+              <svg class="van-cat" x="62" y="0" width="96" height="60" viewBox="0 20 240 150"></svg>
+              <path d="M36 62Q36 50 48 50H196V152H48Q36 152 36 140Z" fill="#fff"/>
+              <path d="M36 118H196V152H48Q36 152 36 140Z" fill="#E3A840"/>
+              <g fill="#4B978D" stroke="none"><ellipse cx="116" cy="97" rx="14" ry="11"/><ellipse cx="98" cy="83" rx="5" ry="7" transform="rotate(-22 98 83)"/><ellipse cx="110" cy="75" rx="5" ry="7.5"/><ellipse cx="123" cy="75" rx="5" ry="7.5"/><ellipse cx="134" cy="83" rx="5" ry="7" transform="rotate(22 134 83)"/></g>
+              <path d="M196 62H250Q262 62 268 73L286 106L304 112Q314 116 314 126V140Q314 152 302 152H196Z" fill="#E3A840"/>
+              <path d="M210 76H246Q252 76 255 82L268 108H210Z" fill="#D8ECE8"/>
+              <svg class="van-dog" x="200" y="50" width="86" height="59" viewBox="0 18 260 178"></svg>
+              <path d="M206 109H272" stroke-width="6"/><path d="M212 126H226"/>
+              <path d="M314 126H303V136H314" fill="#F9E7C6"/>
+              <g class="van-wheel"><circle cx="84" cy="154" r="21" fill="#15332F"/><circle cx="84" cy="154" r="9" fill="#F9E7C6"/></g>
+              <g class="van-wheel"><circle cx="256" cy="154" r="21" fill="#15332F"/><circle cx="256" cy="154" r="9" fill="#F9E7C6"/></g>
+            </svg></div>
           <div class="offer-text">
             <h3 data-i18n="hs7.h">Free delivery</h3>
             <p data-i18n="offer.free.p">On shop orders over 2,500 EGP, anywhere in Cairo.</p>
@@ -142,6 +138,14 @@
     <div class="wrap stack">
       <div class="mq-head"><h2 data-i18n="home.tick">x</h2><div class="mq-controls"><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="left" data-i18n-aria="mq.left" aria-label="Scroll products left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-btn" data-mq-target="mq-tick" data-mq-scroll="right" data-i18n-aria="mq.right" aria-label="Scroll products right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <div class="mq" id="mq-tick"></div>
+    </div>
+  </section>
+  <!-- Three picture tiles between the product rows (same white background as the row above) -->
+  <section class="section home-tiles" data-i18n-aria="ht.aria" aria-label="Shop by section">
+    <div class="ht-row">
+      <a class="ht" href="shop.html?q=best%20seller"><picture><source media="(max-width: 760px)" srcset="assets/home/tile-best-phone.webp"><img src="assets/home/tile-best.webp" alt="" width="900" height="720" loading="lazy"></picture><b data-i18n="home.best">Best sellers</b></a>
+      <a class="ht" href="shop.html?cat=dry-food"><picture><source media="(max-width: 760px)" srcset="assets/home/tile-dry-phone.webp"><img src="assets/home/tile-dry.webp" alt="" width="900" height="720" loading="lazy"></picture><b data-i18n="ht.dry">Dry food</b></a>
+      <a class="ht" href="shop.html?pet=cats&amp;cat=litter"><picture><source media="(max-width: 760px)" srcset="assets/home/tile-litter-phone.webp"><img src="assets/home/tile-litter.webp" alt="" width="900" height="720" loading="lazy"></picture><b data-i18n="ht.litter">Cat litter</b></a>
     </div>
   </section>
   <section class="section tint">
@@ -175,7 +179,7 @@
   </section>
   <section class="section" id="brands-section" hidden>
     <div class="wrap stack">
-      <div class="section-head"><h2 data-i18n="home.bybrand">Shop by brand</h2><a class="link-more" href="brands.html" data-i18n="home.allbrands">See all brands</a></div>
+      <div class="section-head"><h2 data-i18n="home.bybrand">Brands</h2><a class="link-more" href="brands.html" data-i18n="home.allbrands">See all brands</a></div>
       <div class="brand-logo-list" id="brand-chips"></div>
     </div>
   </section>
@@ -183,11 +187,11 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270101-0430"></script>
-<script src="js/store.js?v=20270101-0430"></script>
-<script src="js/art.js?v=20270101-0430"></script>
-<script src="js/components.js?v=20270101-0430"></script>
-<script src="js/tips.js?v=20270101-0430"></script>
+<script src="js/products.js?v=20270101-0500"></script>
+<script src="js/store.js?v=20270101-0500"></script>
+<script src="js/art.js?v=20270101-0500"></script>
+<script src="js/components.js?v=20270101-0500"></script>
+<script src="js/tips.js?v=20270101-0500"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
@@ -198,12 +202,11 @@
     pk.innerHTML = ART.svg("dog", true) + ART.svg("cat", true);
   });
 
-  // Brand chips (up to 12)
-  var brands = S.brands();
+  // Brand logos: the ones listed in homeBrands in js/config.js
+  var brands = (G.homeBrands || []).filter(function (n) { return S.brandLogo(n); });
   if (brands.length) {
-    document.getElementById("brand-chips").innerHTML = brands.slice(0, 12).map(function (b) {
-      var logo = S.brandLogo(b.name);
-      return '<a class="home-brand-logo" href="' + S.brandUrl(b.name) + '" aria-label="' + S.esc(b.name) + '" title="' + S.esc(b.name) + '"><img src="' + S.esc(logo) + '" alt="' + S.esc(b.name) + ' logo" loading="lazy"></a>';
+    document.getElementById("brand-chips").innerHTML = brands.map(function (n) {
+      return '<a class="home-brand-logo" href="' + S.brandUrl(n) + '" aria-label="' + S.esc(n) + '"><img src="' + S.esc(S.brandLogo(n)) + '" alt="" loading="lazy"></a>';
     }).join("");
     document.getElementById("brands-section").hidden = false;
   }
@@ -247,42 +250,42 @@
   arrows("mq-offers", offersRow);
 })();
 
-// Hero carousel: swipe and dots, auto-advance every 6 s (pauses on hover/focus or after the visitor interacts)
+// Drawn dog and cat in the free delivery van
 (function () {
-  var view = document.getElementById("hs-view");
-  var freeSlide = view.querySelector(".hs-7");
-  if (!window.GOOFY.freeDeliveryOver) freeSlide.remove();
-  else {
-    [["cat", ".van-cat"], ["dog", ".van-dog"]].forEach(function (d) { // same drawings as the rest of the site
-      freeSlide.querySelector(d[1]).innerHTML = GOOFY_ART.svg(d[0], true);
-    });
-    document.querySelector(".offer-free .offer-pct").appendChild(freeSlide.querySelector(".van").cloneNode(true));
-  }
-  var slides = view.querySelectorAll(".hs-slide"), dots = document.getElementById("hs-dots");
-  var rtl = document.documentElement.dir === "rtl", cur = 0, hold = false, timer;
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  dots.innerHTML = Array.prototype.map.call(slides, function (_, i) { return '<button type="button" aria-label="' + (i + 1) + '"></button>'; }).join("");
-  var dbtn = dots.children;
-  function mark(i) { cur = i; Array.prototype.forEach.call(dbtn, function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); }); }
-  function go(i) {
-    i = (i + slides.length) % slides.length;
-    view.scrollTo({ left: (rtl ? -1 : 1) * i * view.clientWidth, behavior: reduce ? "auto" : "smooth" });
-    mark(i);
-  }
-  Array.prototype.forEach.call(dbtn, function (b, k) { b.addEventListener("click", function () { hold = true; go(k); }); });
-  var st; view.addEventListener("scroll", function () {
-    clearTimeout(st); st = setTimeout(function () {
-      var w = view.clientWidth; mark(Math.min(slides.length - 1, Math.round(Math.abs(view.scrollLeft) / w)));
-    }, 80);
+  Array.prototype.forEach.call(document.querySelectorAll(".van"), function (van) {
+    van.querySelector(".van-cat").innerHTML = GOOFY_ART.svg("cat", true);
+    van.querySelector(".van-dog").innerHTML = GOOFY_ART.svg("dog", true);
   });
-  view.addEventListener("pointerdown", function () { hold = true; });
-  var box = view.parentNode;
-  box.addEventListener("mouseenter", function () { hold = true; });
-  box.addEventListener("mouseleave", function () { hold = false; });
-  box.addEventListener("focusin", function () { hold = true; });
-  box.addEventListener("focusout", function () { hold = false; });
-  mark(0);
-  if (!reduce) timer = setInterval(function () { if (!hold && !document.hidden) go(cur + 1); }, 6000);
+})();
+
+// Hero: phones start on the dog card, computers on the first slide. Dots follow; moves by itself every 6 s until touched
+(function () {
+  var row = document.getElementById("hc-row"), cards = row.children, dots = document.getElementById("hc-dots");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, hold = false;
+  var wide = window.matchMedia && matchMedia("(min-width: 1121px)"), cur = wide && wide.matches ? 0 : 1;
+  if (!window.GOOFY.visitOffer) { row.querySelector(".hc-visit .hc-sub").textContent = I18N.t("hc.visit.p2"); document.getElementById("hc-offer").remove(); }
+  function mid(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2; }
+  function go(i, still) { row.scrollBy({ left: mid(cards[i]) - mid(row), behavior: still || reduce ? "auto" : "smooth" }); }
+  function mark() {
+    cur = 0;
+    for (var i = 1; i < cards.length; i++) if (Math.abs(mid(cards[i]) - mid(row)) < Math.abs(mid(cards[cur]) - mid(row))) cur = i;
+    for (i = 0; i < cards.length; i++) dots.children[i].setAttribute("aria-current", i === cur ? "true" : "false");
+  }
+  function slides() { return row.scrollWidth > row.clientWidth + 2; }
+  Array.prototype.forEach.call(cards, function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", c.querySelector("h2").textContent);
+    b.addEventListener("click", function () { hold = true; go(i); });
+    dots.appendChild(b);
+  });
+  row.addEventListener("scroll", mark, { passive: true });
+  var box = row.parentNode;
+  ["pointerdown", "touchstart", "focusin", "mouseenter"].forEach(function (ev) { box.addEventListener(ev, function () { hold = true; }, { passive: true }); });
+  ["focusout", "mouseleave"].forEach(function (ev) { box.addEventListener(ev, function () { if (wide && wide.matches) hold = false; }); });
+  var width = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth !== width) { width = window.innerWidth; go(cur, true); } });
+  go(cur, true); mark();
+  if (!reduce) setInterval(function () { if (!hold && !document.hidden && slides()) go((cur + 1) % cards.length); }, 6000);
 })();
 </script>
 </body>
