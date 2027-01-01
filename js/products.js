@@ -54,13 +54,15 @@ window.GOOFY_CATEGORIES = {
    Healthcare & Grooming), and the filter buttons under the category title (dry food, wet food, litter).
      Dry food by type, wet food by pack, litter by scent, Healthcare by what it is for.
      tile = the picture on the card: assets/home/card-NAME.webp. It can be different for dogs and cats.
+     tint = the colour of its filter button; the small picture on the button is assets/home/chip-NAME.webp
+     (transparent, 132 px tall). Without tint the button stays plain. short = a shorter name for the button.
    "items" is the list of product ids in each group. A product can be in more than one
    group (example: a flea shampoo is in "Flea & tick" and in "Medicated shampoo").
    When you add a new product, add its id here too. If you forget, it still shows
    under "All". A group with no products for dogs (or cats) hides itself. */
 window.GOOFY_GROUPS = {
   "dry-food": [
-    { slug: "regular", tile: { dogs: "drydog", cats: "dry" }, name: "Regular dry food", nameAr: "دراي فود عادي", items: [
+    { slug: "regular", tile: { dogs: "drydog", cats: "dry" }, tint: "#FFC978", short: "Regular", shortAr: "عادي", name: "Regular dry food", nameAr: "دراي فود عادي", items: [
       "virbac-cat-adult-sterilised-400g",
       "virbac-cat-adult-sterilised-1-5kg",
       "virbac-cat-adult-sterilised",
@@ -98,7 +100,7 @@ window.GOOFY_GROUPS = {
       "royal-canin-sterilised-37-400g",
       "royal-canin-sterilised-37-2kg"
     ] },
-    { slug: "therapeutic", tile: { dogs: "rxdog", cats: "rxcat" }, name: "Therapeutic dry food", nameAr: "دراي فود علاجي", items: [
+    { slug: "therapeutic", tile: { dogs: "rxdog", cats: "rxcat" }, tint: "#B9DFF8", short: "Therapeutic", shortAr: "علاجي", name: "Therapeutic dry food", nameAr: "دراي فود علاجي", items: [
       "virbac-cat-kj-advanced-kidney-joint-400g",
       "virbac-cat-kj-advanced-kidney-joint",
       "virbac-cat-g-digestive",
@@ -125,7 +127,7 @@ window.GOOFY_GROUPS = {
     ] }
   ],
   "wet-food": [
-    { slug: "cans", tile: "cans", name: "Cans", nameAr: "كنزات", items: [
+    { slug: "cans", tile: "cans", tint: "#FFBBA3", name: "Cans", nameAr: "كنزات", items: [
       "bestpet-adult-beef",
       "bestpet-adult-chicken-hairball",
       "bestpet-kitten-chicken",
@@ -137,7 +139,7 @@ window.GOOFY_GROUPS = {
       "bestpet-adult-veal",
       "bestpet-adult-chicken-400g"
     ] },
-    { slug: "pouches", tile: "pouch", name: "Pouches", nameAr: "باوتشات", items: [
+    { slug: "pouches", tile: "pouch", tint: "#FFDF9C", name: "Pouches", nameAr: "باوتشات", items: [
       "purina-felix-beef-jelly",
       "purina-felix-chicken-jelly",
       "purina-felix-kitten-chicken",
@@ -171,13 +173,13 @@ window.GOOFY_GROUPS = {
       "royal-canin-kitten-jelly",
       "royal-canin-persian-pouch-85g"
     ] },
-    { slug: "creamy", tile: "creamy", name: "Creamy treats", nameAr: "مكافآت كريمية", items: [
+    { slug: "creamy", tile: "creamy", tint: "#DDEBA0", name: "Creamy treats", nameAr: "مكافآت كريمية", items: [
       "wanpy-creamy-tuna-shrimp-14g",
       "wanpy-creamy-tuna-shrimp-70g",
       "wanpy-creamy-tuna-crab-14g",
       "wanpy-creamy-tuna-crab-70g"
     ] },
-    { slug: "therapeutic", tile: "rxwet", name: "Therapeutic wet food", nameAr: "ويت فود علاجي", items: [
+    { slug: "therapeutic", tile: "rxwet", tint: "#B9DFF8", short: "Therapeutic", shortAr: "علاجي", name: "Therapeutic wet food", nameAr: "ويت فود علاجي", items: [
       "royal-canin-renal-chicken-wet",
       "royal-canin-renal-fish-wet",
       "royal-canin-satiety-wet",

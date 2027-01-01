@@ -216,8 +216,9 @@
     groupsEl.innerHTML = [null].concat(groups).map(function (g) {
       var n = list.filter(function (p) { return inGroup(p, g); }).length;
       var on = g === group;
-      return '<button type="button" class="group-btn" data-group="' + (g ? g.slug : "") + '" aria-pressed="' + on + '"' + (!n && !on && g ? " disabled" : "") + '>' +
-        S.esc(g ? S.loc(g, "name") : T("shop.group.all")) + ' <span>' + n + '</span></button>';
+      var tile = g && g.tint && (typeof g.tile === "object" ? g.tile[pet] : g.tile);
+      return '<button type="button" class="group-btn' + (tile ? ' has-pic" style="--tint:' + g.tint : "") + '" data-group="' + (g ? g.slug : "") + '" aria-pressed="' + on + '"' + (!n && !on && g ? " disabled" : "") + '>' +
+        S.esc(g ? S.loc(g, g.short ? "short" : "name") : T("shop.group.all")) + ' <span>' + n + '</span>' + (tile ? '<img src="assets/home/chip-' + tile + '.webp" alt="" width="48" height="38">' : "") + '</button>';
     }).join("");
   }
 
