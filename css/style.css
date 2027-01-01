@@ -1349,14 +1349,14 @@ html[data-theme="dark"] .drawer.show .drawer-dim { opacity: .6; }
 .hc-card picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hc-link { position: absolute; inset: 0; z-index: 1; }
 .hc-link:focus-visible { outline: 3px solid var(--ink-fixed); outline-offset: -6px; }
-/* Backgrounds are the site's own colours: teal, mint, cream and deep teal (the photos are coloured to match) */
-.hc-visit { background: #4B978D; } .hc-dogs { background: #D8ECE8; } .hc-cats { background: #F9E7C6; } .hc-delivery { background: #245A53; }
+/* Backgrounds are the site's own colours: four greens, all dark enough for white text (the photos are coloured to match) */
+.hc-visit { background: #4B978D; } .hc-dogs { background: #15332F; } .hc-cats { background: #34786F; } .hc-delivery { background: #245A53; }
 .hc-text { display: flex; flex-direction: column; }
 .hc-text h2 { margin: 0; font: 700 1.65rem/1.25 var(--display); letter-spacing: 0; }
 html[lang="ar"] .hc-text h2 { font-weight: 800; }
 .hc-text p { margin: 0; }
 .hc-sub { color: var(--ink-fixed); font-weight: 700; line-height: 1.5; background: #FFF6E8; border-radius: 12px; }
-.hc-visit, .hc-delivery { color: #fff; }
+.hc-card { color: #fff; }
 .hc-visit .hc-sub { background: var(--visit); color: #fff; }
 .hc-dots { display: flex; justify-content: center; }
 .hc-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
@@ -1402,9 +1402,8 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-sub { font-size: .86rem; padding: 3px 12px; }
   .hc-visit .hc-sub { background: #F7C25C; color: var(--ink-fixed); }
   /* Button at the bottom of each card. The whole card is the link, so a tap anywhere works. */
-  .hc-cta { position: absolute; inset: auto 20px 18px; min-height: 46px; display: grid; place-items: center; border-radius: 14px; background: #34786F; color: #fff; font: 700 1.08rem/1.3 var(--display); }
-  .hc-visit .hc-cta { background: var(--visit); }
-  .hc-delivery .hc-cta { background: #FFF6E8; color: var(--ink-fixed); }
+  .hc-cta { position: absolute; inset: auto 20px 18px; min-height: 46px; display: grid; place-items: center; border-radius: 14px; background: #FFF6E8; color: var(--ink-fixed); font: 700 1.08rem/1.3 var(--display); }
+  .hc-visit .hc-cta { background: var(--visit); color: #fff; }
   .hc-dots { padding-top: 8px; }
 }
 .ht-row { display: flex; gap: 18px; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
