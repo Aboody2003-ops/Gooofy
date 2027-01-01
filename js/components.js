@@ -10,18 +10,12 @@
 
   var ARROW = '<svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
   // The picture cards of a category (dry food, wet food, Healthcare & Grooming) for one pet, like the ones on the home page
-  function groupCard(pet, slug, g, href) {
-    var tile = typeof g.tile === "object" ? g.tile[pet] : g.tile;
-    return '<a class="ht" href="' + (href || "shop.html?pet=" + pet + "&amp;cat=" + slug + "&amp;group=" + g.slug) + '"><img src="assets/home/tile-' + tile + '-phone.webp" alt="" width="534" height="708" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
-  }
   function groupCards(pet, slug) {
-    return S.cardsFor(pet, slug).map(function (g) { return groupCard(pet, slug, g); }).join("");
-  }
-  // The same cards in a row on the page. A category with one group gets one card that opens its products.
-  function cardRow(pet, slug) {
-    var n = S.cardsFor(pet, slug).length;
-    var cards = n ? groupCards(pet, slug) : S.groupsFor(pet, slug).map(function (x) { return groupCard(pet, slug, x.group, "shop.html?pet=" + pet + "&amp;cat=" + slug); }).join("");
-    return '<div class="care-row' + (n < 5 ? " few" : "") + '">' + cards + '</div>';
+    return S.cardsFor(pet, slug).map(function (g) {
+      var tile = typeof g.tile === "object" ? g.tile[pet] : g.tile;
+      var group = g.slug === "all" && !window.GOOFY_CARDS[slug].page ? "" : "&amp;group=" + g.slug;
+      return '<a class="ht" href="shop.html?pet=' + pet + "&amp;cat=" + slug + group + '"><img src="assets/home/tile-' + tile + '-phone.webp" alt="" width="534" height="708" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
+    }).join("");
   }
 
   function subLinks(pet) {
@@ -177,7 +171,6 @@
     icon: icon,
     arrow: ARROW,
     groupCards: groupCards,
-    cardRow: cardRow,
     card: function (p) {
       var link = "product.html?id=" + encodeURIComponent(p.id);
       var ctx = new URLSearchParams(location.search).get("pet");

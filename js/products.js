@@ -50,8 +50,8 @@ window.GOOFY_CATEGORIES = {
   ]
 };
 
-/* Groups: the picture cards of a category that opens on cards (GOOFY_CARDS below: dry food, wet food,
-   Healthcare & Grooming), or the filter buttons under the category title (litter).
+/* Groups: the picture cards of a category in the top menu (GOOFY_CARDS below: dry food, wet food,
+   Healthcare & Grooming), and the filter buttons under the category title (dry food, wet food, litter).
      Dry food by type, wet food by pack, litter by scent, Healthcare by what it is for.
      tile = the picture on the card: assets/home/tile-NAME-phone.webp. It can be different for dogs and cats.
    "items" is the list of product ids in each group. A product can be in more than one
@@ -458,14 +458,17 @@ window.GOOFY_FLAVOURS = {
   ]
 };
 
-/* Categories that open on picture cards. The first card shows all the products of the category.
-     tile, name   the picture and name of that first card
-     back         the link back to the cards, shown above the products
-   The other cards are the groups in GOOFY_GROUPS. If a pet has products in one group only, the products show directly. */
+/* Categories with picture cards in the top menu (computers: pointing at the category, phones: tapping it).
+   The first card shows all the products of the category, the others are the groups in GOOFY_GROUPS.
+     tile, name   the picture and name of the first card
+     page         true: the category page opens on the cards too, and the products show after choosing one.
+                  Without it the page opens on the products, with the groups as filter buttons.
+     back         the link back to the cards page
+   If a pet has products in one group only, there are no cards. */
 window.GOOFY_CARDS = {
-  "dry-food": { tile: { dogs: "alldog", cats: "allcat" }, name: "All dry food", nameAr: "كل الدراي فود", back: "All dry food sections", backAr: "كل أقسام الدراي فود" },
-  "wet-food": { tile: "allwet", name: "All wet food", nameAr: "كل الويت فود", back: "All wet food sections", backAr: "كل أقسام الويت فود" },
-  "care": { tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية", back: "All Healthcare & Grooming sections", backAr: "كل أقسام الصحة والعناية" }
+  "dry-food": { tile: { dogs: "alldog", cats: "allcat" }, name: "All dry food", nameAr: "كل الدراي فود" },
+  "wet-food": { tile: "allwet", name: "All wet food", nameAr: "كل الويت فود" },
+  "care": { page: true, tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية", back: "All Healthcare & Grooming sections", backAr: "كل أقسام الصحة والعناية" }
 };
 
 /* Collections: the picture tiles on the home page and the "scratching" hero open one of these in the shop
