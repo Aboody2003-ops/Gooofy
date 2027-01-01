@@ -205,7 +205,7 @@
     "hc.skin.sub": ["Skin and coat shampoos", "شامبوهات للجلد والفرو"],
     "hc.skin.p": ["Shampoos and care for skin and coat. If the scratching goes on, let a vet take a look.", "شامبوهات وعناية للجلد والفرو. ولو الهرش مستمر، خلّي دكتور يكشف عليه."],
     "hc.skin.pick": ["Start with a shampoo", "ابدأ بالشامبو"],
-    "hc.skin.cta": ["See the shampoos", "شوف الشامبوهات"],
+    "hc.skin.cta": ["Shop shampoos", "تسوق الشامبوهات"],
     "ht.wet": ["Wet food", "ويت فود"],
     "ht.shampoo": ["Shampoos", "شامبوهات"],
     "ht.flea-tick": ["Flea & tick", "براغيث وقراد"],
