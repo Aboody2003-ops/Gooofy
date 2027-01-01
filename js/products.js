@@ -50,15 +50,17 @@ window.GOOFY_CATEGORIES = {
   ]
 };
 
-/* Groups: the filter buttons under the category title in the shop.
-     Dry food by type, wet food by flavour, litter by scent, Healthcare by what it is for.
+/* Groups: the picture cards of a category that opens on cards (GOOFY_CARDS below: dry food, wet food,
+   Healthcare & Grooming), or the filter buttons under the category title (litter).
+     Dry food by type, wet food by pack, litter by scent, Healthcare by what it is for.
+     tile = the picture on the card: assets/home/tile-NAME-phone.webp. It can be different for dogs and cats.
    "items" is the list of product ids in each group. A product can be in more than one
    group (example: a flea shampoo is in "Flea & tick" and in "Medicated shampoo").
    When you add a new product, add its id here too. If you forget, it still shows
    under "All". A group with no products for dogs (or cats) hides itself. */
 window.GOOFY_GROUPS = {
   "dry-food": [
-    { slug: "regular", name: "Regular food", nameAr: "طعام عادي", items: [
+    { slug: "regular", tile: { dogs: "drydog", cats: "dry" }, name: "Regular dry food", nameAr: "دراي فود عادي", items: [
       "virbac-cat-adult-sterilised-400g",
       "virbac-cat-adult-sterilised-1-5kg",
       "virbac-cat-adult-sterilised",
@@ -96,7 +98,7 @@ window.GOOFY_GROUPS = {
       "royal-canin-sterilised-37-400g",
       "royal-canin-sterilised-37-2kg"
     ] },
-    { slug: "therapeutic", name: "Therapeutic food", nameAr: "طعام علاجي", items: [
+    { slug: "therapeutic", tile: { dogs: "rxdog", cats: "rxcat" }, name: "Therapeutic dry food", nameAr: "دراي فود علاجي", items: [
       "virbac-cat-kj-advanced-kidney-joint-400g",
       "virbac-cat-kj-advanced-kidney-joint",
       "virbac-cat-g-digestive",
@@ -123,70 +125,59 @@ window.GOOFY_GROUPS = {
     ] }
   ],
   "wet-food": [
-    { slug: "chicken", name: "Chicken", nameAr: "دجاج", items: [
+    { slug: "cans", tile: "cans", name: "Cans", nameAr: "كنزات", items: [
+      "bestpet-adult-beef",
       "bestpet-adult-chicken-hairball",
       "bestpet-kitten-chicken",
-      "bestpet-adult-chicken-400g",
+      "bestpet-adult-salmon",
+      "bestpet-adult-tuna-anchovy",
+      "bestpet-adult-lamb",
+      "bestpet-adult-turkey",
+      "bestpet-sterilised-salmon",
+      "bestpet-adult-veal",
+      "bestpet-adult-chicken-400g"
+    ] },
+    { slug: "pouches", tile: "pouch", name: "Pouches", nameAr: "باوتشات", items: [
+      "purina-felix-beef-jelly",
       "purina-felix-chicken-jelly",
       "purina-felix-kitten-chicken",
+      "purina-felix-salmon",
+      "purina-felix-meat-greens",
+      "purina-felix-tuna",
       "purina-friskies-junior-chicken",
+      "purina-friskies-beef",
       "purina-friskies-chicken",
+      "purina-friskies-duck",
+      "purina-friskies-salmon",
+      "purina-friskies-turkey",
+      "procat-adult-turkey-liver",
       "procat-kitten-chicken",
+      "procat-kitten-tuna",
+      "procat-adult-cod-shrimps",
+      "procat-adult-salmon",
+      "procat-adult-beef-liver",
       "procat-adult-chicken-liver",
+      "procat-adult-duck",
       "wanpy-chicken-crab-85g",
       "wanpy-chicken-shrimp-85g",
       "wanpy-chicken-broth-50g",
       "wanpy-chicken-stew-70g",
-      "royal-canin-renal-chicken-wet",
-      "royal-canin-sensitivity-chicken-rice-wet"
-    ] },
-    { slug: "beef", name: "Beef & veal", nameAr: "لحم بقري وعجل", items: [
-      "bestpet-adult-beef",
-      "bestpet-adult-veal",
-      "purina-felix-beef-jelly",
-      "purina-friskies-beef",
-      "procat-adult-beef-liver"
-    ] },
-    { slug: "salmon", name: "Salmon", nameAr: "سلمون", items: [
-      "bestpet-adult-salmon",
-      "bestpet-sterilised-salmon",
-      "purina-felix-salmon",
-      "purina-friskies-salmon",
-      "procat-adult-salmon"
-    ] },
-    { slug: "tuna", name: "Tuna", nameAr: "تونة", items: [
-      "bestpet-adult-tuna-anchovy",
-      "purina-felix-tuna",
-      "procat-kitten-tuna",
       "wanpy-tuna-shrimp-stew-70g",
+      "royal-canin-hairball-wet",
+      "royal-canin-hair-skin-gravy",
+      "royal-canin-hair-skin-jelly",
+      "royal-canin-ultra-light-wet",
+      "royal-canin-kitten-gravy",
+      "royal-canin-kitten-jelly",
+      "royal-canin-persian-pouch-85g"
+    ] },
+    { slug: "creamy", tile: "creamy", name: "Creamy treats", nameAr: "مكافآت كريمية", items: [
       "wanpy-creamy-tuna-shrimp-14g",
       "wanpy-creamy-tuna-shrimp-70g",
       "wanpy-creamy-tuna-crab-14g",
       "wanpy-creamy-tuna-crab-70g"
     ] },
-    { slug: "seafood", name: "Other fish & seafood", nameAr: "أسماك ومأكولات بحرية أخرى", items: [
-      "purina-felix-meat-greens",
-      "procat-adult-cod-shrimps",
-      "wanpy-chicken-crab-85g",
-      "wanpy-chicken-shrimp-85g",
-      "wanpy-tuna-shrimp-stew-70g",
-      "wanpy-creamy-tuna-shrimp-14g",
-      "wanpy-creamy-tuna-shrimp-70g",
-      "wanpy-creamy-tuna-crab-14g",
-      "wanpy-creamy-tuna-crab-70g",
-      "royal-canin-renal-fish-wet"
-    ] },
-    { slug: "turkey-duck", name: "Turkey & duck", nameAr: "ديك رومي وبط", items: [
-      "bestpet-adult-turkey",
-      "purina-friskies-duck",
-      "purina-friskies-turkey",
-      "procat-adult-turkey-liver",
-      "procat-adult-duck"
-    ] },
-    { slug: "lamb", name: "Lamb", nameAr: "لحم ضأن", items: [
-      "bestpet-adult-lamb"
-    ] },
-    { slug: "therapeutic", name: "Therapeutic", nameAr: "طعام علاجي", items: [
+    { slug: "therapeutic", tile: "rxwet", name: "Therapeutic wet food", nameAr: "ويت فود علاجي", items: [
       "royal-canin-renal-chicken-wet",
       "royal-canin-renal-fish-wet",
       "royal-canin-satiety-wet",
@@ -197,15 +188,6 @@ window.GOOFY_GROUPS = {
       "royal-canin-recovery-100g",
       "royal-canin-digestive-wet",
       "royal-canin-urinary-care-wet"
-    ] },
-    { slug: "special-care", name: "Special care", nameAr: "تغذية متخصصة", items: [
-      "royal-canin-hairball-wet",
-      "royal-canin-hair-skin-gravy",
-      "royal-canin-hair-skin-jelly",
-      "royal-canin-ultra-light-wet",
-      "royal-canin-kitten-gravy",
-      "royal-canin-kitten-jelly",
-      "royal-canin-persian-pouch-85g"
     ] }
   ],
   "litter": [
@@ -384,6 +366,106 @@ window.GOOFY_GROUPS = {
       "future-sipotal-tablets-1"
     ] }
   ]
+};
+
+/* Wet food flavours: not shown as buttons. They help the search box find products by flavour. */
+window.GOOFY_FLAVOURS = {
+  "wet-food": [
+    { slug: "chicken", name: "Chicken", nameAr: "دجاج", items: [
+      "bestpet-adult-chicken-hairball",
+      "bestpet-kitten-chicken",
+      "bestpet-adult-chicken-400g",
+      "purina-felix-chicken-jelly",
+      "purina-felix-kitten-chicken",
+      "purina-friskies-junior-chicken",
+      "purina-friskies-chicken",
+      "procat-kitten-chicken",
+      "procat-adult-chicken-liver",
+      "wanpy-chicken-crab-85g",
+      "wanpy-chicken-shrimp-85g",
+      "wanpy-chicken-broth-50g",
+      "wanpy-chicken-stew-70g",
+      "royal-canin-renal-chicken-wet",
+      "royal-canin-sensitivity-chicken-rice-wet"
+    ] },
+    { slug: "beef", name: "Beef & veal", nameAr: "لحم بقري وعجل", items: [
+      "bestpet-adult-beef",
+      "bestpet-adult-veal",
+      "purina-felix-beef-jelly",
+      "purina-friskies-beef",
+      "procat-adult-beef-liver"
+    ] },
+    { slug: "salmon", name: "Salmon", nameAr: "سلمون", items: [
+      "bestpet-adult-salmon",
+      "bestpet-sterilised-salmon",
+      "purina-felix-salmon",
+      "purina-friskies-salmon",
+      "procat-adult-salmon"
+    ] },
+    { slug: "tuna", name: "Tuna", nameAr: "تونة", items: [
+      "bestpet-adult-tuna-anchovy",
+      "purina-felix-tuna",
+      "procat-kitten-tuna",
+      "wanpy-tuna-shrimp-stew-70g",
+      "wanpy-creamy-tuna-shrimp-14g",
+      "wanpy-creamy-tuna-shrimp-70g",
+      "wanpy-creamy-tuna-crab-14g",
+      "wanpy-creamy-tuna-crab-70g"
+    ] },
+    { slug: "seafood", name: "Other fish & seafood", nameAr: "أسماك ومأكولات بحرية أخرى", items: [
+      "purina-felix-meat-greens",
+      "procat-adult-cod-shrimps",
+      "wanpy-chicken-crab-85g",
+      "wanpy-chicken-shrimp-85g",
+      "wanpy-tuna-shrimp-stew-70g",
+      "wanpy-creamy-tuna-shrimp-14g",
+      "wanpy-creamy-tuna-shrimp-70g",
+      "wanpy-creamy-tuna-crab-14g",
+      "wanpy-creamy-tuna-crab-70g",
+      "royal-canin-renal-fish-wet"
+    ] },
+    { slug: "turkey-duck", name: "Turkey & duck", nameAr: "ديك رومي وبط", items: [
+      "bestpet-adult-turkey",
+      "purina-friskies-duck",
+      "purina-friskies-turkey",
+      "procat-adult-turkey-liver",
+      "procat-adult-duck"
+    ] },
+    { slug: "lamb", name: "Lamb", nameAr: "لحم ضأن", items: [
+      "bestpet-adult-lamb"
+    ] },
+    { slug: "therapeutic", name: "Therapeutic", nameAr: "طعام علاجي", items: [
+      "royal-canin-renal-chicken-wet",
+      "royal-canin-renal-fish-wet",
+      "royal-canin-satiety-wet",
+      "royal-canin-urinary-so-loaf",
+      "royal-canin-urinary-so-gravy",
+      "royal-canin-gastrointestinal-kitten-can",
+      "royal-canin-sensitivity-chicken-rice-wet",
+      "royal-canin-recovery-100g",
+      "royal-canin-digestive-wet",
+      "royal-canin-urinary-care-wet"
+    ] },
+    { slug: "special-care", name: "Special care", nameAr: "تغذية متخصصة", items: [
+      "royal-canin-hairball-wet",
+      "royal-canin-hair-skin-gravy",
+      "royal-canin-hair-skin-jelly",
+      "royal-canin-ultra-light-wet",
+      "royal-canin-kitten-gravy",
+      "royal-canin-kitten-jelly",
+      "royal-canin-persian-pouch-85g"
+    ] }
+  ]
+};
+
+/* Categories that open on picture cards. The first card shows all the products of the category.
+     tile, name   the picture and name of that first card
+     back         the link back to the cards, shown above the products
+   The other cards are the groups in GOOFY_GROUPS. If a pet has products in one group only, the products show directly. */
+window.GOOFY_CARDS = {
+  "dry-food": { tile: { dogs: "alldog", cats: "allcat" }, name: "All dry food", nameAr: "كل الدراي فود", back: "All dry food sections", backAr: "كل أقسام الدراي فود" },
+  "wet-food": { tile: "allwet", name: "All wet food", nameAr: "كل الويت فود", back: "All wet food sections", backAr: "كل أقسام الويت فود" },
+  "care": { tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية", back: "All Healthcare & Grooming sections", backAr: "كل أقسام الصحة والعناية" }
 };
 
 /* Collections: the picture tiles on the home page and the "scratching" hero open one of these in the shop

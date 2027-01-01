@@ -9,17 +9,26 @@
   }
 
   var ARROW = '<svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
-  // The groups inside "Healthcare & Grooming" for one pet, as picture cards like the ones on the home page
-  function careLinks(pet) {
-    return S.groupsFor(pet, "care").map(function (x) {
-      return '<a class="ht" href="shop.html?pet=' + pet + "&amp;cat=care&amp;group=" + x.group.slug + '"><img src="assets/home/tile-' + x.group.tile + '-phone.webp" alt="" width="534" height="708" loading="lazy"><b>' + S.esc(S.loc(x.group, "name")) + "</b></a>";
-    }).join("");
+  // The picture cards of a category (dry food, wet food, Healthcare & Grooming) for one pet, like the ones on the home page
+  function groupCard(pet, slug, g, href) {
+    var tile = typeof g.tile === "object" ? g.tile[pet] : g.tile;
+    return '<a class="ht" href="' + (href || "shop.html?pet=" + pet + "&amp;cat=" + slug + "&amp;group=" + g.slug) + '"><img src="assets/home/tile-' + tile + '-phone.webp" alt="" width="534" height="708" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
+  }
+  function groupCards(pet, slug) {
+    return S.cardsFor(pet, slug).map(function (g) { return groupCard(pet, slug, g); }).join("");
+  }
+  // The same cards in a row on the page. A category with one group gets one card that opens its products.
+  function cardRow(pet, slug) {
+    var n = S.cardsFor(pet, slug).length;
+    var cards = n ? groupCards(pet, slug) : S.groupsFor(pet, slug).map(function (x) { return groupCard(pet, slug, x.group, "shop.html?pet=" + pet + "&amp;cat=" + slug); }).join("");
+    return '<div class="care-row' + (n < 5 ? " few" : "") + '">' + cards + '</div>';
   }
 
   function subLinks(pet) {
     return '<a class="sub-all" href="shop.html?pet=' + pet + '">' + S.esc(T("shop.all." + pet)) + "</a>" + C[pet].map(function (c) {
-      // Pointing at Healthcare & Grooming opens its groups beside the list
-      if (c.slug === "care") return '<div class="sub-care"><a href="shop.html?pet=' + pet + '&amp;cat=care">' + S.esc(S.loc(c, "name")) + ARROW + '</a><div class="care-pop">' + careLinks(pet) + "</div></div>";
+      // Pointing at a category with cards opens them beside the list
+      var n = S.cardsFor(pet, c.slug).length;
+      if (n) return '<div class="sub-care"><a href="shop.html?pet=' + pet + '&amp;cat=' + c.slug + '">' + S.esc(S.loc(c, "name")) + ARROW + '</a><div class="care-pop" style="--n:' + Math.min(n, 5) + '">' + groupCards(pet, c.slug) + "</div></div>";
       return '<a href="shop.html?pet=' + pet + "&amp;cat=" + c.slug + '">' + S.esc(S.loc(c, "name")) + "</a>";
     }).join("");
   }
@@ -82,19 +91,21 @@
       return '<button type="button" class="qn-item' + (page === "shop" && now.get("pet") === p ? " is-here" : "") + '" data-qn="' + p + '" aria-expanded="false" aria-controls="qn-' + p + '">' + e(T("nav." + p)) +
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>';
     }
-    function tile(href, src, label, cls) {
-      return '<a class="qn-tile' + (cls || "") + '" href="' + href + '"><span><img src="' + e(src) + '" alt="" loading="lazy"></span>' + e(label) + '</a>';
+    function tile(href, src, label, cls, slug) {
+      return '<a class="qn-tile' + (cls || "") + '" href="' + href + '"' + (slug ? ' data-qn-cat="' + slug + '" role="button" aria-expanded="false"' : "") + '><span><img src="' + e(src) + '" alt="" loading="lazy"></span><em>' + e(label) + (slug ? ARROW : "") + '</em></a>';
     }
     // The categories of one pet, with a photo each. The first tile shows everything for that pet.
+    // Tapping a category that has picture cards drops them down here, small, without opening a page.
     function panel(p) {
       return '<div class="qn-panel ' + p + '" id="qn-' + p + '" hidden>' +
         tile("shop.html?pet=" + p, "assets/pets/" + (p === "dogs" ? "dog-corgi.webp" : "cat-orange.webp"), T("shop.all." + p), " qn-all") +
         C[p].map(function (c) {
           var href = "shop.html?pet=" + p + "&amp;cat=" + c.slug, cut = TILE_PHOTOS[p][c.slug];
-          if (cut) return tile(href, "assets/tiles/" + cut + ".webp", S.loc(c, "name"), " qn-cut");
+          var drop = S.cardsFor(p, c.slug).length ? c.slug : "";
+          if (cut) return tile(href, "assets/tiles/" + cut + ".webp", S.loc(c, "name"), " qn-cut", drop);
           var pick = window.GOOFY_PRODUCTS.filter(function (x) { return S.isFor(x, p) && S.inCat(x, c.slug) && x.stock && x.image; })[0];
-          return tile(href, pick ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp", S.loc(c, "name"));
-        }).join("") + '</div>';
+          return tile(href, pick ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp", S.loc(c, "name"), "", drop);
+        }).join("") + '<div class="qn-cards" hidden></div></div>';
     }
     return '<nav class="quick-nav" aria-label="' + e(T("bar.label")) + '"><div class="qn-row">' + pet("dogs") + pet("cats") +
       '<a class="qn-item' + (page === "brands" ? " is-here" : "") + '" href="brands.html">' + e(T("nav.brands")) + '</a>' +
@@ -156,7 +167,8 @@
   var C2 = {
     icon: icon,
     arrow: ARROW,
-    careLinks: careLinks,
+    groupCards: groupCards,
+    cardRow: cardRow,
     card: function (p) {
       var link = "product.html?id=" + encodeURIComponent(p.id);
       var ctx = new URLSearchParams(location.search).get("pet");
@@ -290,10 +302,27 @@
         b.setAttribute("aria-expanded", open ? "true" : "false");
         document.getElementById("qn-" + b.getAttribute("data-qn")).hidden = !open;
       });
+      dropCards(null);
+    }
+    // Phones: the small picture cards under the category that was tapped. Tapping it again closes them.
+    function dropCards(tile) {
+      var open = !!tile && tile.getAttribute("aria-expanded") !== "true";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-qn-cat]"), function (t) { t.setAttribute("aria-expanded", t === tile && open ? "true" : "false"); });
+      Array.prototype.forEach.call(document.querySelectorAll(".qn-cards"), function (box) { box.hidden = true; });
+      if (!open) return;
+      var panel = tile.closest(".qn-panel"), drop = panel.querySelector(".qn-cards");
+      drop.innerHTML = groupCards(panel.id.slice(3), tile.getAttribute("data-qn-cat"));
+      drop.hidden = false;
+      // As tall as the space above the bottom bar; the rest scrolls inside
+      var bar = document.querySelector(".bottom-bar"), end = window.innerHeight - (bar ? bar.offsetHeight : 0);
+      drop.style.maxHeight = Math.max(200, end - drop.parentNode.getBoundingClientRect().bottom + drop.offsetHeight) + "px";
+      drop.scrollTop = 0;
     }
     document.addEventListener("click", function (e) {
       var q = e.target.closest("[data-qn]");
       if (q || !e.target.closest(".qn-panel")) closePanels(q);
+      var cat = e.target.closest("[data-qn-cat]");
+      if (cat && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); dropCards(cat); }
       if (e.target.closest("[data-open-search]")) {
         window.scrollTo({ top: 0, behavior: "instant" });
         document.getElementById("hq").focus({ preventScroll: true });

@@ -48,6 +48,11 @@
         return { group: g, list: window.GOOFY_PRODUCTS.filter(function (p) { return Store.inCat(p, slug) && Store.isFor(p, pet) && g.items.indexOf(p.id) !== -1; }) };
       }).filter(function (x) { return x.list.length; });
     },
+    // The picture cards of a category: "All" first, then its groups. Empty when the category has no cards for this pet.
+    cardsFor: function (pet, slug) {
+      var all = (window.GOOFY_CARDS || {})[slug], list = all ? Store.groupsFor(pet, slug).map(function (x) { return x.group; }) : [];
+      return list.length < 2 ? [] : [{ slug: "all", tile: all.tile, name: all.name, nameAr: all.nameAr }].concat(list);
+    },
     catName: function (pet, slug) {
       slug = Store.catSlug(slug);
       var list = window.GOOFY_CATEGORIES[pet === "both" ? "dogs" : pet] || [];
@@ -213,7 +218,7 @@
     function main(p) {
       if (!p._main) {
         var base = words([p.name, p.nameAr, p.brand, p.id].join(" "));
-        var groups = ((window.GOOFY_GROUPS || {})[p.cat] || []).filter(function (g) { return g.items.indexOf(p.id) !== -1; })
+        var groups = ((window.GOOFY_GROUPS || {})[p.cat] || []).concat((window.GOOFY_FLAVOURS || {})[p.cat] || []).filter(function (g) { return g.items.indexOf(p.id) !== -1; })
           .map(function (g) { return g.name + " " + g.nameAr; }).join(" ");
         p._main = base.concat(words([base.map(function (w) { return SOUNDS[w] || ""; }).join(" "),
           CAT_WORDS[p.cat], PET_WORDS[p.pet], groups, Store.isBest(p) ? Store.bestWords : ""].join(" ")));

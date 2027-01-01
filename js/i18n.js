@@ -275,7 +275,6 @@
     "shop.brand.all": ["All brands", "كل الماركات"],
     "shop.group.all": ["All", "الكل"],
     "care.pick": ["What are you looking for?", "ما الذي تبحث عنه؟"],
-    "care.back": ["All Healthcare & Grooming sections", "كل أقسام الصحة والعناية"],
     "shop.group.label": ["Filter by type", "التصفية حسب النوع"],
     "shop.sort.label": ["Sort", "الترتيب"],
     "shop.sort.default": ["Sort: Default", "الترتيب: الافتراضي"],

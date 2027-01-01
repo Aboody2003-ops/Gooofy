@@ -69,6 +69,12 @@
   var SETS = window.GOOFY_SETS || [];
   var set = !pet && !brand && SETS.filter(function (s) { return s.slug === params.get("set"); })[0] || null;
 
+  // Dry food, wet food and Healthcare & Grooming open on picture cards. Without a pet in the address
+  // (home page tiles) the cards of dogs and cats show under each other.
+  var CARDS = window.GOOFY_CARDS || {};
+  var cards = pet && cat ? S.cardsFor(pet, cat) : [];
+  var bothPets = !pet && !set && !brand && !q && !!CARDS[cat];
+
   function url(next) {
     var p = [];
     if (next.pet) p.push("pet=" + next.pet);
@@ -83,6 +89,7 @@
   var heading = catLabel ? T("shop.h.both", { pet: petLabel, cat: catLabel }) : (pet ? T("shop.h.all." + pet) : (q ? T("shop.h.q", { q: q }) : T("shop.title")));
   if (brand && !pet) heading = brand;
   if (set) heading = S.loc(set, "name");
+  if (bothPets) heading = S.catName("cats", cat);
   var titleEl = document.getElementById("title");
   var brandLogo = brand && !pet ? S.brandLogo(brand) : "";
   if (brandLogo) {
@@ -94,10 +101,10 @@
   }
   var shopName = S.loc(window.GOOFY, "name");
   document.title = catLabel ? petLabel + " " + catLabel + " | " + shopName
-    : (set || (brand && !pet) ? heading + " | " + shopName : (pet ? T("shop.t." + pet) : T("t.shop")));
+    : (set || bothPets || (brand && !pet) ? heading + " | " + shopName : (pet ? T("shop.t." + pet) : T("t.shop")));
   var crumbs = '<a href="index.html">' + S.esc(T("home")) + '</a>';
   if (brand && !pet) crumbs += ' &nbsp;/&nbsp; <a href="brands.html">' + S.esc(T("shop.brandcrumb")) + '</a> &nbsp;/&nbsp; <b>' + S.esc(brand) + '</b>';
-  if (set) crumbs += ' &nbsp;/&nbsp; <b>' + S.esc(heading) + '</b>';
+  if (set || bothPets) crumbs += ' &nbsp;/&nbsp; <b>' + S.esc(heading) + '</b>';
   if (pet) crumbs += ' &nbsp;/&nbsp; ' + (cat ? '<a href="' + url({ pet: pet }) + '">' + petLabel + '</a>' : '<b>' + petLabel + '</b>');
   if (catLabel) crumbs += ' &nbsp;/&nbsp; <b>' + S.esc(catLabel) + '</b>';
   document.getElementById("crumbs").innerHTML = crumbs;
@@ -123,27 +130,35 @@
   } else {
     catsEl.hidden = true;
   }
-  // Computers: pointing at "Healthcare & Grooming" shows its groups, without opening a page
-  var careChip = pet && cat !== "care" && catsEl.querySelector('a[href*="cat=care"]');
-  if (careChip && window.matchMedia("(hover: hover)").matches) {
+  // Computers: pointing at a category with cards shows them small, without opening a page
+  if (pet && window.matchMedia("(hover: hover)").matches) {
     var pop = document.getElementById("care-pop"), popTimer;
-    pop.innerHTML = Cmp.careLinks(pet);
-    careChip.insertAdjacentHTML("beforeend", Cmp.arrow);
-    var show = function () {
-      clearTimeout(popTimer);
-      pop.hidden = false;
-      // Start under the button, but stay inside the page
-      var box = catsEl.getBoundingClientRect(), b = careChip.getBoundingClientRect();
-      var x = I18N.isAr ? box.right - b.right : b.left - box.left;
-      pop.style.insetInlineStart = Math.max(0, Math.min(x, box.width - pop.offsetWidth)) + "px";
-    };
     var hide = function () { clearTimeout(popTimer); popTimer = setTimeout(function () { pop.hidden = true; }, 180); };
-    [careChip, pop].forEach(function (el) {
-      el.addEventListener("mouseenter", show);
-      el.addEventListener("mouseleave", hide);
-      el.addEventListener("focusin", show);
-      el.addEventListener("focusout", hide);
+    var keep = function () { clearTimeout(popTimer); };
+    C[pet].forEach(function (c) {
+      var n = S.cardsFor(pet, c.slug).length;
+      var chip = n && c.slug !== cat && catsEl.querySelector('a[href*="cat=' + c.slug + '"]');
+      if (!chip) return;
+      chip.insertAdjacentHTML("beforeend", Cmp.arrow);
+      var show = function () {
+        keep();
+        pop.innerHTML = Cmp.groupCards(pet, c.slug);
+        pop.style.setProperty("--n", Math.min(n, 7));
+        pop.hidden = false;
+        // Start under the button, but stay inside the page
+        var box = catsEl.getBoundingClientRect(), b = chip.getBoundingClientRect();
+        var x = I18N.isAr ? box.right - b.right : b.left - box.left;
+        pop.style.insetInlineStart = Math.max(0, Math.min(x, box.width - pop.offsetWidth)) + "px";
+      };
+      chip.addEventListener("mouseenter", show);
+      chip.addEventListener("focusin", show);
+      chip.addEventListener("mouseleave", hide);
+      chip.addEventListener("focusout", hide);
     });
+    pop.addEventListener("mouseenter", keep);
+    pop.addEventListener("focusin", keep);
+    pop.addEventListener("mouseleave", hide);
+    pop.addEventListener("focusout", hide);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.hidden = true; });
   }
   // Slide the category row so the chosen category shows in full
@@ -167,10 +182,8 @@
   filterBtn.addEventListener("click", function () { openFilters(!filters.classList.contains("open")); });
   document.getElementById("filters-done").addEventListener("click", function () { openFilters(false); });
 
-  // Groups inside a category, for example Healthcare: Joint health, or Wet food: Tuna (lists are in js/products.js)
-  var groups = (pet && cat && (window.GOOFY_GROUPS || {})[cat] || []).filter(function (g) {
-    return P.some(function (p) { return S.inCat(p, cat) && S.isFor(p, pet) && g.items.indexOf(p.id) !== -1; });
-  });
+  // Groups inside a category, for example Healthcare: Joint health, or Litter: Lavender (lists are in js/products.js)
+  var groups = cards.length ? cards : pet && cat ? S.groupsFor(pet, cat).map(function (x) { return x.group; }) : [];
   if (groups.length < 2) groups = []; // one button alone would not help
   var groupsEl = document.getElementById("groups");
   groupsEl.setAttribute("aria-label", T("shop.group.label"));
@@ -179,24 +192,27 @@
     group = groups.filter(function (g) { return g.slug === slug; })[0] || null;
   }
   pickGroup(params.get("group"));
-  // Healthcare & Grooming opens on picture cards. The products show after the visitor picks one.
-  if (cat === "care") {
-    var cards = document.getElementById("care-cards");
-    if (group) {
-      cards.className = "care-back";
-      cards.innerHTML = '<a href="' + url({ pet: pet, cat: cat }) + '">' + Cmp.arrow + S.esc(T("care.back")) + '</a>';
-      titleEl.innerHTML = titleEl.innerHTML.replace(S.esc(catLabel), S.esc(S.loc(group, "name")));
-      document.getElementById("toolbar").before(cards);
-    } else {
-      cards.innerHTML = '<h2>' + S.esc(T("care.pick")) + '</h2><div class="care-row">' + Cmp.careLinks(pet) + '</div>';
-      document.getElementById("toolbar").hidden = document.getElementById("grid").hidden = true;
-    }
-    cards.hidden = false;
+  if (cards.length && !group && (brand || q)) pickGroup("all");
+  // The products show after the visitor picks a card.
+  var picking = bothPets || (cards.length && !group);
+  var cardsEl = document.getElementById("care-cards");
+  if (picking) {
+    cardsEl.innerHTML = bothPets
+      ? ["cats", "dogs"].map(function (p) { return '<section><h2>' + S.esc(S.petName(p)) + '</h2>' + Cmp.cardRow(p, cat) + '</section>'; }).join("")
+      : '<h2>' + S.esc(T("care.pick")) + '</h2>' + Cmp.cardRow(pet, cat);
+    document.getElementById("toolbar").hidden = document.getElementById("grid").hidden = true;
+    cardsEl.hidden = false;
+  } else if (cards.length) {
+    cardsEl.className = "care-back";
+    cardsEl.innerHTML = '<a href="' + url({ pet: pet, cat: cat }) + '">' + Cmp.arrow + S.esc(S.loc(CARDS[cat], "back")) + '</a>';
+    titleEl.innerHTML = titleEl.innerHTML.replace(S.esc(catLabel), S.esc(S.loc(group, "name")));
+    document.getElementById("toolbar").before(cardsEl);
+    cardsEl.hidden = false;
   }
-  function inGroup(p, g) { return !g || g.items.indexOf(p.id) !== -1; }
+  function inGroup(p, g) { return !g || g.slug === "all" || g.items.indexOf(p.id) !== -1; }
   // Each button shows how many products it holds for the chosen brand and search words
   function drawGroups(list) {
-    if (!groups.length || cat === "care") return; // Healthcare & Grooming has its own page of cards
+    if (!groups.length || cards.length) return; // the cards take the place of the buttons
     groupsEl.hidden = false;
     groupsEl.innerHTML = [null].concat(groups).map(function (g) {
       var n = list.filter(function (p) { return inGroup(p, g); }).length;
@@ -233,7 +249,7 @@
   if (names.length < 2 && !brand && !group) brandSel.hidden = true;
 
   function render() {
-    if (cat === "care" && !group) return;
+    if (picking) return;
     var list = P.filter(function (p) {
       if (!S.isFor(p, pet)) return false;
       if (!S.inCat(p, cat)) return false;
