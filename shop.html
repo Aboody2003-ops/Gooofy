@@ -6,10 +6,10 @@
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
 <meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270102-0140">
-<script src="js/config.js?v=20270102-0140"></script>
-<script src="js/i18n.js?v=20270102-0140"></script>
-<script src="js/theme.js?v=20270102-0140"></script>
+<link rel="stylesheet" href="css/style.css?v=20270102-0200">
+<script src="js/config.js?v=20270102-0200"></script>
+<script src="js/i18n.js?v=20270102-0200"></script>
+<script src="js/theme.js?v=20270102-0200"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -49,10 +49,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270102-0140"></script>
-<script src="js/store.js?v=20270102-0140"></script>
-<script src="js/components.js?v=20270102-0140"></script>
-<script src="js/tips.js?v=20270102-0140"></script>
+<script src="js/products.js?v=20270102-0200"></script>
+<script src="js/store.js?v=20270102-0200"></script>
+<script src="js/components.js?v=20270102-0200"></script>
+<script src="js/tips.js?v=20270102-0200"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -69,10 +69,11 @@
   var SETS = window.GOOFY_SETS || [];
   var set = !pet && !brand && SETS.filter(function (s) { return s.slug === params.get("set"); })[0] || null;
 
-  // Dry food, wet food and Healthcare & Grooming open on picture cards. Without a pet in the address
-  // (home page tiles) the cards of dogs and cats show under each other.
+  // Healthcare & Grooming opens on picture cards (page: true in GOOFY_CARDS, js/products.js)
   var CARDS = window.GOOFY_CARDS || {};
-  var cards = pet && cat ? S.cardsFor(pet, cat) : [];
+  function pageCards(slug) { return pet && CARDS[slug] && CARDS[slug].page ? S.cardsFor(pet, slug) : []; }
+  var cards = pageCards(cat);
+  // A category for both pets (dry and wet food tiles on the home page)
   var bothPets = !pet && !set && !brand && !q && !!CARDS[cat];
 
   function url(next) {
@@ -130,13 +131,13 @@
   } else {
     catsEl.hidden = true;
   }
-  // Computers: pointing at a category with cards shows them small, without opening a page
+  // Computers: pointing at a category that opens on cards shows them small, without opening a page
   if (pet && window.matchMedia("(hover: hover)").matches) {
     var pop = document.getElementById("care-pop"), popTimer;
     var hide = function () { clearTimeout(popTimer); popTimer = setTimeout(function () { pop.hidden = true; }, 180); };
     var keep = function () { clearTimeout(popTimer); };
     C[pet].forEach(function (c) {
-      var n = S.cardsFor(pet, c.slug).length;
+      var n = pageCards(c.slug).length;
       var chip = n && c.slug !== cat && catsEl.querySelector('a[href*="cat=' + c.slug + '"]');
       if (!chip) return;
       chip.insertAdjacentHTML("beforeend", Cmp.arrow);
@@ -194,12 +195,10 @@
   pickGroup(params.get("group"));
   if (cards.length && !group && (brand || q)) pickGroup("all");
   // The products show after the visitor picks a card.
-  var picking = bothPets || (cards.length && !group);
+  var picking = cards.length && !group;
   var cardsEl = document.getElementById("care-cards");
   if (picking) {
-    cardsEl.innerHTML = bothPets
-      ? ["cats", "dogs"].map(function (p) { return '<section><h2>' + S.esc(S.petName(p)) + '</h2>' + Cmp.cardRow(p, cat) + '</section>'; }).join("")
-      : '<h2>' + S.esc(T("care.pick")) + '</h2>' + Cmp.cardRow(pet, cat);
+    cardsEl.innerHTML = '<h2>' + S.esc(T("care.pick")) + '</h2><div class="care-row">' + Cmp.groupCards(pet, cat) + '</div>';
     document.getElementById("toolbar").hidden = document.getElementById("grid").hidden = true;
     cardsEl.hidden = false;
   } else if (cards.length) {
@@ -275,7 +274,7 @@
 
     var grid = document.getElementById("grid");
     var base = cat ? catLabel : (pet ? T("shop.list." + pet) : T("shop.list.all"));
-    if (set) base = heading;
+    if (set || bothPets) base = heading;
     if (group) base = S.loc(group, "name");
     if (brandSel.value) base = brandSel.value + (cat || pet ? ": " + base : "");
     document.getElementById("list-title").innerHTML = '<span class="lt-full">' + S.esc(base + " (" + list.length + ")") + '</span><span class="lt-short">' + S.esc(I18N.products(list.length)) + '</span>';
