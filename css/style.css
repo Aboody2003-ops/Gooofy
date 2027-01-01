@@ -1378,8 +1378,7 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-text p { text-wrap: balance; font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
   .hc-sub, .hc-cta { display: none; }
   .hc-in .hd-card { position: relative; z-index: 2; padding: 24px; gap: 12px; color: var(--ink-fixed); box-shadow: 0 16px 36px rgba(21,51,47,.16); }
-  .hc-in .hd-butter { background: #fff; }
-  .hc-in .hd-maroon { background: #F7C25C; }
+  .hc-in :is(.hd-butter, .hd-maroon) { background: #fff; }
   .hc-in .hd-pill { background: #CC1F10; color: #fff; }
   .hc-in .hd-maroon .btn.visit { background: var(--teal-logo); border-color: var(--teal-logo); --edge: #245A53; }
   .hc-in .hd-big, html[lang="ar"] .hc-in .hd-big { font-size: 3.3rem; line-height: 1.1; white-space: nowrap; }
@@ -1400,7 +1399,7 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-in .hd-card, .hc-text p { display: none; }
   .hc-text { position: absolute; inset: 14px 10px auto; align-items: center; gap: 5px; text-align: center; }
   .hc-sub { font-size: .86rem; padding: 3px 12px; }
-  .hc-visit .hc-sub { background: #F7C25C; color: var(--ink-fixed); }
+  .hc-visit .hc-sub { background: #FFF6E8; color: var(--ink-fixed); }
   /* Button at the bottom of each card. The whole card is the link, so a tap anywhere works. */
   .hc-cta { position: absolute; inset: auto 20px 18px; min-height: 46px; display: grid; place-items: center; border-radius: 14px; background: #FFF6E8; color: var(--ink-fixed); font: 700 1.08rem/1.3 var(--display); }
   .hc-visit .hc-cta { background: var(--visit); color: #fff; }
