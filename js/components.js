@@ -9,16 +9,11 @@
   }
 
   var ARROW = '<svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
-  // The groups inside "Healthcare & Grooming" for one pet, each with a photo of one of its products
+  // The groups inside "Healthcare & Grooming" for one pet, as picture cards like the ones on the home page
   function careLinks(pet) {
-    var url = "shop.html?pet=" + pet + "&amp;cat=care", used = {};
     return S.groupsFor(pet, "care").map(function (x) {
-      var photos = x.list.filter(function (p) { return p.stock && p.image; });
-      // A product for this pet only comes first, and no photo is used twice
-      var pick = photos.filter(function (p) { return p.id === x.group.photo; })[0] || photos.filter(function (p) { return p.pet === pet && !used[p.id]; })[0] || photos.filter(function (p) { return !used[p.id]; })[0] || photos[0] || x.list[0];
-      used[pick.id] = true;
-      return '<a class="care-item" href="' + url + "&amp;group=" + x.group.slug + '"><span><img src="' + S.esc(pick.image ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp") + '" alt="" loading="lazy"></span>' + S.esc(S.loc(x.group, "name")) + "</a>";
-    }).join("") + '<a class="care-all" href="' + url + '">' + S.esc(T("care.all")) + "</a>";
+      return '<a class="ht" href="shop.html?pet=' + pet + "&amp;cat=care&amp;group=" + x.group.slug + '"><img src="assets/home/tile-' + x.group.tile + '-phone.webp" alt="" width="534" height="708" loading="lazy"><b>' + S.esc(S.loc(x.group, "name")) + "</b></a>";
+    }).join("");
   }
 
   function subLinks(pet) {
@@ -96,12 +91,10 @@
         tile("shop.html?pet=" + p, "assets/pets/" + (p === "dogs" ? "dog-corgi.webp" : "cat-orange.webp"), T("shop.all." + p), " qn-all") +
         C[p].map(function (c) {
           var href = "shop.html?pet=" + p + "&amp;cat=" + c.slug, cut = TILE_PHOTOS[p][c.slug];
-          // Tapping Healthcare & Grooming opens its groups here, in the same panel
-          if (c.slug === "care") return '<button type="button" class="qn-tile qn-cut" data-care="' + p + '" aria-expanded="false" aria-controls="care-' + p + '"><span><img src="assets/tiles/' + cut + '.webp" alt="" loading="lazy"></span><b>' + e(S.loc(c, "name")) + ARROW + '</b></button>';
           if (cut) return tile(href, "assets/tiles/" + cut + ".webp", S.loc(c, "name"), " qn-cut");
           var pick = window.GOOFY_PRODUCTS.filter(function (x) { return S.isFor(x, p) && S.inCat(x, c.slug) && x.stock && x.image; })[0];
           return tile(href, pick ? S.cardSrc(pick.image) : "assets/goofy-logo-small.webp", S.loc(c, "name"));
-        }).join("") + '<div class="care-grid" id="care-' + p + '" hidden>' + careLinks(p) + '</div></div>';
+        }).join("") + '</div>';
     }
     return '<nav class="quick-nav" aria-label="' + e(T("bar.label")) + '"><div class="qn-row">' + pet("dogs") + pet("cats") +
       '<a class="qn-item' + (page === "brands" ? " is-here" : "") + '" href="brands.html">' + e(T("nav.brands")) + '</a>' +
@@ -301,12 +294,6 @@
     document.addEventListener("click", function (e) {
       var q = e.target.closest("[data-qn]");
       if (q || !e.target.closest(".qn-panel")) closePanels(q);
-      var care = e.target.closest("[data-care]");
-      if (care) {
-        var open = care.getAttribute("aria-expanded") !== "true";
-        care.setAttribute("aria-expanded", open ? "true" : "false");
-        document.getElementById("care-" + care.getAttribute("data-care")).hidden = !open;
-      }
       if (e.target.closest("[data-open-search]")) {
         window.scrollTo({ top: 0, behavior: "instant" });
         document.getElementById("hq").focus({ preventScroll: true });

@@ -40,6 +40,7 @@
         <button type="button" class="btn filters-done" id="filters-done" data-i18n="shop.filter.done">Show products</button>
       </div>
     </div>
+    <div class="care-cards" id="care-cards" hidden></div>
     <div class="groups" id="groups" role="group" hidden></div>
     <div class="grid" id="grid" aria-live="polite"></div>
     <button type="button" class="btn more-btn" id="more" hidden></button>
@@ -178,10 +179,24 @@
     group = groups.filter(function (g) { return g.slug === slug; })[0] || null;
   }
   pickGroup(params.get("group"));
+  // Healthcare & Grooming opens on picture cards. The products show after the visitor picks one.
+  if (cat === "care") {
+    var cards = document.getElementById("care-cards");
+    if (group) {
+      cards.className = "care-back";
+      cards.innerHTML = '<a href="' + url({ pet: pet, cat: cat }) + '">' + Cmp.arrow + S.esc(T("care.back")) + '</a>';
+      titleEl.innerHTML = titleEl.innerHTML.replace(S.esc(catLabel), S.esc(S.loc(group, "name")));
+      document.getElementById("toolbar").before(cards);
+    } else {
+      cards.innerHTML = '<h2>' + S.esc(T("care.pick")) + '</h2><div class="care-row">' + Cmp.careLinks(pet) + '</div>';
+      document.getElementById("toolbar").hidden = document.getElementById("grid").hidden = true;
+    }
+    cards.hidden = false;
+  }
   function inGroup(p, g) { return !g || g.items.indexOf(p.id) !== -1; }
   // Each button shows how many products it holds for the chosen brand and search words
   function drawGroups(list) {
-    if (!groups.length) return;
+    if (!groups.length || cat === "care") return; // Healthcare & Grooming has its own page of cards
     groupsEl.hidden = false;
     groupsEl.innerHTML = [null].concat(groups).map(function (g) {
       var n = list.filter(function (p) { return inGroup(p, g); }).length;
@@ -218,6 +233,7 @@
   if (names.length < 2 && !brand && !group) brandSel.hidden = true;
 
   function render() {
+    if (cat === "care" && !group) return;
     var list = P.filter(function (p) {
       if (!S.isFor(p, pet)) return false;
       if (!S.inCat(p, cat)) return false;

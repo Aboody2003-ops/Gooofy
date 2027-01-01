@@ -416,28 +416,28 @@ window.GOOFY_SETS = [
      set    take the products of this collection (GOOFY_SETS above)
      groups take the products of these Healthcare groups (GOOFY_GROUPS above)
      items  extra product ids
-     photo  the product shown in the small circle (if it is in stock), otherwise one is chosen by itself
+     tile   the picture on its card: assets/home/tile-NAME-phone.webp
    So a new product only has to be added to GOOFY_SETS or GOOFY_GROUPS. A group with no products hides itself. */
 window.GOOFY_CARE = [
-  { slug: "shampoo", name: "Shampoos", nameAr: "شامبوهات", set: "shampoo", groups: ["shampoo"], photo: "cova-shampoo" },
-  { slug: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", set: "skin", groups: ["skin"] },
-  { slug: "flea-tick", name: "Flea & tick", nameAr: "البراغيث والقراد", set: "flea-tick", groups: ["flea-tick"] },
-  { slug: "ears", name: "Ear care", nameAr: "العناية بالأذن", set: "ears", groups: ["ears"] },
-  { slug: "dental", name: "Dental care", nameAr: "العناية بالأسنان", set: "dental" },
-  { slug: "vitamins", name: "Vitamins", nameAr: "فيتامينات", set: "vitamins", groups: ["vitamins", "calcium"] },
-  { slug: "fresh", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", set: "fresh", items: ["vetexpert-eye-cleanser"], photo: "omniguard-grooming-wipes" },
-  { slug: "dewormers", name: "Dewormers", nameAr: "أدوية الديدان", groups: ["dewormers"] },
-  { slug: "joints", name: "Joint health", nameAr: "صحة المفاصل", groups: ["joints"] },
-  { slug: "digestion", name: "Digestion", nameAr: "الهضم", groups: ["digestion"], photo: "vetexpert-bioprotect" },
-  { slug: "liver-kidney", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك", groups: ["liver-kidney"] },
-  { slug: "wounds", name: "Wound care", nameAr: "العناية بالجروح", groups: ["wounds"] },
-  { slug: "other", name: "Other care", nameAr: "رعاية أخرى", groups: ["respiratory", "blood-parasites"] }
+  { slug: "shampoo", tile: "shampoo", name: "Shampoos", nameAr: "شامبوهات", set: "shampoo", groups: ["shampoo"] },
+  { slug: "skin", tile: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", set: "skin", groups: ["skin"] },
+  { slug: "flea-tick", tile: "flea", name: "Flea & tick", nameAr: "البراغيث والقراد", set: "flea-tick", groups: ["flea-tick"] },
+  { slug: "ears", tile: "ears", name: "Ear care", nameAr: "العناية بالأذن", set: "ears", groups: ["ears"] },
+  { slug: "dental", tile: "dental", name: "Dental care", nameAr: "العناية بالأسنان", set: "dental" },
+  { slug: "vitamins", tile: "vitamins", name: "Vitamins", nameAr: "فيتامينات", set: "vitamins", groups: ["vitamins", "calcium"] },
+  { slug: "fresh", tile: "fresh", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", set: "fresh", items: ["vetexpert-eye-cleanser"] },
+  { slug: "dewormers", tile: "deworm", name: "Dewormers", nameAr: "أدوية الديدان", groups: ["dewormers"] },
+  { slug: "joints", tile: "joints", name: "Joint health", nameAr: "صحة المفاصل", groups: ["joints"] },
+  { slug: "digestion", tile: "digest", name: "Digestion", nameAr: "الهضم", groups: ["digestion"] },
+  { slug: "liver-kidney", tile: "liver", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك", groups: ["liver-kidney"] },
+  { slug: "wounds", tile: "wounds", name: "Wound care", nameAr: "العناية بالجروح", groups: ["wounds"] },
+  { slug: "other", tile: "other", name: "Other care", nameAr: "رعاية أخرى", groups: ["respiratory", "blood-parasites"] }
 ];
 window.GOOFY_GROUPS.care = window.GOOFY_CARE.map(function (c) {
   var ids = (c.items || []).slice();
   window.GOOFY_SETS.forEach(function (s) { if (s.slug === c.set) ids = s.items.concat(ids); });
   window.GOOFY_GROUPS.supplements.forEach(function (g) { if ((c.groups || []).indexOf(g.slug) !== -1) ids = ids.concat(g.items); });
-  return { slug: c.slug, photo: c.photo, name: c.name, nameAr: c.nameAr, items: ids.filter(function (id, i) { return ids.indexOf(id) === i; }) };
+  return { slug: c.slug, tile: c.tile, name: c.name, nameAr: c.nameAr, items: ids.filter(function (id, i) { return ids.indexOf(id) === i; }) };
 });
 
 window.GOOFY_PRODUCTS = [
