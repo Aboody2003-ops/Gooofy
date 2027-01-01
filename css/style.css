@@ -1370,8 +1370,11 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-card:not(.is-on) { cursor: pointer; }
   .hc-in { position: relative; height: 100%; padding: 0 clamp(36px, 4vw, 60px) 12px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 320px); justify-content: space-between; align-items: center; }
   .hc-text { gap: 14px; align-items: flex-start; }
-  .hc-text h2 { font-size: clamp(2.7rem, 4vw, 3.8rem); line-height: 1.04; }
-  html[lang="ar"] .hc-text h2 { font-size: clamp(2.4rem, 3.5vw, 3.3rem); line-height: 1.25; }
+  /* The title stays on one line: its size follows the width of the slide */
+  .hc-text h2 { font-size: calc(var(--slide) * .0365); line-height: 1.15; white-space: nowrap; }
+  html[lang="ar"] .hc-text h2 { font-size: calc(var(--slide) * .041); line-height: 1.3; }
+  /* The pet stands a little nearer to the offer card, to leave room for the title */
+  .hc-card picture img { inset-inline: 0 auto; width: calc(100% + 48px); max-width: none; }
   .hc-text p { text-wrap: balance; font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
   .hc-sub, .hc-cta { display: none; }
   .hc-in .hd-card { position: relative; z-index: 2; padding: 24px; gap: 12px; color: var(--ink-fixed); box-shadow: 0 16px 36px rgba(21,51,47,.16); }
@@ -1379,16 +1382,16 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-in .hd-maroon { background: #F7C25C; }
   .hc-in .hd-pill { background: #CC1F10; color: #fff; }
   .hc-in .hd-maroon .btn.visit { background: var(--teal-logo); border-color: var(--teal-logo); --edge: #245A53; }
-  .hc-in .hd-big, html[lang="ar"] .hc-in .hd-big { font-size: 4rem; line-height: 1.1; white-space: nowrap; }
+  .hc-in .hd-big, html[lang="ar"] .hc-in .hd-big { font-size: 3.3rem; line-height: 1.1; white-space: nowrap; }
   .hc-in .hd-van { background: #FFF6E8; margin-top: 92px; }
-  .hc-in .hd-van .hd-big, html[lang="ar"] .hc-in .hd-van .hd-big { font-size: 3.3rem; }
+  .hc-in .hd-van .hd-big, html[lang="ar"] .hc-in .hd-van .hd-big { font-size: 2.95rem; }
   .hc-in .btn.dark { background: var(--teal-logo); color: #fff; }
   .hc-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .hc-cats-list a { padding: 8px 14px; border-radius: 999px; background: #D8ECE8; color: var(--ink-fixed); font-weight: 700; }
   .hc-cats-list a:hover { background: #BFDDD7; }
   .hc-dots { padding-top: 12px; }
 }
-@media (min-width: 1200px) and (max-width: 1320px) { .hc-in { grid-template-columns: minmax(0, 270px) minmax(0, 296px); } .hc-in .hd-card { padding: 20px; } .hc-in .hd-big, html[lang="ar"] .hc-in .hd-big { font-size: 3.5rem; } .hc-in .hd-van .hd-big, html[lang="ar"] .hc-in .hd-van .hd-big { font-size: 3rem; } }
+@media (min-width: 1200px) and (max-width: 1320px) { .hc-in { grid-template-columns: minmax(0, 270px) minmax(0, 296px); } .hc-in .hd-card { padding: 20px; } .hc-in .hd-big, html[lang="ar"] .hc-in .hd-big { font-size: 3rem; } .hc-in .hd-van .hd-big, html[lang="ar"] .hc-in .hd-van .hd-big { font-size: 2.65rem; } }
 /* Phones and tablets: cards */
 @media (max-width: 1199px) {
   .hero-cards { padding-top: 14px; }
