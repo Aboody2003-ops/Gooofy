@@ -1434,9 +1434,10 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 #brand-chips .home-brand-logo img { height: 36px; }
 @media (max-width: 1000px) { #brand-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .ht-row { max-width: none; grid: auto auto / auto-flow 166px; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: none; }
-  .ht { height: 206px; border-radius: 26px; scroll-snap-align: start; }
-  .ht b, html[lang="ar"] .ht b { top: 13px; font-size: 1.12rem; }
+  .ht-row { max-width: none; grid: auto / auto-flow 148px; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .ht { height: 200px; border-radius: 26px; scroll-snap-align: start; }
+  .mq-controls { display: none; } /* phones: people swipe, no arrows */
+  .ht b, html[lang="ar"] .ht b { top: 13px; font-size: 1.05rem; }
   #brand-chips { gap: 10px; }
   #brand-chips .home-brand-logo { height: 54px; padding: 0 9px; border-radius: 16px; }
   #brand-chips .home-brand-logo img { height: 27px; }
