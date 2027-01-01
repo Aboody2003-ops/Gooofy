@@ -398,7 +398,7 @@
   if (isAr && document.head) {
     var f = document.createElement("link");
     f.rel = "stylesheet";
-    f.href = "https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Cairo:wght@400;600;700&display=swap";
+    f.href = "https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=Cairo:wght@400;600;700&display=swap";
     document.head.appendChild(f);
   }
 
