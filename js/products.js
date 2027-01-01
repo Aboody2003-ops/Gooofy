@@ -385,6 +385,32 @@ window.GOOFY_GROUPS = {
   ]
 };
 
+/* Collections: the picture tiles on the home page and the "scratching" hero open one of these in the shop
+   (shop.html?set=ears). "items" is the order on the page. Hidden products are left out by themselves.
+   The same buttons also show at the top of each collection page. */
+window.GOOFY_SETS = [
+  { slug: "shampoo", name: "Shampoos", nameAr: "شامبوهات", items: [
+    "future-bublo-shampoo-scents-1", "cova-shampoo", "cova-foam-lavender", "doodzy-marbella-dry-shampoo", "virbac-allermyl", "virbac-sebolytic",
+    "vetexpert-specialist-shampoo", "virbac-pyoderm", "vetalix-shampoo", "omniguard-shampoo", "doodzy-foam-anti-ticks-fleas"] },
+  { slug: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", items: [
+    "virbac-allermyl", "virbac-sebolytic", "vetexpert-specialist-shampoo", "virbac-pyoderm", "vetalix-shampoo", "omniguard-shampoo",
+    "vetexpert-hot-spot-spray", "future-ring-go-spray-1", "livisto-coatty-pet", "virbac-cortavance"] },
+  { slug: "flea-tick", name: "Flea & tick", nameAr: "البراغيث والقراد", items: [
+    "bravecto-250", "bravecto-500", "bravecto-1000", "bravecto-1400", "zoetis-simparica-10-20kg", "zoetis-simparica-20-40kg",
+    "zoetis-simparica-trio-2-5-5kg", "zoetis-simparica-trio-22-44lb", "zoetis-simparica-trio-20-40kg", "zoetis-revolution-cat-1dose", "zoetis-revolution-cat",
+    "future-quinorin-spot-on-cat-1", "virbac-effitix-4-10", "virbac-effitix-10-20", "virbac-effitix-20-40", "virbac-effitix-40-60",
+    "future-quinorin-spray-both-1", "omniguard-flea-tick-spray", "omniguard-flea-tick-spray-250ml", "omniguard-shampoo", "doodzy-foam-anti-ticks-fleas", "omniguard-antiparasitic-wipes"] },
+  { slug: "ears", name: "Ear care", nameAr: "العناية بالأذن", items: [
+    "virbac-epiotic", "omniguard-ear-mite-drops", "future-otodex-1", "future-sipocort-1", "virbac-easotic"] },
+  { slug: "dental", name: "Dental care", nameAr: "العناية بالأسنان", items: [
+    "forvet-mento-fresh", "virbac-vet-aquadent", "vetexpert-caryodent"] },
+  { slug: "vitamins", name: "Vitamins", nameAr: "فيتامينات", items: [
+    "primigo-az-canine", "primigo-az-feline", "vetexpert-vetaminex", "forvet-vetoplex", "caninua-multivitamin-liquid", "primigo-boost-canine", "primigo-boost-feline",
+    "livisto-promovit-pet", "pti-immunomax-cat", "vetplus-complivit", "calciron-p", "calciron-t", "calfos-pet"] },
+  { slug: "fresh", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", items: [
+    "future-bublo-perfume-1", "omniguard-deodorizing-spray", "omniguard-grooming-wipes", "omniguard-eye-wipes"] }
+];
+
 window.GOOFY_PRODUCTS = [
   { id: "vetplus-synoquin-small", pet: "dogs", cat: "supplements", name: "Synoquin Small Breed Tablets", nameAr: "Synoquin أقراص للكلاب الصغيرة", brand: "VetPlus", price: 1550, size: "", sizeAr: "", desc: "Synoquin Small Breed is a daily joint supplement from VetPlus, made for small dogs under 10 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات الصغيرة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب الصغيرة أقل من 10 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for small-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب الصغيرة.", image: "vetplus-synoquin-small.webp", stock: true, vetReview: true, sample: false },
   { id: "vetplus-synoquin-medium", pet: "dogs", cat: "supplements", name: "Synoquin Medium Breed Tablets", nameAr: "Synoquin أقراص للكلاب المتوسطة", brand: "VetPlus", price: 1650, size: "", sizeAr: "", desc: "Synoquin Medium Breed is a daily joint supplement from VetPlus, made for medium dogs of 10 to 25 kg. Each tablet combines glucosamine and chondroitin, the natural building blocks of cartilage, with DEXAHAN® krill, a source of omega-3 fatty acids (EPA and DHA). The tablets are tasty and chewable, so most dogs take them like a treat, or you can crumble them over food. A good choice for senior dogs, very active dogs and breeds prone to stiff joints. It is a supplement, not a medicine: ask your vet for the right daily amount for your dog.", descAr: "Synoquin للسلالات المتوسطة مكمل يومي لدعم المفاصل من VetPlus، مخصص للكلاب المتوسطة من 10 إلى 25 كجم. يجمع كل قرص بين الجلوكوزامين والكوندرويتين، وهما من المكونات الطبيعية للغضاريف، مع كريل DEXAHAN® كمصدر لأحماض أوميجا 3 (EPA وDHA). الأقراص لذيذة وقابلة للمضغ، فمعظم الكلاب تأخذها كأنها مكافأة، ويمكن تفتيتها على الأكل. اختيار مناسب للكلاب الكبيرة في السن والكلاب كثيرة الحركة والسلالات المعرضة لتيبس المفاصل. هو مكمل غذائي وليس دواء: اسأل طبيبك البيطري عن الكمية اليومية المناسبة لكلبك.", hl: ["Glucosamine & chondroitin", "Omega-3 from krill", "Tasty chewable tablet"], hlAr: ["جلوكوزامين وكوندرويتين", "أوميجا 3 من الكريل", "قرص لذيذ يُمضغ"], short: "Joint support tablets for medium-breed dogs.", shortAr: "أقراص لدعم المفاصل للكلاب المتوسطة.", image: "vetplus-synoquin-medium.webp", stock: true, vetReview: true, sample: false },

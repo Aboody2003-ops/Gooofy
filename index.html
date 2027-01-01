@@ -6,10 +6,10 @@
 <title>Goofy Pet Shop | Food, treats, toys and more for dogs and cats</title>
 <meta name="description" content="Online pet shop for dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter, delivered to your home.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270101-1545">
-<script src="js/config.js?v=20270101-1545"></script>
-<script src="js/i18n.js?v=20270101-1545"></script>
-<script src="js/theme.js?v=20270101-1545"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101-1620">
+<script src="js/config.js?v=20270101-1620"></script>
+<script src="js/i18n.js?v=20270101-1620"></script>
+<script src="js/theme.js?v=20270101-1620"></script>
 </head>
 <body data-page="home" data-title="t.home" data-desc="d.home">
 <div id="site-header"></div>
@@ -20,7 +20,7 @@
     <!-- Photo cards. Phones: small cards, swipe sideways. Computers: one wide slide with the sides of the next ones showing. To remove one, delete its whole <div class="hc-card ..."> block. -->
     <div class="hc-row" id="hc-row">
       <div class="hc-card hc-visit">
-        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-visit-wide.webp?v=20270101-1545"><img src="assets/home/hero-visit.webp?v=20270101-1545" alt="" fetchpriority="high" decoding="sync"></picture>
+        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-visit-wide.webp?v=20270101-1620"><img src="assets/home/hero-visit.webp?v=20270101-1620" alt="" fetchpriority="high" decoding="sync"></picture>
         <a class="hc-link" href="book.html" data-i18n-aria="hc.visit" aria-label="Vet visits at home"></a>
         <span class="hc-cta" aria-hidden="true" data-i18n="hc.visit.cta">Book your visit</span>
         <div class="hc-in">
@@ -34,8 +34,22 @@
           </div>
         </div>
       </div>
+      <div class="hc-card hc-skin">
+        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-skin-wide.webp?v=20270101-1620"><img src="assets/home/hero-skin.webp?v=20270101-1620" alt="" decoding="sync"></picture>
+        <a class="hc-link" href="shop.html?set=skin" data-i18n-aria="hc.skin" aria-label="Scratching a lot?"></a>
+        <span class="hc-cta" aria-hidden="true" data-i18n="hc.skin.cta">See the shampoos</span>
+        <div class="hc-in">
+          <div class="hc-text"><h2 data-i18n="hc.skin">Scratching a lot?</h2><span class="hc-sub" data-i18n="hc.skin.sub">Skin and coat shampoos</span><p data-i18n="hc.skin.p">Shampoos and care for skin and coat. If the scratching goes on, let a vet take a look.</p></div>
+          <div class="hd-card hd-butter">
+            <div class="hd-eyebrow" data-i18n="hc.skin.pick">Start with a shampoo</div>
+            <!-- Three shampoos from the shop: change the product id in the link, the photo and the name -->
+            <div class="hc-picks"><a href="product.html?id=virbac-allermyl"><img src="assets/products/card/virbac-allermyl.webp" alt="" loading="lazy">Allermyl</a><a href="product.html?id=virbac-sebolytic"><img src="assets/products/card/virbac-sebolytic.webp" alt="" loading="lazy">Sebolytic</a><a href="product.html?id=vetexpert-specialist-shampoo"><img src="assets/products/card/vetexpert-specialist-shampoo.webp" alt="" loading="lazy">VetExpert</a></div>
+            <a class="btn big dark" href="shop.html?set=skin" data-i18n="hc.skin.cta">See the shampoos</a>
+          </div>
+        </div>
+      </div>
       <div class="hc-card hc-dogs">
-        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-dogs-wide.webp?v=20270101-1545"><img src="assets/home/hero-dogs.webp?v=20270101-1545" alt="" fetchpriority="high" decoding="sync"></picture>
+        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-dogs-wide.webp?v=20270101-1620"><img src="assets/home/hero-dogs.webp?v=20270101-1620" alt="" fetchpriority="high" decoding="sync"></picture>
         <a class="hc-link" href="shop.html?pet=dogs" data-i18n-aria="hc.dogs" aria-label="All for your dog"></a>
         <span class="hc-cta" aria-hidden="true" data-i18n="hc.dogs.cta">Shop for your dog</span>
         <div class="hc-in">
@@ -48,7 +62,7 @@
         </div>
       </div>
       <div class="hc-card hc-cats">
-        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-cats-wide.webp?v=20270101-1545"><img src="assets/home/hero-cats.webp?v=20270101-1545" alt="" decoding="sync"></picture>
+        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-cats-wide.webp?v=20270101-1620"><img src="assets/home/hero-cats.webp?v=20270101-1620" alt="" decoding="sync"></picture>
         <a class="hc-link" href="shop.html?pet=cats" data-i18n-aria="hc.cats" aria-label="All for your cat"></a>
         <span class="hc-cta" aria-hidden="true" data-i18n="hc.cats.cta">Shop for your cat</span>
         <div class="hc-in">
@@ -61,7 +75,7 @@
         </div>
       </div>
       <div class="hc-card hc-delivery" data-free>
-        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-delivery-wide.webp?v=20270101-1545"><img src="assets/home/hero-delivery.webp?v=20270101-1545" alt="" decoding="sync"></picture>
+        <picture><source media="(min-width: 1200px)" srcset="assets/home/hero-delivery-wide.webp?v=20270101-1620"><img src="assets/home/hero-delivery.webp?v=20270101-1620" alt="" decoding="sync"></picture>
         <a class="hc-link" href="shop.html" data-i18n-aria="hs7.h" aria-label="Free delivery"></a>
         <span class="hc-cta" aria-hidden="true" data-i18n="hs7.btn">Start shopping</span>
         <div class="hc-in">
@@ -141,12 +155,19 @@
       <div class="mq" id="mq-tick"></div>
     </div>
   </section>
-  <!-- Three picture tiles between the product rows (same white background as the row above) -->
+  <!-- Picture tiles between the product rows (same white background as the row above). Computers: 5 in a row. Phones: two rows that slide sideways. -->
   <section class="section home-tiles" data-i18n-aria="ht.aria" aria-label="Shop by section">
     <div class="ht-row">
-      <a class="ht" href="shop.html?q=best%20seller"><picture><source media="(max-width: 760px)" srcset="assets/home/tile-best-phone.webp"><img src="assets/home/tile-best.webp" alt="" width="900" height="720" loading="lazy"></picture><b data-i18n="home.best">Best sellers</b></a>
-      <a class="ht" href="shop.html?cat=dry-food"><picture><source media="(max-width: 760px)" srcset="assets/home/tile-dry-phone.webp"><img src="assets/home/tile-dry.webp" alt="" width="900" height="720" loading="lazy"></picture><b data-i18n="ht.dry">Dry food</b></a>
-      <a class="ht" href="shop.html?pet=cats&amp;cat=litter"><picture><source media="(max-width: 760px)" srcset="assets/home/tile-litter-phone.webp"><img src="assets/home/tile-litter.webp" alt="" width="900" height="720" loading="lazy"></picture><b data-i18n="ht.litter">Cat litter</b></a>
+      <a class="ht" href="shop.html?q=best%20seller"><img src="assets/home/tile-best-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="home.best">Best sellers</b></a>
+      <a class="ht" href="shop.html?cat=dry-food"><img src="assets/home/tile-dry-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.dry">Dry food</b></a>
+      <a class="ht" href="shop.html?cat=wet-food"><img src="assets/home/tile-wet-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.wet">Wet food</b></a>
+      <a class="ht" href="shop.html?pet=cats&amp;cat=litter"><img src="assets/home/tile-litter-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.litter">Cat litter</b></a>
+      <a class="ht" href="shop.html?set=shampoo"><img src="assets/home/tile-shampoo-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.shampoo">Shampoos</b></a>
+      <a class="ht" href="shop.html?set=flea-tick"><img src="assets/home/tile-flea-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.flea-tick">Flea &amp; tick</b></a>
+      <a class="ht" href="shop.html?set=ears"><img src="assets/home/tile-ears-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.ears">Ear care</b></a>
+      <a class="ht" href="shop.html?set=dental"><img src="assets/home/tile-dental-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.dental">Dental care</b></a>
+      <a class="ht" href="shop.html?set=vitamins"><img src="assets/home/tile-vitamins-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.vitamins">Vitamins</b></a>
+      <a class="ht" href="shop.html?set=fresh"><img src="assets/home/tile-fresh-phone.webp" alt="" width="534" height="708" loading="lazy"><b data-i18n="ht.fresh">Perfumes &amp; wipes</b></a>
     </div>
   </section>
   <section class="section tint">
@@ -188,11 +209,11 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270101-1545"></script>
-<script src="js/store.js?v=20270101-1545"></script>
-<script src="js/art.js?v=20270101-1545"></script>
-<script src="js/components.js?v=20270101-1545"></script>
-<script src="js/tips.js?v=20270101-1545"></script>
+<script src="js/products.js?v=20270101-1620"></script>
+<script src="js/store.js?v=20270101-1620"></script>
+<script src="js/art.js?v=20270101-1620"></script>
+<script src="js/components.js?v=20270101-1620"></script>
+<script src="js/tips.js?v=20270101-1620"></script>
 <script>
 (function () {
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
@@ -281,7 +302,7 @@
   var real = Array.prototype.slice.call(row.children), before = document.createDocumentFragment(), after = document.createDocumentFragment();
   for (var r = 0; r < 3; r++) real.forEach(function (c) { before.appendChild(copy(c)); after.appendChild(copy(c)); });
   row.insertBefore(before, real[0]); row.appendChild(after);
-  var cards = row.children, cur = base + (innerWidth > 1199 ? 0 : 1); // places base to base + n - 1 are the real cards
+  var cards = row.children, cur = base + (innerWidth > 1199 ? 0 : 2); // places base to base + n - 1 are the real cards
   function mid(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2; }
   function go(i, still) { row.scrollBy({ left: mid(cards[i]) - mid(row), behavior: still || reduce ? "instant" : "smooth" }); }
   function mark() {

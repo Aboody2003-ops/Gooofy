@@ -1359,7 +1359,7 @@ html[data-theme="dark"] .drawer.show .drawer-dim { opacity: .6; }
 .hc-link { position: absolute; inset: 0; z-index: 1; }
 .hc-link:focus-visible { outline: 3px solid var(--ink-fixed); outline-offset: -6px; }
 /* Backgrounds are the site's own colours: deep shades of the brand green and orange, white text (the photos are coloured to match) */
-.hc-visit { background: #2F7D72; } .hc-dogs { background: #BA660C; } .hc-cats { background: #17403B; } .hc-delivery { background: #7E4413; }
+.hc-visit { background: #2F7D72; } .hc-dogs { background: #BA660C; } .hc-cats { background: #17403B; } .hc-delivery { background: #7E4413; } .hc-skin { background: #1F4F6B; }
 .hc-text { display: flex; flex-direction: column; }
 .hc-text h2 { margin: 0; font: 700 1.65rem/1.25 var(--display); letter-spacing: 0; }
 html[lang="ar"] .hc-text h2 { font-weight: 800; }
@@ -1397,6 +1397,10 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .hc-cats-list a { padding: 8px 14px; border-radius: 999px; background: #D8ECE8; color: var(--ink-fixed); font-weight: 700; }
   .hc-cats-list a:hover { background: #BFDDD7; }
+  .hc-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .hc-picks a { display: grid; justify-items: center; gap: 4px; padding: 8px 2px; border-radius: 16px; background: #EEF5F4; color: var(--ink-fixed); font-size: .84rem; font-weight: 700; }
+  .hc-picks a:hover { background: #D8ECE8; }
+  .hc-picks img { width: 100%; height: 92px; object-fit: cover; mix-blend-mode: multiply; }
   .hc-dots { padding-top: 12px; }
 }
 @media (min-width: 1200px) and (max-width: 1320px) { .hc-in { grid-template-columns: minmax(0, 270px) minmax(0, 296px); } .hc-in .hd-card { padding: 20px; } .hc-in .hd-big, html[lang="ar"] .hc-in .hd-big { font-size: 3rem; } .hc-in .hd-van .hd-big, html[lang="ar"] .hc-in .hd-van .hd-big { font-size: 2.65rem; } }
@@ -1414,13 +1418,14 @@ html[lang="ar"] .hc-text h2 { font-weight: 800; }
   .hc-visit .hc-cta { background: var(--visit); color: #fff; }
   .hc-dots { padding-top: 8px; }
 }
-.ht-row { display: flex; gap: 18px; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.ht-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
 .home-tiles { padding-top: 0; }
-.ht { position: relative; flex: 1 1 0; min-width: 0; height: 300px; border-radius: 34px; overflow: hidden; text-align: center; text-decoration: none; color: var(--ink-fixed); }
+.ht { position: relative; min-width: 0; height: 280px; border-radius: 30px; overflow: hidden; text-align: center; text-decoration: none; color: var(--ink-fixed); }
 .ht img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.ht b { position: absolute; top: 18px; inset-inline: 0; font: 700 1.7rem/1.2 var(--display); }
+.ht b { position: absolute; top: 18px; inset-inline: 8px; font: 700 1.4rem/1.2 var(--display); }
 html[lang="ar"] .ht b { font-weight: 800; line-height: 1.3; }
-html[lang="ar"] .ht b { font-size: 1.45rem; }
+html[lang="ar"] .ht b { font-size: 1.25rem; }
+@media (max-width: 1000px) { .ht-row { gap: 12px; } .ht { height: auto; aspect-ratio: 554 / 734; border-radius: 24px; } .ht b, html[lang="ar"] .ht b { font-size: .95rem; } }
 .ht:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
 @media (hover: hover) { .ht img { transition: transform .35s ease; } .ht:hover img { transform: scale(1.035); } }
 @media (prefers-reduced-motion: reduce) { .ht:hover img { transform: none; } }
@@ -1429,9 +1434,9 @@ html[lang="ar"] .ht b { font-size: 1.45rem; }
 #brand-chips .home-brand-logo img { height: 36px; }
 @media (max-width: 1000px) { #brand-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .ht-row { max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: none; }
-  .ht { flex: 0 0 178px; height: 236px; border-radius: 28px; scroll-snap-align: start; }
-  .ht b, html[lang="ar"] .ht b { top: 14px; font-size: 1.25rem; }
+  .ht-row { max-width: none; grid: auto auto / auto-flow 166px; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .ht { height: 206px; border-radius: 26px; scroll-snap-align: start; }
+  .ht b, html[lang="ar"] .ht b { top: 13px; font-size: 1.12rem; }
   #brand-chips { gap: 10px; }
   #brand-chips .home-brand-logo { height: 54px; padding: 0 9px; border-radius: 16px; }
   #brand-chips .home-brand-logo img { height: 27px; }

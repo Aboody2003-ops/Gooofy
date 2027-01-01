@@ -6,10 +6,10 @@
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
 <meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270101-1545">
-<script src="js/config.js?v=20270101-1545"></script>
-<script src="js/i18n.js?v=20270101-1545"></script>
-<script src="js/theme.js?v=20270101-1545"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101-1620">
+<script src="js/config.js?v=20270101-1620"></script>
+<script src="js/i18n.js?v=20270101-1620"></script>
+<script src="js/theme.js?v=20270101-1620"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -48,10 +48,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270101-1545"></script>
-<script src="js/store.js?v=20270101-1545"></script>
-<script src="js/components.js?v=20270101-1545"></script>
-<script src="js/tips.js?v=20270101-1545"></script>
+<script src="js/products.js?v=20270101-1620"></script>
+<script src="js/store.js?v=20270101-1620"></script>
+<script src="js/components.js?v=20270101-1620"></script>
+<script src="js/tips.js?v=20270101-1620"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -63,6 +63,10 @@
   var q = (params.get("q") || "").trim();
   var brand = (params.get("brand") || "").trim();
   if (brand && !P.some(function (p) { return p.brand === brand; })) brand = "";
+
+  // A collection from the home page, for example shop.html?set=ears (lists are in js/products.js)
+  var SETS = window.GOOFY_SETS || [];
+  var set = !pet && !brand && SETS.filter(function (s) { return s.slug === params.get("set"); })[0] || null;
 
   function url(next) {
     var p = [];
@@ -77,6 +81,7 @@
   var catLabel = pet && cat ? S.catName(pet, cat) : "";
   var heading = catLabel ? T("shop.h.both", { pet: petLabel, cat: catLabel }) : (pet ? T("shop.h.all." + pet) : (q ? T("shop.h.q", { q: q }) : T("shop.title")));
   if (brand && !pet) heading = brand;
+  if (set) heading = S.loc(set, "name");
   var titleEl = document.getElementById("title");
   var brandLogo = brand && !pet ? S.brandLogo(brand) : "";
   if (brandLogo) {
@@ -88,9 +93,10 @@
   }
   var shopName = S.loc(window.GOOFY, "name");
   document.title = catLabel ? petLabel + " " + catLabel + " | " + shopName
-    : (brand && !pet ? brand + " | " + shopName : (pet ? T("shop.t." + pet) : T("t.shop")));
+    : (set || (brand && !pet) ? heading + " | " + shopName : (pet ? T("shop.t." + pet) : T("t.shop")));
   var crumbs = '<a href="index.html">' + S.esc(T("home")) + '</a>';
   if (brand && !pet) crumbs += ' &nbsp;/&nbsp; <a href="brands.html">' + S.esc(T("shop.brandcrumb")) + '</a> &nbsp;/&nbsp; <b>' + S.esc(brand) + '</b>';
+  if (set) crumbs += ' &nbsp;/&nbsp; <b>' + S.esc(heading) + '</b>';
   if (pet) crumbs += ' &nbsp;/&nbsp; ' + (cat ? '<a href="' + url({ pet: pet }) + '">' + petLabel + '</a>' : '<b>' + petLabel + '</b>');
   if (catLabel) crumbs += ' &nbsp;/&nbsp; <b>' + S.esc(catLabel) + '</b>';
   document.getElementById("crumbs").innerHTML = crumbs;
@@ -109,6 +115,10 @@
       C[pet].map(function (c) {
         return '<a class="chip" href="' + url({ pet: pet, cat: c.slug }) + '"' + (cat === c.slug ? ' aria-current="true"' : "") + '>' + S.esc(S.loc(c, "name")) + '</a>';
       }).join("");
+  } else if (set) {
+    catsEl.innerHTML = SETS.map(function (s) {
+      return '<a class="chip" href="shop.html?set=' + s.slug + '"' + (s === set ? ' aria-current="true"' : "") + '>' + S.esc(S.loc(s, "name")) + '</a>';
+    }).join("");
   } else {
     catsEl.hidden = true;
   }
@@ -165,7 +175,7 @@
   qInput.value = q;
 
   // Brand filter: brands that exist in the current pet / category
-  var scope = P.filter(function (p) { return S.isFor(p, pet) && (!cat || p.cat === cat); });
+  var scope = P.filter(function (p) { return S.isFor(p, pet) && (!cat || p.cat === cat) && (!set || set.items.indexOf(p.id) !== -1); });
   var names;
   function fillBrands() {
     var chosen = brandSel.value;
@@ -188,6 +198,7 @@
     var list = P.filter(function (p) {
       if (!S.isFor(p, pet)) return false;
       if (cat && p.cat !== cat) return false;
+      if (set && set.items.indexOf(p.id) === -1) return false;
       if (brandSel.value && p.brand !== brandSel.value) return false;
       return true;
     });
@@ -203,11 +214,13 @@
       if (s === "low") return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price);
       if (s === "high") return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price);
       if (s === "name") return S.loc(a, "name").localeCompare(S.loc(b, "name"), I18N.lang);
+      if (set) return set.items.indexOf(a.id) - set.items.indexOf(b.id);
       return 0;
     });
 
     var grid = document.getElementById("grid");
     var base = cat ? catLabel : (pet ? T("shop.list." + pet) : T("shop.list.all"));
+    if (set) base = heading;
     if (group) base = S.loc(group, "name");
     if (brandSel.value) base = brandSel.value + (cat || pet ? ": " + base : "");
     document.getElementById("list-title").innerHTML = '<span class="lt-full">' + S.esc(base + " (" + list.length + ")") + '</span><span class="lt-short">' + S.esc(I18N.products(list.length)) + '</span>';
