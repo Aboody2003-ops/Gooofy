@@ -465,12 +465,11 @@ window.GOOFY_FLAVOURS = {
      tile, name   the picture and name of the first card
      page         true: the category page opens on the cards too, and the products show after choosing one.
                   Without it the page opens on the products, with the groups as filter buttons.
-     back         the link back to the cards page
    If a pet has products in one group only, there are no cards. */
 window.GOOFY_CARDS = {
   "dry-food": { tile: { dogs: "alldog", cats: "allcat" }, name: "All dry food", nameAr: "كل الدراي فود" },
   "wet-food": { tile: "allwet", name: "All wet food", nameAr: "كل الويت فود" },
-  "care": { page: true, tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية", back: "All Healthcare & Grooming sections", backAr: "كل أقسام الصحة والعناية" }
+  "care": { page: true, tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية" }
 };
 
 /* Collections: the picture tiles on the home page and the "scratching" hero open one of these in the shop
@@ -506,25 +505,25 @@ window.GOOFY_SETS = [
      tile   the picture on its card: assets/home/card-NAME.webp
    So a new product only has to be added to GOOFY_SETS or GOOFY_GROUPS. A group with no products hides itself. */
 window.GOOFY_CARE = [
-  { slug: "shampoo", tile: "shampoo", name: "Shampoos", nameAr: "شامبوهات", set: "shampoo", groups: ["shampoo"] },
-  { slug: "skin", tile: "skin", name: "Skin & coat", nameAr: "الجلد والفرو", set: "skin", groups: ["skin"] },
-  { slug: "flea-tick", tile: "flea", name: "Flea & tick", nameAr: "البراغيث والقراد", set: "flea-tick", groups: ["flea-tick"] },
-  { slug: "ears", tile: "ears", name: "Ear care", nameAr: "العناية بالأذن", set: "ears", groups: ["ears"] },
-  { slug: "dental", tile: "dental", name: "Dental care", nameAr: "العناية بالأسنان", set: "dental" },
-  { slug: "vitamins", tile: "vitamins", name: "Vitamins", nameAr: "فيتامينات", set: "vitamins", groups: ["vitamins", "calcium"] },
-  { slug: "fresh", tile: "fresh", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", set: "fresh", items: ["vetexpert-eye-cleanser"] },
-  { slug: "dewormers", tile: "deworm", name: "Dewormers", nameAr: "أدوية الديدان", groups: ["dewormers"] },
-  { slug: "joints", tile: "joints", name: "Joint health", nameAr: "صحة المفاصل", groups: ["joints"] },
-  { slug: "digestion", tile: "digest", name: "Digestion", nameAr: "الهضم", groups: ["digestion"] },
-  { slug: "liver-kidney", tile: "liver", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك", groups: ["liver-kidney"] },
-  { slug: "wounds", tile: "wounds", name: "Wound care", nameAr: "العناية بالجروح", groups: ["wounds"] },
-  { slug: "other", tile: "other", name: "Other care", nameAr: "رعاية أخرى", groups: ["respiratory", "blood-parasites"] }
+  { slug: "shampoo", tile: "shampoo", tint: "#B9DFF8", name: "Shampoos", nameAr: "شامبوهات", set: "shampoo", groups: ["shampoo"] },
+  { slug: "skin", tile: "skin", tint: "#FBCFE0", name: "Skin & coat", nameAr: "الجلد والفرو", set: "skin", groups: ["skin"] },
+  { slug: "flea-tick", tile: "flea", tint: "#C6E3AE", name: "Flea & tick", nameAr: "البراغيث والقراد", set: "flea-tick", groups: ["flea-tick"] },
+  { slug: "ears", tile: "ears", tint: "#FFDF9C", name: "Ear care", nameAr: "العناية بالأذن", set: "ears", groups: ["ears"] },
+  { slug: "dental", tile: "dental", tint: "#BDEDE3", name: "Dental care", nameAr: "العناية بالأسنان", set: "dental" },
+  { slug: "vitamins", tile: "vitamins", tint: "#DCCFF7", name: "Vitamins", nameAr: "فيتامينات", set: "vitamins", groups: ["vitamins", "calcium"] },
+  { slug: "fresh", tile: "fresh", tint: "#FCD2C7", name: "Perfumes & wipes", nameAr: "برفانات ومناديل", set: "fresh", items: ["vetexpert-eye-cleanser"] },
+  { slug: "dewormers", tile: "deworm", tint: "#DDEBA0", name: "Dewormers", nameAr: "أدوية الديدان", groups: ["dewormers"] },
+  { slug: "joints", tile: "joints", tint: "#C6D5FA", name: "Joint health", nameAr: "صحة المفاصل", groups: ["joints"] },
+  { slug: "digestion", tile: "digest", tint: "#FBD9B2", name: "Digestion", nameAr: "الهضم", groups: ["digestion"] },
+  { slug: "liver-kidney", tile: "liver", tint: "#C2EBEF", short: "Liver & kidney", shortAr: "الكبد والكلى", name: "Liver, kidney & urinary", nameAr: "الكبد والكلى والمسالك", groups: ["liver-kidney"] },
+  { slug: "wounds", tile: "wounds", tint: "#FBC6C0", name: "Wound care", nameAr: "العناية بالجروح", groups: ["wounds"] },
+  { slug: "other", tile: "other", tint: "#EBDDC4", name: "Other care", nameAr: "رعاية أخرى", groups: ["respiratory", "blood-parasites"] }
 ];
 window.GOOFY_GROUPS.care = window.GOOFY_CARE.map(function (c) {
   var ids = (c.items || []).slice();
   window.GOOFY_SETS.forEach(function (s) { if (s.slug === c.set) ids = s.items.concat(ids); });
   window.GOOFY_GROUPS.supplements.forEach(function (g) { if ((c.groups || []).indexOf(g.slug) !== -1) ids = ids.concat(g.items); });
-  return { slug: c.slug, tile: c.tile, name: c.name, nameAr: c.nameAr, items: ids.filter(function (id, i) { return ids.indexOf(id) === i; }) };
+  return { slug: c.slug, tile: c.tile, tint: c.tint, short: c.short, shortAr: c.shortAr, name: c.name, nameAr: c.nameAr, items: ids.filter(function (id, i) { return ids.indexOf(id) === i; }) };
 });
 
 window.GOOFY_PRODUCTS = [

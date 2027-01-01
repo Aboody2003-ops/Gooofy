@@ -6,10 +6,10 @@
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
 <meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270102-0200">
-<script src="js/config.js?v=20270102-0200"></script>
-<script src="js/i18n.js?v=20270102-0200"></script>
-<script src="js/theme.js?v=20270102-0200"></script>
+<link rel="stylesheet" href="css/style.css?v=20270102-0220">
+<script src="js/config.js?v=20270102-0220"></script>
+<script src="js/i18n.js?v=20270102-0220"></script>
+<script src="js/theme.js?v=20270102-0220"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -49,10 +49,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270102-0200"></script>
-<script src="js/store.js?v=20270102-0200"></script>
-<script src="js/components.js?v=20270102-0200"></script>
-<script src="js/tips.js?v=20270102-0200"></script>
+<script src="js/products.js?v=20270102-0220"></script>
+<script src="js/store.js?v=20270102-0220"></script>
+<script src="js/components.js?v=20270102-0220"></script>
+<script src="js/tips.js?v=20270102-0220"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -201,24 +201,18 @@
     cardsEl.innerHTML = '<h2>' + S.esc(T("care.pick")) + '</h2><div class="care-row">' + Cmp.groupCards(pet, cat) + '</div>';
     document.getElementById("toolbar").hidden = document.getElementById("grid").hidden = true;
     cardsEl.hidden = false;
-  } else if (cards.length) {
-    cardsEl.className = "care-back";
-    cardsEl.innerHTML = '<a href="' + url({ pet: pet, cat: cat }) + '">' + Cmp.arrow + S.esc(S.loc(CARDS[cat], "back")) + '</a>';
-    titleEl.innerHTML = titleEl.innerHTML.replace(S.esc(catLabel), S.esc(S.loc(group, "name")));
-    document.getElementById("toolbar").before(cardsEl);
-    cardsEl.hidden = false;
   }
   function inGroup(p, g) { return !g || g.slug === "all" || g.items.indexOf(p.id) !== -1; }
   // Each button shows how many products it holds for the chosen brand and search words
   function drawGroups(list) {
-    if (!groups.length || cards.length) return; // the cards take the place of the buttons
+    if (!groups.length) return;
     groupsEl.hidden = false;
-    groupsEl.innerHTML = [null].concat(groups).map(function (g) {
+    groupsEl.innerHTML = (cards.length ? cards : [null].concat(groups)).map(function (g) {
       var n = list.filter(function (p) { return inGroup(p, g); }).length;
       var on = g === group;
       var tile = g && g.tint && (typeof g.tile === "object" ? g.tile[pet] : g.tile);
       return '<button type="button" class="group-btn' + (tile ? ' has-pic" style="--tint:' + g.tint : "") + '" data-group="' + (g ? g.slug : "") + '" aria-pressed="' + on + '"' + (!n && !on && g ? " disabled" : "") + '>' +
-        S.esc(g ? S.loc(g, g.short ? "short" : "name") : T("shop.group.all")) + ' <span>' + n + '</span>' + (tile ? '<img src="assets/home/chip-' + tile + '.webp" alt="" width="48" height="38">' : "") + '</button>';
+        S.esc(g && g.slug !== "all" ? S.loc(g, g.short ? "short" : "name") : T("shop.group.all")) + ' <span>' + n + '</span>' + (tile ? '<img src="assets/home/chip-' + tile + '.webp" alt="" width="48" height="38">' : "") + '</button>';
     }).join("");
   }
 
@@ -308,7 +302,7 @@
     var btn = e.target.closest("button");
     if (!btn) return;
     // Tapping the chosen group again goes back to all
-    pickGroup(group && btn.dataset.group === group.slug ? "" : btn.dataset.group);
+    pickGroup(group && btn.dataset.group === group.slug ? (cards.length ? "all" : "") : btn.dataset.group);
     fillBrands();
     var x = groupsEl.scrollLeft, slug = btn.dataset.group;
     update();

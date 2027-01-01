@@ -1063,10 +1063,11 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .qn-tile[aria-expanded="true"] { color: var(--teal-t); }
   .qn-tile[aria-expanded="true"] .arrow { transform: rotate(180deg); }
   .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--teal-t); }
-  .qn-cards { flex: 0 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-height: 58vh; margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; animation: qn-drop .18s ease-out; }
-  .qn-cards .ht { height: 138px; border-radius: 16px; aspect-ratio: auto; }
-  .qn-cards .ht img { object-position: 50% 66%; }
+  .qn-cards { flex: 0 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 8px; max-height: 58vh; margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; animation: qn-drop .18s ease-out; }
+  .qn-cards .ht { height: auto; border-radius: 16px; aspect-ratio: 1 / 1.24; }
+  .qn-cards .ht img { object-position: 50% 78%; }
   .qn-cards .ht b, html[lang="ar"] .qn-cards .ht b { top: 14px; inset-inline: 4px; font-size: .77rem; line-height: 1.25; }
+  @media (max-width: 374px) { .qn-cards .ht b, html[lang="ar"] .qn-cards .ht b { top: 12px; inset-inline: 2px; font-size: .68rem; } }
   @keyframes qn-drop { from { opacity: 0; transform: translateY(-8px); } }
   @media (prefers-reduced-motion: reduce) { .qn-cards { animation: none; } }
   /* Dim the page behind the open panel, so a tap outside only closes it */
@@ -1464,7 +1465,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0200) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0220) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1493,17 +1494,14 @@ html[lang="ar"] .ny-sticker { font-size: .84rem; line-height: 1.35; }
 .care-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
 .care-cards[hidden], .care-pop[hidden], body[data-page="shop"] :is(.toolbar, .grid)[hidden] { display: none; }
 .care-cards h2 { margin: 0 0 16px; font-size: 1.4rem; }
-/* assets/home/card-*.webp: all products the same size on the same floor line. object-position moves that line up or down. */
+/* assets/home/card-*.webp: all products the same size on the same middle line. object-position moves that line up or down, so that the gap above the products and the gap below them are equal. */
 .care-row .ht img { object-position: 50% 80%; }
 .care-row .ht { height: 250px; }
-.care-back a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; color: var(--teal-t); }
-.care-back .arrow { transform: rotate(90deg); }
-html[dir="rtl"] .care-back .arrow { transform: rotate(-90deg); }
 .care-pop { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; width: calc(var(--n, 5) * 134px + 20px); padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
 .chips-pop { position: absolute; top: calc(100% + 6px); z-index: 30; max-width: 100%; box-shadow: 0 14px 26px rgba(16,48,45,.16); }
 .chips-pop::before { content: ""; position: absolute; inset: -8px 0 100%; } /* the gap under the button still counts as the panel */
 .care-pop .ht, .sub .care-pop .ht { height: 154px; padding: 0; border: 0; border-radius: 16px; aspect-ratio: auto; }
-.care-pop .ht img { object-position: 50% 66%; }
+.care-pop .ht img { object-position: 50% 80%; }
 .care-pop .ht b, html[lang="ar"] .care-pop .ht b { top: 13px; inset-inline: 6px; font-size: .82rem; line-height: 1.25; }
 .sub .sub-care > a { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-top: 0; border-radius: 0; white-space: nowrap; }
 .sub .sub-care:last-child > a { border-radius: 0 0 12px 12px; }
@@ -1525,7 +1523,7 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
 @media (max-width: 760px) {
   .care-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .care-row .ht { border-radius: 20px; aspect-ratio: 1 / 1.35; }
-  .care-row .ht img { object-position: 50% 62%; }
+  .care-row .ht img { object-position: 50% 76%; }
   .care-row .ht b, html[lang="ar"] .care-row .ht b { top: 15px; inset-inline: 7px; font-size: .82rem; }
   .care-cards h2 { margin-bottom: 10px; font-size: 1.1rem; }
 }
