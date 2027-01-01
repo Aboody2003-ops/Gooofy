@@ -1451,20 +1451,22 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 @keyframes ny-twinkle { from { opacity: .1; } to { opacity: 1; } }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
-html.ny .hd-maroon .hd-eyebrow { text-transform: none; letter-spacing: 0; background: #F7C25C; color: var(--ink-fixed); border-radius: 999px; padding: 5px 18px; font: 700 1.1rem/1.5 var(--display); }
 .ny-fall { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
 .ny-fall i { position: absolute; top: -24px; width: 9px; height: 16px; border-radius: 2px; background: var(--c); animation: ny-fall linear both; }
 .ny-fall i.dot { width: 10px; height: 10px; border-radius: 50%; }
 @keyframes ny-fall { 80% { opacity: 1; } to { transform: translate3d(var(--dx), 105vh, 0) rotate3d(1, .6, .4, var(--r)); opacity: 0; } }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
-@media (max-width: 1199px) { .ny-wide { display: none; } 
-  /* Two lines in the label of the visit card: the photo sits a little lower, to leave room for the hat */
-  html.ny .hc-visit .hc-sub { white-space: pre; line-height: 1.35; padding: 4px 16px; font-size: .84rem; }
-  html.ny .hc-visit .hc-sub::first-line { font-size: .95rem; }
-  html.ny .hc-visit picture { position: absolute; inset: 0; transform: translateY(13px); -webkit-mask: linear-gradient(transparent, #000 60px); mask: linear-gradient(transparent, #000 60px); }
- }
+@media (max-width: 1199px) { .ny-wide { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ny-lights::before, .ny-lights::after { animation: none; opacity: .7; } }
 @media (max-width: 960px) { body:not([data-page="home"]) .ny-lights { margin-bottom: -8px; } }
 /* The Arabic title of the visit card is longer than the others: a little smaller, so it stays clear of the dog */
 html[lang="ar"] .hc-visit .hc-text h2 { font-size: 1.5rem; line-height: 1.375; }
 @media (min-width: 1200px) { html[lang="ar"] .hc-visit .hc-text h2 { font-size: calc(var(--slide) * .0335); } }
+/* "New Year Offer" sticker on the visit card */
+.ny-sticker { position: absolute; z-index: 1; width: 92px; height: 92px; display: grid; place-items: center; text-align: center; white-space: pre; pointer-events: none; transform: rotate(10deg); color: var(--ink-fixed); font: 700 .88rem/1.2 var(--display); inset: auto 8px 76px auto; }
+.ny-sticker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #F7C25C; clip-path: polygon(50.0% 0.0%, 59.7% 7.6%, 71.7% 5.0%, 77.1% 16.0%, 89.1% 18.8%, 89.2% 31.1%, 98.7% 38.9%, 93.5% 50.0%, 98.7% 61.1%, 89.2% 68.9%, 89.1% 81.2%, 77.1% 84.0%, 71.7% 95.0%, 59.7% 92.4%, 50.0% 100.0%, 40.3% 92.4%, 28.3% 95.0%, 22.9% 84.0%, 10.9% 81.2%, 10.8% 68.9%, 1.3% 61.1%, 6.5% 50.0%, 1.3% 38.9%, 10.8% 31.1%, 10.9% 18.8%, 22.9% 16.0%, 28.3% 5.0%, 40.3% 7.6%); }
+html[lang="ar"] .ny-sticker { font-size: .84rem; line-height: 1.35; }
+@media (min-width: 1200px) {
+  .ny-sticker { width: 138px; height: 138px; inset: auto auto 34px 37%; transform: rotate(-10deg); font-size: 1.32rem; }
+  html[lang="ar"] .ny-sticker { inset: auto 37% 34px auto; transform: rotate(10deg); font-size: 1.24rem; }
+}

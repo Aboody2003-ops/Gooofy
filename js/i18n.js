@@ -19,8 +19,8 @@
     "news.1@ny": ["🎉 Happy New Year from Goofy Pet Shop!", "🎉 سنة جديدة سعيدة من Goofy Pet Shop!"],
     "news.2@ny": ["New Year offer: 25% off your first home visit, for the first 10 bookings only", "عرض السنة الجديدة: خصم 25% على أول زيارة منزلية، لأول 10 حجوزات فقط"],
     "news.2s@ny": ["New Year offer: 25% off a home visit (first 10)", "عرض السنة الجديدة: خصم 25% على الزيارة (لأول 10)"],
-    "hs5.eyebrow@ny": ["New Year Offer", "عرض السنة الجديدة"],
-    "hc.visit.p@ny": ["New Year offer\n25% off first 10 visits", "خصم السنة الجديدة\n25% لأول 10 زيارات"],
+    "ny.sticker": ["New Year\nOffer", "عرض\nالسنة\nالجديدة"],
+    "hc.visit.p@ny": ["25% off first 10 visits", "خصم 25% لأول 10 زيارات"],
     "offer.visit.h@ny": ["New Year offer: home vet visits", "عرض السنة الجديدة: زيارات منزلية"],
 
     /* ---- shared: header, footer, buttons ---- */

@@ -35,7 +35,7 @@
 
   // For each hero: two hat colours, then x, y, size, turn on the phone picture (868 x 1363) and on the wide one (3200 x 860)
   var HEROES = {
-    "hc-visit": ["#CC2F1E", "#F7C25C", [408, 392, 0.86, -15], [1579, 150, 1.05, -15]],
+    "hc-visit": ["#CC2F1E", "#F7C25C", [408, 396, 1.06, -15], [1579, 150, 1.05, -15]],
     "hc-dogs": ["#1F6A60", "#FFF0D2", [434, 372, 0.86, -4], [1597, 118, 0.86, -4]],
     "hc-cats": ["#E3A840", "#CC2F1E", [414, 418, 0.95, -22], [1580, 182, 0.84, -22]],
     "hc-skin": ["#E3A840", "#FFF0D2", [289, 455, 0.95, -2], [1493, 228, 0.9, -2]],
@@ -49,6 +49,10 @@
     }
     pic.insertAdjacentHTML("beforeend", layer("ny-tall", "868 1363", h[2], TALL, 1.1) + layer("ny-wide", "3200 860", h[3], WIDE, 0.8));
   });
+
+  // "New Year Offer" sticker on the visit card (only while the 25% offer is on). Its text: "ny.sticker" in js/i18n.js
+  var visit = document.querySelector("#hc-row .hc-visit");
+  if (visit && window.GOOFY.visitOffer) visit.insertAdjacentHTML("beforeend", '<span class="ny-sticker" data-i18n="ny.sticker">' + window.I18N.t("ny.sticker") + "</span>");
 
   // The drawn dog and cat over "A vet visit at home"
   window.addEventListener("DOMContentLoaded", function () {
