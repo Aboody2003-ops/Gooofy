@@ -1349,15 +1349,14 @@ html[data-theme="dark"] .drawer.show .drawer-dim { opacity: .6; }
 .hc-card picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hc-link { position: absolute; inset: 0; z-index: 1; }
 .hc-link:focus-visible { outline: 3px solid var(--ink-fixed); outline-offset: -6px; }
-/* Backgrounds are the site's own colours: bold green, orange, blue and yellow (dark text on the yellow) (the photos are coloured to match) */
-.hc-visit { background: #3C8A4A; } .hc-dogs { background: #CF4F1A; } .hc-cats { background: #16808F; } .hc-delivery { background: #F5AC0C; }
+/* Backgrounds are the site's own colours: deep shades of the brand green and orange, white text (the photos are coloured to match) */
+.hc-visit { background: #2F7D72; } .hc-dogs { background: #BA660C; } .hc-cats { background: #17403B; } .hc-delivery { background: #7E4413; }
 .hc-text { display: flex; flex-direction: column; }
 .hc-text h2 { margin: 0; font: 700 1.65rem/1.25 var(--display); letter-spacing: 0; }
 html[lang="ar"] .hc-text h2 { font-weight: 800; }
 .hc-text p { margin: 0; }
 .hc-sub { color: var(--ink-fixed); font-weight: 700; line-height: 1.5; background: #FFF6E8; border-radius: 12px; }
 .hc-card { color: #fff; }
-.hc-delivery { color: var(--ink-fixed); }
 .hc-visit .hc-sub { background: var(--visit); color: #fff; }
 .hc-dots { display: flex; justify-content: center; }
 .hc-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
