@@ -193,6 +193,17 @@
     var f = document.getElementById("site-footer");
     if (h) h.innerHTML = header();
     if (h && G.isNewYear) h.insertAdjacentHTML("afterend", '<div class="ny-lights" aria-hidden="true"></div>');
+    // Trial: soft glowing lights, only for a visitor who opens the site with ?lights=1. Everyone else sees the still picture.
+    // Two ready-made glow pictures trade places slowly. Only their opacity changes, and no new fade starts during a scroll or a touch.
+    var lights = document.querySelector(".ny-lights");
+    if (lights && new URLSearchParams(location.search).get("lights") === "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      var busy = 0, touched = function () { busy = Date.now(); };
+      lights.classList.add("glow");
+      ["scroll", "touchstart", "touchmove"].forEach(function (ev) { document.addEventListener(ev, touched, { passive: true, capture: true }); });
+      setInterval(function () {
+        if (!document.hidden && window.scrollY < 200 && Date.now() - busy > 500) lights.classList.toggle("b");
+      }, 2600);
+    }
     if (f) f.innerHTML = footer();
     updateCount();
 
