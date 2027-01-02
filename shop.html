@@ -145,6 +145,7 @@
   // Computers: a short top on the pages of a pet, so the products show without scrolling (css: .short-top)
   document.getElementById("main").classList.toggle("short-top", !!(pet || set) && !q);
   document.getElementById("main").classList.toggle("short-set", !!set);
+  document.getElementById("main").dataset.band = pet || "both";  // colour of the title band (css: .short-top .shop-head)
 
   // Category pills (step 2)
   var catsEl = document.getElementById("cats");

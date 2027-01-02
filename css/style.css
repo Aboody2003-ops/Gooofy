@@ -1604,3 +1604,18 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
   .short-top .toolbar h2, .short-top .filter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .short-top .filter-btn { position: relative; flex: none; justify-content: center; width: 44px; padding: 0; }
 }
+
+/* Title band of the shop's category pages: a light colour per pet behind the title row */
+#main { --hb: #DDEFEB; --ht: var(--ink); }
+#main[data-band="dogs"] { --hb: #FCE8CF; }
+html[data-theme="dark"] #main { --hb: #1D423C; }
+html[data-theme="dark"] #main[data-band="dogs"] { --hb: #4A3114; }
+.short-top .shop-head { margin-top: 18px; padding: 4px 16px 4px 10px; border-radius: 18px; background: var(--hb); }
+html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
+.short-top #title { color: var(--ht); }
+.short-top .shop-pet-photo { box-shadow: none; }
+@media (max-width: 760px) {
+  .short-top .shop-head, html[dir="rtl"] .short-top .shop-head { margin-top: 5px; padding: 3px 6px; border-radius: 15px; }
+}
+.short-top #title:not(:has(.shop-pet-photo)) { padding-inline-start: 8px; }
+@media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.22rem; line-height: 1.05; } }
