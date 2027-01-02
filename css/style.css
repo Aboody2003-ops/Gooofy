@@ -1705,19 +1705,37 @@ html.wait body { visibility: hidden; }
   .how-steps li > span { display: none; }
 }
 
-.band-card { color: #fff; text-decoration: none; }
-.band-card:hover b { text-decoration: underline; text-underline-offset: 4px; }
-/* "A vet visit at home" on phones: shorter, the services two per row */
+/* The services in the vet visit band: each one has its own colour, pattern and drawing (assets/services/) */
+.has-peek .band-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 0; }
+.has-peek .band-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 124px; padding: 10px 14px 10px 18px; box-sizing: border-box; border: 0; border-radius: 18px; color: #15332F; text-decoration: none; transition: transform .15s; }
+html[dir="rtl"] .has-peek .band-card { padding: 10px 18px 10px 14px; }
+.has-peek .band-card b { min-width: 0; font-size: 1.25rem; line-height: 1.25; }
+.has-peek .band-card img { flex: none; width: 88px; height: 88px; }
+@media (hover: hover) { .has-peek .band-card:hover { transform: translateY(-3px); } }
+.has-peek .band-card:active { transform: scale(.98); }
+.svc-checkup { background: #BFE3DA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='%23fff' fill-opacity='.55'%3E%3Cpath d='M9 4h4v5h5v4h-5v5H9v-5H4V9h5zM31 26h4v5h5v4h-5v5h-4v-5h-5v-4h5z'/%3E%3C/svg%3E"); }
+.svc-vaccination { background: #C3DDF4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='%23fff' fill-opacity='.55'%3E%3Cpath d='M10 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM30 22c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'/%3E%3C/svg%3E"); }
+.svc-deworming { background: #F8DB98 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='%23fff' fill-opacity='.55'%3E%3Crect x='4' y='8' width='20' height='9' rx='4.5' transform='rotate(-30 14 12)'/%3E%3Ccircle cx='36' cy='35' r='6'/%3E%3C/svg%3E"); }
+.svc-grooming { background: #DCD0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' fill='%23fff' fill-opacity='.55'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='36' cy='22' r='4'/%3E%3Ccircle cx='26' cy='42' r='6'/%3E%3Ccircle cx='46' cy='44' r='3'/%3E%3C/svg%3E"); }
+@media (min-width: 801px) and (max-width: 1199px) {
+  .has-peek .band-cards { gap: 10px; }
+  .has-peek .band-card, html[dir="rtl"] .has-peek .band-card { min-height: 92px; padding: 8px 10px; gap: 4px; }
+  .has-peek .band-card b, html[lang="ar"] .has-peek .band-card b { font-size: .95rem; }
+  .has-peek .band-card img { width: 50px; height: 50px; }
+}
+/* "A vet visit at home" on phones: shorter, the booking button across the whole width */
 @media (max-width: 760px) {
-  .band.has-peek { padding: 20px 20px 22px; gap: 16px; border-radius: 24px; }
-  .has-peek .band-text { gap: 10px; }
+  .band.has-peek { padding: 20px 16px 16px; gap: 14px; border-radius: 24px; }
+  .has-peek .band-text { gap: 10px; align-items: stretch; }
   .has-peek .band-text h2 { font-size: clamp(1.3rem, 6.4vw, 1.65rem); }
   .has-peek .band-text p { font-size: .98rem; line-height: 1.5; }
-  .has-peek .band-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 0; }
-  .has-peek .band-card { justify-content: center; align-items: center; min-height: 44px; padding: 6px 4px; box-sizing: border-box; text-align: center; white-space: nowrap; border: 1px solid rgba(255,255,255,.4); border-radius: 12px; background: rgba(255,255,255,.1); }
-  .has-peek .band-card b { font-size: min(1rem, 4.2vw); line-height: 1.25; }
-  .band-card:hover b { text-decoration: none; }
-  .has-peek .band-card:active { background: rgba(255,255,255,.25); }
+  .has-peek .band-text .btn { display: flex; width: 100%; box-sizing: border-box; }
+  .has-peek .band-cards { gap: 10px; }
+  .has-peek .band-card, html[dir="rtl"] .has-peek .band-card { min-height: 76px; gap: 3px; padding: 6px 6px 6px 11px; border-radius: 16px; }
+  html[dir="rtl"] .has-peek .band-card { padding: 6px 11px 6px 6px; }
+  .has-peek .band-card b { font-size: min(1rem, 3.75vw); line-height: 1.2; }
+  .has-peek .band-card img { width: clamp(42px, 13.2vw, 60px); height: auto; }
   html[lang="ar"] .has-peek .band-text h2 { font-size: clamp(1.1rem, 5.6vw, 1.45rem); }
-  html[lang="ar"] .has-peek .band-card b { font-size: min(.95rem, 3.8vw); }
+  html[lang="ar"] .has-peek .band-card b { font-size: min(.95rem, 3.55vw); }
 }
+@media (max-width: 359px) { .has-peek .band-card img { width: 36px; } }

@@ -266,7 +266,7 @@
 
   // Services band
   document.getElementById("band-cards").innerHTML = G.services.map(function (s) {
-    return '<a class="band-card" href="book.html?service=' + S.esc(s.id) + '"><b>' + S.esc(S.loc(s, "name")) + '</b></a>';
+    return '<a class="band-card svc-' + S.esc(s.id) + '" href="book.html?service=' + S.esc(s.id) + '"><b>' + S.esc(S.loc(s, "name")) + '</b><img src="assets/services/' + S.esc(s.id) + '.svg" alt="" width="120" height="120" loading="lazy"></a>';
   }).join("");
 
   // Product rows stay still until the visitor scrolls them.
