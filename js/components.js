@@ -43,6 +43,12 @@
     catch (_) { return []; }
   }
 
+  // Small drawn flags for the language button (flag emoji do not show on Windows)
+  var FLAG_EGYPT = '<svg class="flag" viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#fff" d="M0 0h30v30H0z"/><path fill="#CE1126" d="M0 0h30v10H0z"/><path fill="#111" d="M0 20h30v10H0z"/>' +
+    '<path fill="#C09300" d="M15 10.7c.8 0 1.3.5 1.3 1.2 0 .3-.1.5-.3.8l3.2-.9c.3 2.2-.1 4.300-1.500 5.500l-1-.5.5 1.600h-4.400l.5-1.600-1 .5c-1.400-1.200-1.800-3.300-1.500-5.500l3.200.9c-.2-.2-.300-.5-.300-.8 0-.7.5-1.200 1.300-1.200z"/></svg>';
+  var FLAG_UK = '<svg class="flag" viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h30v30H0z"/><path stroke="#fff" stroke-width="5.6" d="M0 0l30 30M30 0L0 30"/>' +
+    '<path stroke="#C8102E" stroke-width="2" d="M-1 1l15 15M1 31l15-15M29-1L14 14M31 29L16 14"/><path stroke="#fff" stroke-width="9.600" d="M15 0v30M0 15h30"/><path stroke="#C8102E" stroke-width="5.600" d="M15 0v30M0 15h30"/></svg>';
+
   function header() {
     var cls = function (name) { return page === name ? ' aria-current="page"' : ""; };
     var e = S.esc;
@@ -73,7 +79,7 @@
         '<button type="button" class="theme-btn" id="theme-btn">' +
           '<svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>' +
           '<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>' +
-        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + e(T("lang.other")) + '</button>' +
+        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + (window.I18N.isAr ? FLAG_UK : FLAG_EGYPT) + '<span>' + e(T("lang.other")) + '</span></button>' +
         '<a class="cart-btn" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
           '<span class="count" data-cart-count>0</span></a>' +
@@ -145,10 +151,10 @@
     return '' +
       '<footer class="site-footer" id="contact"><div class="wrap foot">' +
         '<div class="foot-col wide"><a class="foot-logo" href="index.html"><img src="assets/goofy-logo-small.webp" alt="" width="64" height="64"><span class="foot-brand">' + e(S.loc(G, "name")) + '</span></a></div>' +
-        '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
-        '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
-        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a><a href="policies.html#terms">' + e(T("foot.terms")) + '</a></div>' +
-        '<div class="foot-col"><b>' + e(T("foot.contact")) + '</b>' +
+        '<div class="foot-col"><b>' + e(T("foot.shop")) + '</b><a href="shop.html?pet=dogs">' + e(T("nav.dogs")) + '</a><a href="shop.html?pet=cats">' + e(T("nav.cats")) + '</a><a href="brands.html">' + e(T("nav.brands")) + '</a><a class="foot-book" href="book.html">' + e(T("nav.book")) + '</a><a class="foot-cart" href="cart.html">' + e(T("foot.cart")) + '</a></div>' +
+        '<div class="foot-col foot-visits"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
+        '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a><a class="foot-terms" href="policies.html#terms">' + e(T("foot.terms")) + '</a></div>' +
+        '<div class="foot-col foot-contact"><b>' + e(T("foot.contact")) + '</b>' +
           '<div class="foot-socials" role="group" aria-label="' + e(T("foot.contact")) + '">' + socials + '</div>' +
           '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span>' +
           '<span>' + e(T("foot.area")) + '</span></div>' +

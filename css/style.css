@@ -875,7 +875,7 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .btn
 .card-media .add:active { transform: scale(.94); }
 
 /* Footer: socials, payment methods, legal bar (20 Dec) */
-.foot-tag { display: none; }
+.foot-tag, .foot-book { display: none; }
 .foot-socials { display: flex; gap: 10px; margin: 2px 0 6px; }
 .foot-social { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #3C5E59; color: #D5E4E0; display: flex; align-items: center; justify-content: center; transition: background-color .15s, color .15s, border-color .15s; }
 .foot-social:hover { background: var(--butter); border-color: var(--butter); color: var(--ink-fixed); }
@@ -966,6 +966,17 @@ html[dir="rtl"] .book-bubble::after { transform: rotate(135deg); }
 .foot-social { transition: transform .15s, border-color .15s, background-color .15s; }
 .foot-col .foot-social:hover, .foot-social:hover, .foot-social:focus-visible { background: rgba(255,255,255,.08); border-color: #D5E4E0; color: #D5E4E0; transform: translateY(-2px); }
 .foot-social:active { transform: scale(.94); }
+/* Phones: Shop, Help and Contact side by side; Book a Visit sits under Brands, no cart link (it is in the bottom bar) */
+@media (max-width: 640px) {
+  .foot-visits, .foot-col .foot-cart { display: none; }
+  .foot-col .foot-book { display: block; }
+  .foot { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 12px; padding-top: 32px; padding-bottom: 24px; }
+  .foot-contact .foot-socials { flex-direction: column; gap: 9px; margin: 0; }
+  .foot-contact .foot-social { width: auto; height: auto; border: 0; border-radius: 0; justify-content: flex-start; gap: 7px; transform: none; background: none; }
+  .foot-contact .foot-social:is(:hover, :focus-visible) { background: none; transform: none; color: var(--butter); }
+  .foot-contact .foot-social svg { width: 18px; height: 18px; }
+  .foot-contact .foot-social::after { content: attr(aria-label); }
+}
 /* Phones: the dog and bubble get their own row under "Your cart", so they never cover the title (Abdallah, 20 Dec) */
 @media (max-width: 760px) {
   .cart-items:has(.cart-buddy) { margin-top: 88px; }
@@ -1133,8 +1144,6 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .wa-float, .cart-float { display: none; }
   .bottom-bar, .buy-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 70; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,48,45,.08); padding-bottom: env(safe-area-inset-bottom); }
   .bottom-bar { display: flex; }
-  /* iPhone: Safari can leave a gap under the bar (a refresh, its own bar moving) and the products showed through it. The bar's colour goes on below it */
-  :is(.bottom-bar, .buy-bar)::after { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 140px; background: var(--surface); pointer-events: none; }
   .bb-item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; border: 0; background: none; font: 600 .78rem/1.3 var(--body); color: var(--ink); cursor: pointer; }
   .bb-item[aria-current="page"] { color: var(--teal-t); }
   .bb-wa { color: var(--wa-t); }
@@ -1153,6 +1162,13 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .buy-price.ask { font-size: .95rem; }
   .buy-price small { font: 600 .75rem var(--body); color: var(--ink-2); }
   body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
+  /* iPhone: Safari leaves its own space under the bar, so the bar is 10px lower and sits close to the address bar */
+  @supports (-webkit-touch-callout: none) {
+    .bb-item { min-height: 50px; justify-content: flex-end; padding-bottom: 1px; }
+    .bb-item .count { top: 0; }
+    body { padding-bottom: calc(51px + env(safe-area-inset-bottom)); }
+    body:has(.buy-bar) { padding-bottom: calc(71px + env(safe-area-inset-bottom)); }
+  }
   body:has(.buy-bar) { padding-bottom: calc(71px + env(safe-area-inset-bottom)); }
   .toast { bottom: calc(84px + env(safe-area-inset-bottom)); width: max-content; max-width: 88vw; }
   /* Shop: products show on the first screen */
@@ -1359,6 +1375,7 @@ html[dir="rtl"] .offer-free .van { transform: scaleX(-1); }
 html[data-theme="dark"] .theme-btn .sun { display: block; }
 @media (min-width: 761px) { .hdr .theme-btn { margin-inline-end: -18px; } }
 @media (min-width: 961px) and (max-width: 1240px) { .search { flex-basis: 190px; } } /* keeps the header on one line */
+@media (min-width: 961px) and (max-width: 1180px) { .search { flex-basis: 145px; } }
 @media (max-width: 760px) { .hdr .theme-btn { width: 44px; height: 44px; margin-inline-start: auto; } }
 
 html[data-theme="dark"] {
@@ -1512,7 +1529,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1820) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1945) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1618,8 +1635,8 @@ html[lang="ar"] .short-top #title { font-size: 2.05rem; letter-spacing: 0; }
 @media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.25rem; line-height: 1.05; } }
 /* While the scripts finish the page (js/theme.js): nothing half-made is shown */
 html.wait body { visibility: hidden; }
-/* The bar comes in new when the page is shown, not just uncovered: Safari then sees it and paints its colour under its own bar too */
-html.wait :is(.bottom-bar, .buy-bar) { display: none; }
+/* iPhone: covers the products under the bottom bar for the first moment (js/theme.js) */
+.bar-cover { position: absolute; inset-inline: 0; z-index: 69; background: var(--surface); pointer-events: none; }
 /* Phones: the filter button melts into the title band: a faint see-through circle, no box inside the box; a small dot when a filter is on */
 .shop-head .filter-btn, .shop-head .filter-btn.on { border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; }
 .shop-head .filter-btn svg { width: 22px; height: 22px; }
@@ -1656,3 +1673,15 @@ html.wait :is(.bottom-bar, .buy-bar) { display: none; }
   .book-box .check input { width: 16px; height: 16px; }
 }
 @media (max-width: 760px) { html[lang="ar"] .book-box .check { font-size: clamp(.64rem, 3.15vw, .86rem); } }
+
+/* Language button: mint capsule with a round flag (Abdallah chose look 2, 2 Jan 2027). Flags are drawn in js/components.js */
+.hdr .lang-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; padding-block: 0; padding-inline: 5px 16px; border-radius: 999px; border-color: transparent; background: var(--mint); transition: border-color .2s; }
+.hdr .lang-btn:hover, html[data-theme="dark"] .hdr .lang-btn:hover { background: var(--mint); border-color: var(--teal-t); }
+.hdr .lang-btn:active { transform: scale(.97); }
+.lang-btn .flag { flex: none; display: block; width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); transition: transform .25s; }
+.hdr .lang-btn:hover .flag { transform: scale(1.06); }
+@media (max-width: 760px) { .hdr .lang-btn { gap: 7px; padding-inline: 5px 13px; } .lang-btn .flag { width: 32px; height: 32px; } }
+@media (max-width: 350px) { /* very small phones: keep the header on one row */
+  .hdr { column-gap: 5px; } .hdr .lang-btn { padding-inline: 4px 8px; gap: 5px; font-size: .84rem; } .lang-btn .flag { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .lang-btn .flag { transition: none; } }
