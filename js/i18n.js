@@ -77,7 +77,7 @@
     "news.2": ["25% off your first home visit, for the first 10 bookings only", "خصم 25% على أول زيارة منزلية لأول 10 حجوزات بس"],
     "news.2s": ["25% off your first home visit (first 10 only)", "خصم 25% على أول زيارة (لأول 10 بس)"],
     "news.3": ["We deliver to all Cairo, every day", "بنوصّل لكل القاهرة، كل يوم"],
-    "cart.buddy": ["Are you sure you don't need anything else?", "متأكد إنك مش محتاج حاجة تانية؟"],
+    "cart.buddy": ["Anything else?", "ناقصك حاجة تانية؟"],
     "foot.note": ["Product information is general and does not replace a vet visit.", "معلومات المنتجات عامة ولا تغني عن زيارة الطبيب البيطري."],
     "wa.aria": ["Chat with us on WhatsApp", "تواصل معنا على واتساب"],
     "wa.label": ["WhatsApp", "واتساب"],

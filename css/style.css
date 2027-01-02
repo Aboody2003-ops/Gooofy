@@ -977,10 +977,20 @@ html[dir="rtl"] .book-bubble::after { transform: rotate(135deg); }
   .foot-contact .foot-social svg { width: 18px; height: 18px; }
   .foot-contact .foot-social::after { content: attr(aria-label); }
 }
-/* Phones: the dog and bubble get their own row under "Your cart", so they never cover the title (Abdallah, 20 Dec) */
+/* Cart dog and bubble: small, on the same line as "Your cart", so the products start higher (Abdallah, 2 Jan 2027).
+   The bubble text must stay short (cart.buddy in js/i18n.js) to fit next to the title on small phones. */
+body[data-page="cart"] .cart-layout { padding-top: 12px; }
+.cart-buddy { gap: 12px; align-items: center; }
+.cart-buddy .buddy-dog, .cart-buddy .buddy-dog .art { width: 80px; }
+.cart-buddy .buddy-bubble { margin-bottom: 0; white-space: nowrap; max-width: none; }
 @media (max-width: 760px) {
-  .cart-items:has(.cart-buddy) { margin-top: 88px; }
-  .buddy-bubble { max-width: 210px; }
+  .cart-buddy { inset-inline-end: 0; gap: 10px; }
+  .cart-buddy .buddy-dog, .cart-buddy .buddy-dog .art { width: 60px; }
+  .cart-buddy .buddy-bubble { padding: 5px 10px; font-size: .82rem; }
+}
+@media (max-width: 350px) {
+  .cart-buddy .buddy-dog, .cart-buddy .buddy-dog .art { width: 46px; }
+  .cart-buddy .buddy-bubble { padding: 4px 7px; font-size: .7rem; }
 }
 /* Speech bubble pointer v2: a clean triangle whose lines meet the bubble border exactly (Abdallah, 20 Dec).
    ::before = dark outline triangle, ::after = white fill triangle, both start at the bubble edge. */
