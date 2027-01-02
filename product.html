@@ -6,10 +6,10 @@
 <title>Product | Goofy Pet Shop</title>
 <meta name="description" content="Product details from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270102-2230">
-<script src="js/config.js?v=20270102-2230"></script>
-<script src="js/i18n.js?v=20270102-2230"></script>
-<script src="js/theme.js?v=20270102-2230"></script>
+<link rel="stylesheet" href="css/style.css?v=20270102-2300">
+<script src="js/config.js?v=20270102-2300"></script>
+<script src="js/i18n.js?v=20270102-2300"></script>
+<script src="js/theme.js?v=20270102-2300"></script>
 </head>
 <body data-page="product">
 <div id="site-header"></div>
@@ -23,13 +23,13 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270102-2230"></script>
-<script src="js/product-highlights.js?v=20270102-2230"></script>
-<script src="js/store.js?v=20270102-2230"></script>
-<script src="js/components.js?v=20270102-2230"></script>
-<script src="js/tips.js?v=20270102-2230"></script>
+<script src="js/products.js?v=20270102-2300"></script>
+<script src="js/product-highlights.js?v=20270102-2300"></script>
+<script src="js/store.js?v=20270102-2300"></script>
+<script src="js/components.js?v=20270102-2300"></script>
+<script src="js/tips.js?v=20270102-2300"></script>
 <script>
-(function () {
+I18N.part(function () {
   var S = window.Store, T = window.I18N.t;
   var id = new URLSearchParams(location.search).get("id");
   var p = id ? S.product(id) : null;
@@ -58,7 +58,7 @@
   var galleryImages = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
   // Products with scents: one photo per scent, then the photo of all scents together
   var scents = S.hasScents(p) ? p.scents : [];
-  var scent = S.scent(p, new URLSearchParams(location.search).get("scent"));
+  var scent = S.scent(p, I18N.state.scent || new URLSearchParams(location.search).get("scent")); // I18N.state: kept when the language changes
   if (scents.length) {
     galleryImages = galleryImages.concat(scents.map(function (s) { return s.image; }), p.groupImage || [])
       .filter(function (src, i, all) { return all.indexOf(src) === i; });
@@ -155,6 +155,7 @@
     // A scent that is out of stock shows its photo and a message, but is not chosen
     var out = S.scentOut(s), need = document.getElementById("scent-need");
     scent = out ? null : s;
+    I18N.state.scent = s.id;
     document.querySelectorAll("[data-scent]").forEach(function (item) {
       var active = !out && item.getAttribute("data-scent") === s.id;
       item.classList.toggle("active", active);
@@ -182,13 +183,14 @@
     var q = document.getElementById("qty");
     function setQty(n) {
       qty = Math.min(20, Math.max(1, n));
-      q.textContent = qty;
+      q.textContent = I18N.state.qty = qty;
       // Buy more, pay less: mark the matching choice and show the price for this quantity
       document.querySelectorAll("[data-multi]").forEach(function (b) {
         b.setAttribute("aria-pressed", +b.getAttribute("data-multi") === Math.min(3, qty) ? "true" : "false");
         document.querySelector(".buy-bar .buy-price").textContent = S.price(S.linePrice(p, qty));
       });
     }
+    if (I18N.state.qty) setQty(I18N.state.qty);
     document.getElementById("minus").addEventListener("click", function () { setQty(qty - 1); });
     document.getElementById("plus").addEventListener("click", function () { setQty(qty + 1); });
     document.querySelectorAll("[data-multi]").forEach(function (b) {
@@ -207,7 +209,7 @@
       else window.Components.toast(T("toast.added") + (scent ? ": " + S.loc(scent, "name") : ""));
     });
   }
-})();
+});
 </script>
 </body>
 </html>

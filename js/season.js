@@ -1,6 +1,6 @@
 /* New Year look on the home page: party hats on the hero pets and on the drawn dog and cat, and the offer sticker.
    On / off and the end date: newYear in js/config.js. The colours and the lights are at the end of css/style.css. */
-(function () {
+I18N.part(function () {
   if (!window.GOOFY.isNewYear) return;
 
   // One party hat. The middle of its base is at 0,0; it is 100 wide and about 130 tall.
@@ -74,4 +74,4 @@
       if (svg) svg.insertAdjacentHTML("beforeend", '<g stroke="none">' + hat.apply(null, p.slice(1)) + "</g>");
     });
   });
-})();
+});

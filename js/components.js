@@ -1,6 +1,6 @@
 /* Header, footer, WhatsApp button, cart counter, product cards.
    Every page has <div id="site-header"></div> and <div id="site-footer"></div>. */
-(function () {
+I18N.part(function () {
   var G = window.GOOFY, S = window.Store, T = window.I18N.t, C = window.GOOFY_CATEGORIES, ICONS = window.GOOFY_ICONS;
   var page = document.body.getAttribute("data-page") || "", tips = G.tips || {};
 
@@ -79,7 +79,7 @@
         '<button type="button" class="theme-btn" id="theme-btn">' +
           '<svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>' +
           '<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>' +
-        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + (window.I18N.isAr ? FLAG_UK : FLAG_EGYPT) + '<span>' + e(T("lang.other")) + '</span></button>' +
+        '<button type="button" class="lang-btn" id="lang-btn" lang="' + (window.I18N.isAr ? "en" : "ar") + '" aria-label="' + e(T("lang.aria")) + '">' + '<span class="lb-coin">' + (window.I18N.isAr ? FLAG_UK : FLAG_EGYPT) + '</span><span class="lb-word">' + e(T("lang.other")) + '</span></button>' +
         '<a class="cart-btn" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
           '<span class="count" data-cart-count>0</span></a>' +
@@ -229,7 +229,20 @@
     updateCount();
 
     var lb = document.getElementById("lang-btn");
-    if (lb) lb.addEventListener("click", function () { window.I18N.setLang(window.I18N.isAr ? "en" : "ar"); });
+    // A press slides the flag to the other side, where it becomes the other flag. Then the page changes language (js/i18n.js).
+    if (lb) lb.addEventListener("click", function () {
+      var ar = window.I18N.isAr, next = ar ? "en" : "ar";
+      if (lb.classList.contains("go")) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { window.I18N.setLang(next); return; }
+      var coin = lb.querySelector(".lb-coin"), a = lb.getBoundingClientRect(), b = coin.getBoundingClientRect();
+      lb.style.setProperty("--go", (ar ? -1 : 1) * Math.round(a.width - b.width - 2 * (ar ? a.right - b.right : b.left - a.left)) + "px");
+      lb.style.setProperty("--coin", b.width + 5 + "px");
+      coin.insertAdjacentHTML("beforeend", ar ? FLAG_EGYPT : FLAG_UK);
+      lb.insertAdjacentHTML("beforeend", '<span class="lb-word lb-next" aria-hidden="true">' + (ar ? "العربية" : "English") + "</span>");
+      void lb.offsetWidth;
+      lb.classList.add("go");
+      window.I18N.setLang(next, 200);
+    });
 
     // Moon / sun button (js/theme.js)
     var tb = document.getElementById("theme-btn");
@@ -406,7 +419,7 @@
   }
 
   // Chrome and Edge: fetch a page as soon as a finger or the mouse is on its link, so it opens faster. Other browsers ignore this.
-  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+  if (!document.querySelector('script[type="speculationrules"]') && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
     var ahead = document.createElement("script");
     ahead.type = "speculationrules";
     ahead.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
@@ -418,4 +431,4 @@
   } else {
     init();
   }
-})();
+});
