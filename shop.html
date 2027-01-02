@@ -187,6 +187,14 @@
   var filterBtn = document.getElementById("filter-btn"), filters = document.getElementById("filters");
   function openFilters(open) { filters.classList.toggle("open", open); filterBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
   filterBtn.addEventListener("click", function () { openFilters(!filters.classList.contains("open")); });
+  // Phones, short top: the filter button sits beside the title
+  var small = window.matchMedia("(max-width: 760px)");
+  function placeFilter() {
+    if (small.matches && document.querySelector(".short-top")) document.querySelector(".shop-head").appendChild(filterBtn);
+    else document.getElementById("toolbar").insertBefore(filterBtn, filters);
+  }
+  placeFilter();
+  if (small.addEventListener) small.addEventListener("change", placeFilter);
   document.getElementById("filters-done").addEventListener("click", function () { openFilters(false); });
 
   // Groups inside a category, for example Healthcare: Joint health, or Litter: Lavender (lists are in js/products.js)
