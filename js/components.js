@@ -387,11 +387,24 @@
     });
   }
 
+  // On the real site /shop.html is sent on to /shop, one more trip to the server on every press (slow on a phone).
+  // So a link loses its ".html" as soon as a finger, the mouse or the keyboard is on it. Opened from a folder or a test server, links stay as written.
+  if (/(^|\.)goofypetshop\.com$/.test(location.hostname)) {
+    var tidy = function (e) {
+      var a = e.target.closest ? e.target.closest("a[href]") : null, h = a && a.getAttribute("href");
+      if (h && /^[a-z]+\.html(?=[?#]|$)/.test(h)) a.setAttribute("href", h.replace(/^index\.html/, "./").replace(/^([a-z]+)\.html/, "$1"));
+    };
+    ["pointerover", "focusin", "click"].forEach(function (ev) { document.addEventListener(ev, tidy, true); });
+    document.addEventListener("submit", function (e) {
+      if (e.target.getAttribute("action") === "shop.html") e.target.setAttribute("action", "shop");
+    }, true);
+  }
+
   // Chrome and Edge: fetch a page as soon as a finger or the mouse is on its link, so it opens faster. Other browsers ignore this.
   if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
     var ahead = document.createElement("script");
     ahead.type = "speculationrules";
-    ahead.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: "a[href*='.html']" }, eagerness: "moderate" }] });
+    ahead.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
     document.head.appendChild(ahead);
   }
 

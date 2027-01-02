@@ -1,0 +1,10 @@
+# Cloudflare: how long a visitor's phone keeps each file before asking for it again.
+# css and js: their address changes on every update (?v=...), so they can be kept. Always raise ?v= in all pages.
+# Photos: kept for a week. A replaced photo needs a new file name, or a new ?v=.
+# Pages (.html) are not listed: the phone always asks for the newest one.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

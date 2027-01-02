@@ -35,3 +35,26 @@
   window.addEventListener("storage", function (e) { if (e.key === KEY) show(current()); });
   window.addEventListener("pageshow", function (e) { if (e.persisted) show(current()); });
 })();
+
+/* One clean opening. The menu, the words in the visitor's language and the products are put in by the scripts after the page
+   itself arrives. Without this, a refresh showed the page half-made for a moment: English words, no menu, another photo first.
+   So nothing is drawn until the page is complete, and the browser keeps showing the page before it:
+   "expect" does this in Chrome and Edge, the class "wait" (css/style.css) in the others. Whatever happens, it is shown after 2.5 seconds. */
+(function () {
+  var root = document.documentElement, hold = document.createElement("link"), done = false;
+  hold.rel = "expect"; hold.setAttribute("blocking", "render"); hold.href = "#page-end"; // no such place in the page: it waits for the whole page
+  document.head.appendChild(hold);
+  root.classList.add("wait");
+  function show() { if (!done) { done = true; hold.remove(); root.classList.remove("wait"); } }
+  setTimeout(show, 2500);
+
+  // The fonts of this language, asked for at once instead of after the page is laid out
+  var fonts = window.I18N && window.I18N.isAr ? ["700 16px Alexandria", "400 16px Cairo", "16px Pacifico"] : ["600 16px Fredoka", "400 16px Figtree", "16px Pacifico"];
+  var ready = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f, "a\u0623"); })) : Promise.resolve();
+
+  // window, not document: this comes after the menu (js/components.js) and the words (js/i18n.js) are in
+  window.addEventListener("DOMContentLoaded", function () {
+    ready.then(show, show);
+    setTimeout(show, 400); // slow connection: do not wait longer for the fonts
+  });
+})();

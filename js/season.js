@@ -44,14 +44,24 @@
       [1499, 237, 0.82, 5, "M0 0H3200V242H1562Q1554 236 1541 233Q1531 228 1520 228Q1508 231 1496 230Q1486 227 1475 228Q1460 228 1445 234Q1437 236 1430 242H0Z"]],
     "hc-delivery": ["#2F7D72", "#F7C25C", [403, 524, 1.15, -9], [1575, 294, 1, -9]]
   };
+  var big = window.matchMedia("(min-width: 1200px)"); // same width as the wide photos in index.html
   Object.keys(HEROES).forEach(function (name) {
     var pic = document.querySelector("#hc-row ." + name + " picture"), h = HEROES[name];
     if (!pic) return;
+    h.layer = function (wide) { return wide ? layer("ny-wide", "3200 860", h[3], WIDE, 0.8) : layer("ny-tall", "868 1363", h[2], TALL, 1.1); };
     function layer(cls, box, at, paper, size) {
       return '<svg class="ny-hero ' + cls + '" viewBox="0 0 ' + box + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + bits(paper, size) + hat(name + cls, h[0], h[1], at[0], at[1], at[2], at[3], at[4]) + "</svg>";
     }
-    pic.insertAdjacentHTML("beforeend", layer("ny-tall", "868 1363", h[2], TALL, 1.1) + layer("ny-wide", "3200 860", h[3], WIDE, 0.8));
+    pic.insertAdjacentHTML("beforeend", h.layer(big.matches));
   });
+  // Only the drawing for this screen is in the page (both, times the copies of the cards, made the home page slow to open).
+  // When the window passes from one size to the other, it is changed in every card.
+  function swap() {
+    Object.keys(HEROES).forEach(function (name) {
+      Array.prototype.forEach.call(document.querySelectorAll("#hc-row ." + name + " .ny-hero"), function (svg) { svg.outerHTML = HEROES[name].layer(big.matches); });
+    });
+  }
+  if (big.addEventListener) big.addEventListener("change", swap);
 
   // "New Year Offer" sticker on the visit card (only while the 25% offer is on). Its text: "ny.sticker" in js/i18n.js
   var visit = document.querySelector("#hc-row .hc-visit");

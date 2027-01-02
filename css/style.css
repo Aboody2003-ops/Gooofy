@@ -1433,7 +1433,7 @@ html[data-theme="dark"] .drawer.show .drawer-dim { opacity: .6; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .hero-cards { position: relative; overflow: hidden; }
 .hc-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.hc-card { position: relative; flex: none; overflow: hidden; color: var(--ink-fixed); }
+.hc-card { position: relative; flex: none; overflow: hidden; color: var(--ink-fixed); content-visibility: auto; /* cards out of sight are not drawn: their size is fixed below */ }
 .hc-card picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hc-link { position: absolute; inset: 0; z-index: 1; }
 .hc-link:focus-visible { outline: 3px solid var(--ink-fixed); outline-offset: -6px; }
@@ -1525,7 +1525,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0515) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1450) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1633,3 +1633,6 @@ html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
 .qn-item[data-qn="cats"]:is(.is-here, [aria-expanded="true"]) { color: var(--cat-t); }
 .qn-panel.dogs .qn-tile[aria-expanded="true"] { color: var(--dog-t); }
 .qn-panel.dogs .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--dog-t); }
+
+/* While the scripts finish the page (js/theme.js): nothing half-made is shown */
+html.wait body { visibility: hidden; }
