@@ -351,7 +351,6 @@
     /* ---- book a visit ---- */
     "book.crumb": ["Book a visit", "احجز زيارة"],
     "book.h": ["Book a visit", "احجز زيارة"],
-    "book.p": ["Our veterinarians come to your home. Tell us what your pet needs and we will confirm the day and time on WhatsApp.", "أطباؤنا البيطريون يأتون إلى منزلك. أخبرنا بما يحتاجه حيوانك الأليف وسنؤكد اليوم والموعد على واتساب."],
     "book.services": ["Services", "الخدمات"],
     "book.pet": ["Pet type", "نوع الحيوان"],
     "book.dog": ["Dog", "كلب"],
@@ -361,7 +360,7 @@
     "book.area": ["Your address", "عنوانك"],
     "book.note": ["Anything we should know? (optional)", "هل هناك شيء تود إخبارنا به؟ (اختياري)"],
     "book.btn": ["Request visit on WhatsApp", "اطلب الزيارة عبر واتساب"],
-    "book.fine": ["Your request opens in WhatsApp for you to review and send. It is not confirmed until we reply. For an emergency, contact an emergency vet clinic near you straight away.", "يفتح طلبك في واتساب لتراجعه وترسله. لا يتم تأكيده إلا بعد ردنا عليك. في الحالات الطارئة، تواصل فورًا مع أقرب عيادة بيطرية للطوارئ."],
+    "book.fine": ["Our veterinarians come to your home. Your request opens in WhatsApp for you to review and send, and the visit is booked once we reply to confirm the day and time. For an emergency, contact an emergency vet clinic near you straight away.", "أطباؤنا البيطريون يأتون إلى منزلك. يفتح طلبك في واتساب لتراجعه وترسله، ويتم تأكيد الزيارة بعد ردنا عليك باليوم والموعد. في الحالات الطارئة، تواصل فورًا مع أقرب عيادة بيطرية للطوارئ."],
     "msg.visit": ["Visit request - Goofy Pet Shop", "طلب زيارة - Goofy Pet Shop"],
     "msg.services": ["Services: ", "الخدمات: "],
     "msg.pet": ["Pet: ", "الحيوان: "],

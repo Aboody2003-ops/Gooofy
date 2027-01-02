@@ -1655,3 +1655,4 @@ html.wait :is(.bottom-bar, .buy-bar) { display: none; }
   .book-box .check { padding-inline-start: 8px; gap: 5px; font-size: clamp(.69rem, 3.4vw, .9rem); }
   .book-box .check input { width: 16px; height: 16px; }
 }
+@media (max-width: 760px) { html[lang="ar"] .book-box .check { font-size: clamp(.64rem, 3.15vw, .86rem); } }
