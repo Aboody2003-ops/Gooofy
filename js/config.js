@@ -41,6 +41,7 @@ window.GOOFY = {
   homeShampoo: ["future-bublo-shampoo-scents-1", "cova-shampoo", "virbac-allermyl", "doodzy-marbella-dry-shampoo", "cova-foam-lavender", "vetalix-shampoo", "virbac-sebolytic", "omniguard-shampoo", "doodzy-foam-anti-ticks-fleas"],
   homeVitamins: ["primigo-az-canine", "primigo-az-feline", "vetexpert-vetaminex", "caninua-multivitamin-liquid", "forvet-vetoplex", "primigo-boost-feline", "primigo-boost-canine", "pti-immunomax-cat", "calciron-p", "livisto-promovit-pet", "calciron-t", "calfos-pet", "vetplus-complivit"],
   homeDaily: ["forvet-mento-fresh", "virbac-epiotic", "omniguard-eye-wipes", "virbac-vet-aquadent", "omniguard-ear-mite-drops", "vetexpert-caryodent", "vetexpert-eye-cleanser"],
+  homeYoung: ["legends-kitten-1kg", "royal-canin-mother-baby-400g", "virbac-dog-baby-large-medium", "bestpet-kitten-chicken", "doodzy-cat-junior-1kg", "virbac-cat-kitten-pre-neutered", "alpha-kittens-1kg"],
 
   // Brand logos on the home page, in this order (names as in js/products.js). "See all brands" opens the rest.
   homeBrands: ["Royal Canin", "Virbac", "Legends", "Wanpy", "Purina", "Bestpet", "Kiki Cat", "Alpha"],

@@ -241,6 +241,7 @@
     "home.shampoo": ["Shampoos", "شامبوهات"],
     "home.vitamins": ["Vitamins", "فيتامينات"],
     "home.daily": ["Teeth, ear and eye care", "العناية بالأسنان والأذن والعيون"],
+    "home.young": ["For kittens and puppies", "للقطط والكلاب الصغيرة"],
     "how.h": ["How ordering works", "كيف تطلب"],
     "how.1h": ["Fill your cart", "املأ سلتك"],
     "how.1p": ["Pick food, care and grooming products for your pet.", "اختر الطعام ومنتجات الرعاية والعناية لحيوانك الأليف."],
