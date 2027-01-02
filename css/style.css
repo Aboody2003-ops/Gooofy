@@ -966,6 +966,17 @@ html[dir="rtl"] .book-bubble::after { transform: rotate(135deg); }
 .foot-social { transition: transform .15s, border-color .15s, background-color .15s; }
 .foot-col .foot-social:hover, .foot-social:hover, .foot-social:focus-visible { background: rgba(255,255,255,.08); border-color: #D5E4E0; color: #D5E4E0; transform: translateY(-2px); }
 .foot-social:active { transform: scale(.94); }
+/* Phones: Shop, Help and Contact side by side; Book a Visit sits under Brands, no cart link (it is in the bottom bar) */
+@media (max-width: 640px) {
+  .foot-visits, .foot-col .foot-cart { display: none; }
+  .foot-col .foot-book { display: block; }
+  .foot { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 12px; padding-top: 32px; padding-bottom: 24px; }
+  .foot-contact .foot-socials { flex-direction: column; gap: 9px; margin: 0; }
+  .foot-contact .foot-social { width: auto; height: auto; border: 0; border-radius: 0; justify-content: flex-start; gap: 7px; transform: none; background: none; }
+  .foot-contact .foot-social:is(:hover, :focus-visible) { background: none; transform: none; color: var(--butter); }
+  .foot-contact .foot-social svg { width: 18px; height: 18px; }
+  .foot-contact .foot-social::after { content: attr(aria-label); }
+}
 /* Phones: the dog and bubble get their own row under "Your cart", so they never cover the title (Abdallah, 20 Dec) */
 @media (max-width: 760px) {
   .cart-items:has(.cart-buddy) { margin-top: 88px; }
@@ -1518,7 +1529,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1910) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1925) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
