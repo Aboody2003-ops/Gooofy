@@ -1357,6 +1357,7 @@ html[dir="rtl"] .offer-free .van { transform: scaleX(-1); }
 html[data-theme="dark"] .theme-btn .sun { display: block; }
 @media (min-width: 761px) { .hdr .theme-btn { margin-inline-end: -18px; } }
 @media (min-width: 961px) and (max-width: 1240px) { .search { flex-basis: 190px; } } /* keeps the header on one line */
+@media (min-width: 961px) and (max-width: 1180px) { .search { flex-basis: 145px; } }
 @media (max-width: 760px) { .hdr .theme-btn { width: 44px; height: 44px; margin-inline-start: auto; } }
 
 html[data-theme="dark"] {
@@ -1510,7 +1511,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1835) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1855) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1631,29 +1632,14 @@ html.wait body { visibility: hidden; }
   .short-top .toolbar select option { background: var(--surface); color: var(--ink); }
 }
 
-/* Language button with a flag: PROTOTYPE, three looks (html[data-lb]) */
-.hdr .lang-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; transition: background .2s, border-color .2s; }
-.lang-btn .flag { flex: none; display: block; width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(21,51,47,.22); transition: transform .25s; }
-html[data-theme="dark"] .lang-btn .flag { box-shadow: 0 0 0 1px rgba(255,255,255,.45); }
-.hdr .lang-btn:hover { background: var(--mint); }
-.hdr .lang-btn:hover .flag { transform: scale(1.1); }
+/* Language button: mint capsule with a round flag (Abdallah chose look 2, 2 Jan 2027). Flags are drawn in js/components.js */
+.hdr .lang-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; padding-block: 0; padding-inline: 5px 16px; border-radius: 999px; border-color: transparent; background: var(--mint); transition: border-color .2s; }
+.hdr .lang-btn:hover, html[data-theme="dark"] .hdr .lang-btn:hover { background: var(--mint); border-color: var(--teal-t); }
 .hdr .lang-btn:active { transform: scale(.97); }
-/* B: pill, the flag is a big coin at the start */
-html[data-lb="b"] .hdr .lang-btn { border-radius: 999px; padding-block: 0; padding-inline: 5px 16px; gap: 9px; background: var(--mint); border-color: transparent; }
-html[data-lb="b"] .lang-btn .flag { width: 34px; height: 34px; box-shadow: 0 0 0 2px var(--surface); }
-html[data-lb="b"] .hdr .lang-btn:hover { border-color: var(--teal-t); }
-/* C: the flag fills the start side of the box */
-html[data-lb="c"] .hdr .lang-btn { padding-block: 0; padding-inline: 0 13px; gap: 11px; overflow: hidden; align-items: stretch; }
-html[data-lb="c"] .lang-btn .flag { width: 40px; height: auto; border-radius: 0; box-shadow: 0 0 0 1px var(--line); }
-html[data-lb="c"] .lang-btn span { align-self: center; }
-html[data-lb="c"] .hdr .lang-btn:hover .flag { transform: none; }
-@media (max-width: 760px) {
-  .lang-btn .flag { width: 22px; height: 22px; } .hdr .lang-btn { gap: 7px; }
-  html[data-lb="b"] .lang-btn .flag { width: 32px; height: 32px; } html[data-lb="b"] .hdr .lang-btn { padding-inline-end: 13px; }
-  html[data-lb="c"] .lang-btn .flag { width: 36px; }
-}
+.lang-btn .flag { flex: none; display: block; width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); transition: transform .25s; }
+.hdr .lang-btn:hover .flag { transform: scale(1.06); }
+@media (max-width: 760px) { .hdr .lang-btn { gap: 7px; padding-inline: 5px 13px; } .lang-btn .flag { width: 32px; height: 32px; } }
 @media (max-width: 350px) { /* very small phones: keep the header on one row */
-  .hdr { column-gap: 5px; } .hdr .lang-btn { padding: 0 6px; gap: 5px; font-size: .84rem; } .lang-btn .flag { width: 20px; height: 20px; }
-  html[data-lb="b"] .lang-btn .flag { width: 28px; height: 28px; } html[data-lb="b"] .hdr .lang-btn { padding-inline: 4px 8px; gap: 5px; }
-  html[data-lb="c"] .lang-btn .flag { width: 28px; } html[data-lb="c"] .hdr .lang-btn { padding-inline: 0 7px; gap: 7px; }
+  .hdr { column-gap: 5px; } .hdr .lang-btn { padding-inline: 4px 8px; gap: 5px; font-size: .84rem; } .lang-btn .flag { width: 28px; height: 28px; }
 }
+@media (prefers-reduced-motion: reduce) { .lang-btn .flag { transition: none; } }
