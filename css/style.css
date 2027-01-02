@@ -327,8 +327,6 @@ html[dir="rtl"] .brand-shop-logo { object-position: right center; }
 @media (max-width: 760px) { /* phones: one row, swipe sideways */
   .groups { flex-wrap: nowrap; gap: 8px; overflow: auto hidden; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); }
   .groups::-webkit-scrollbar { display: none; }
-  .groups.two { display: grid; grid: repeat(2, auto) / auto-flow max-content; }
-  .groups.two[hidden] { display: none; }
   .group-btn { flex: none; justify-content: center; font-size: .95rem; padding: 0 13px; }
 }
 .empty { background: var(--wash); border-radius: var(--r-panel); padding: 44px 24px; text-align: center; }
@@ -1467,7 +1465,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0245) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0250) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
