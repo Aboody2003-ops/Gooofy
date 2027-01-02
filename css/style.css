@@ -14,10 +14,6 @@
   --wash: #F1F7F6;
   --mint: #D8ECE8;
   --dog: #C68010;    /* the brown of the dog in the Goofy logo */
-  --dog-l: #E7CA9A;  /* title band, one colour per pet: light brown for dogs, light green for cats (lighter than their switch) */
-  --cat-l: #C6E4DC;
-  --dog-t: #6E4505;  /* the same, for text */
-  --cat-t: #245A53;
   --butter: #E3A840;
   --butter-l: #F9E7C6;
   --teal: #34786F;
@@ -339,7 +335,6 @@ html[dir="rtl"] .brand-shop-logo { object-position: right center; }
   .short-top .crumbs { display: none; }
   .short-top .shop-head { padding-top: 26px; }
   .short-top #title { font-size: 1.9rem; gap: 12px; }
-  .short-top .shop-pet-photo { width: 48px; height: 48px; }
   .short-top:not(.short-set) .shop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; box-shadow: inset 0 -1px var(--line); }
   .short-top:not(.short-set) .chips { box-shadow: none; }
   .short-top .toolbar { padding: 0; }
@@ -852,8 +847,6 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .btn
 /* ===== Other pages, same look (20 Dec) ===== */
 /* Shop: round pet photo beside "Everything for dogs/cats" */
 #title { display: flex; align-items: center; gap: 16px; }
-.shop-pet-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--line); flex: none; }
-@media (max-width: 640px) { .shop-pet-photo { width: 52px; height: 52px; } #title { gap: 12px; } }
 .chip[aria-current="true"] { border-bottom-color: var(--butter); }
 
 /* Book a Visit: mascots peek over the form, numbered steps, booking pink for chosen services */
@@ -1165,7 +1158,6 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   body[data-page="shop"] .crumbs { display: none; }
   .shop-head { flex-wrap: nowrap; gap: 10px; padding-top: 14px; }
   body[data-page="shop"] #title { font-size: 1.35rem; gap: 10px; }
-  body[data-page="shop"] .shop-pet-photo { width: 42px; height: 42px; }
   .brand-shop-logo { max-height: 48px; max-width: clamp(80px, calc(100vw - 262px), 46vw); }
   .tabs { flex: none; }
   .tabs:not(.tabs-brand) { display: none; }
@@ -1374,10 +1366,6 @@ html[data-theme="dark"] {
   --surface: #1B302D;
   --photo: #EFF4F2;
   --mint: #22463F;
-  --dog-l: #563A0C;
-  --cat-l: #1F4D45;
-  --dog-t: #EFC27A;
-  --cat-t: #96D8CC;
   --butter-l: #463817;
   --ink: #EAF3F1;
   --ink-2: #A9C1BC;
@@ -1522,7 +1510,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1745) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1755) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1601,34 +1589,36 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
 @media (max-width: 760px) {
   body[data-page="shop"] .short-top .stack { gap: 10px; }
   .short-top .shop-head { justify-content: space-between; padding-top: 10px; }
-  body[data-page="shop"] .short-top .shop-pet-photo { width: 38px; height: 38px; }
   .short-top .chip { padding-block: 7px; }
   .short-top .toolbar { display: contents; }
   .short-top .toolbar h2, .short-top .filter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .short-top .filter-btn { position: relative; flex: none; justify-content: center; width: 44px; padding: 0; }
 }
 
-/* Title band of the shop's category pages: a light colour per pet behind the title row */
-#main { --hb: var(--cat-l); --ht: var(--ink); }
-#main[data-band="dogs"] { --hb: var(--dog-l); }
+/* Title band of the shop's category pages: the colour of the offers strip at the very top, the same for dogs and cats */
+#main { --hb: var(--teal-logo); }
+html[data-theme="dark"] #main { --hb: #1F4F48; }
 /* the colour runs across the whole page, right under the header: a wide shadow cut to the row's height */
 .short-top .shop-head { margin-top: 0; padding: 8px 0; background: var(--hb); box-shadow: 0 0 0 100vmax var(--hb); clip-path: inset(0 -100vmax); }
-.short-top #title { color: var(--ht); }
-.short-top .shop-pet-photo { box-shadow: none; }
+.short-top #title { color: #fff; min-height: 48px; font-size: 2.3rem; font-weight: 700; letter-spacing: -.01em; }
+html[lang="en"] .short-top #title { font-family: var(--body); }
+html[lang="ar"] .short-top #title { font-size: 2.05rem; letter-spacing: 0; }
+.shop-head .pet-switch { box-shadow: 0 0 0 2px #fff; }
+.shop-head .tab { box-shadow: inset 0 0 0 2px #fff; }
 @media (max-width: 760px) {
   /* phones: the same space above the strip (to the menu) as below it (to the category names) */
   .short-top .shop-head { margin-block: 16px -4px; padding: 6px 0; }
+  body[data-page="shop"] .short-top #title { min-height: 44px; font-size: 1.65rem; line-height: 1.1; }
+  html[lang="ar"] body[data-page="shop"] .short-top #title { font-size: 1.5rem; line-height: 1.3; }
 }
-@media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.22rem; line-height: 1.05; } }
+@media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.35rem; line-height: 1.05; } }
 /* While the scripts finish the page (js/theme.js): nothing half-made is shown */
 html.wait body { visibility: hidden; }
 /* Phones: the filter button melts into the title band: a faint see-through circle, no box inside the box; a small dot when a filter is on */
-#main { --hbtn: #2F7D72; --hico: var(--cat-t); }
-#main[data-band="dogs"] { --hbtn: var(--dog); --hico: var(--dog-t); }
-.shop-head .filter-btn, .shop-head .filter-btn.on { border: 0; border-radius: 50%; background: color-mix(in srgb, var(--hbtn) 16%, transparent); color: var(--hico); }
+.shop-head .filter-btn, .shop-head .filter-btn.on { border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; }
 .shop-head .filter-btn svg { width: 22px; height: 22px; }
-.shop-head .filter-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
-.shop-head .filter-btn.on::after { content: ""; position: absolute; top: 6px; inset-inline-end: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--hbtn); }
+.shop-head .filter-btn:focus-visible { outline-color: #fff; outline-offset: 2px; }
+.shop-head .filter-btn.on::after { content: ""; position: absolute; top: 6px; inset-inline-end: 3px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
 /* Computers: brand and sort menus look and react like Brands in the top menu */
 @media (min-width: 761px) {
   .short-top .toolbar select { border-color: transparent; border-radius: 10px; font-weight: 600; cursor: pointer; transition: background-color .25s;
