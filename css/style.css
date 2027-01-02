@@ -13,9 +13,10 @@
   --paper: #FFFFFF;
   --wash: #F1F7F6;
   --mint: #D8ECE8;
-  --dog-l: #EAD1AA;  /* one colour per pet: light brown for dogs, light green for cats (lighter than their switch) */
+  --dog: #C68010;    /* the brown of the dog in the Goofy logo */
+  --dog-l: #E7CA9A;  /* one colour per pet: light brown for dogs, light green for cats (lighter than their switch) */
   --cat-l: #C6E4DC;
-  --dog-t: #7E4413;  /* the same, for text */
+  --dog-t: #6E4505;  /* the same, for text */
   --cat-t: #245A53;
   --butter: #E3A840;
   --butter-l: #F9E7C6;
@@ -249,7 +250,7 @@ html[lang="ar"] .hd-eyebrow { letter-spacing: 0; }
 .tabs { display: inline-flex; gap: 10px; flex: none; }
 .pet-switch, .tab { position: relative; display: block; height: 36px; border-radius: 99px; color: #fff; font: 700 .84rem var(--display); }
 .pet-switch { width: 134px; transition: background-color .32s; }
-.pet-switch[data-pet="dogs"], .tab[data-pet="dogs"] { background: #BA660C; }
+.pet-switch[data-pet="dogs"], .tab[data-pet="dogs"] { background: var(--dog); text-shadow: 0 1px 2px rgba(84,50,0,.5); }
 .pet-switch[data-pet="cats"], .tab[data-pet="cats"] { background: #2F7D72; }
 .ps-side { position: absolute; inset: 0; clip-path: inset(-12px 0 0 0 round 0 0 18px 18px); opacity: 0; transition: opacity .2s; }
 .ps-side img, .tab img { position: absolute; bottom: 0; width: 70px; height: 45px; max-width: none; }
@@ -261,7 +262,7 @@ html[lang="ar"] .hd-eyebrow { letter-spacing: 0; }
 .ps-side[data-side="cats"] b { inset-inline-end: 39px; }
 .pet-switch[data-pet="dogs"] [data-side="dogs"], .pet-switch[data-pet="cats"] [data-side="cats"] { opacity: 1; }
 .pet-switch[data-pet="dogs"] [data-side="dogs"] img, .pet-switch[data-pet="cats"] [data-side="cats"] img { transform: none; }
-.ps-knob { position: absolute; top: 3px; inset-inline-start: 3px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #BA660C; box-shadow: 0 2px 6px rgba(0,0,0,.28); transition: inset-inline-start .32s cubic-bezier(.3,.9,.4,1), color .32s; }
+.ps-knob { position: absolute; top: 3px; inset-inline-start: 3px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--dog); box-shadow: 0 2px 6px rgba(0,0,0,.28); transition: inset-inline-start .32s cubic-bezier(.3,.9,.4,1), color .32s; }
 .pet-switch[data-pet="cats"] .ps-knob { inset-inline-start: calc(100% - 33px); color: #2F7D72; }
 .tab { min-width: 112px; clip-path: inset(-12px 0 0 0 round 0 0 18px 18px); }
 .tab img { inset-inline-start: -6px; }
@@ -1131,7 +1132,7 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   /* Small round photos, all in one row */
   .qn-tile { flex: 1 1 0; min-width: 0; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font: 600 .72rem/1.25 var(--body); color: var(--ink); }
   .qn-tile span { width: 52px; height: 52px; max-width: 100%; border-radius: 50%; background: var(--butter-l); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .dogs .qn-tile span { background: #EAD1AA; }
+  .dogs .qn-tile span { background: #E7CA9A; }
   .cats .qn-tile span { background: #C6E4DC; }
   .qn-tile img { width: 100%; height: 100%; object-fit: contain; padding: 9px; mix-blend-mode: multiply; }
   /* Cut-out photos: only the product shows, with no background */
@@ -1377,9 +1378,9 @@ html[data-theme="dark"] {
   --surface: #1B302D;
   --photo: #EFF4F2;
   --mint: #22463F;
-  --dog-l: #54391A;
+  --dog-l: #563A0C;
   --cat-l: #1F4D45;
-  --dog-t: #F0C48C;
+  --dog-t: #EFC27A;
   --cat-t: #96D8CC;
   --butter-l: #463817;
   --ink: #EAF3F1;
@@ -1633,9 +1634,15 @@ html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
 .qn-item[data-qn="cats"]:is(.is-here, [aria-expanded="true"]) { color: var(--cat-t); }
 .qn-panel.dogs .qn-tile[aria-expanded="true"] { color: var(--dog-t); }
 .qn-panel.dogs .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--dog-t); }
-/* Phones: the filter button on the title band takes the pet's colour, like the Dogs / Cats switch; a yellow dot when a filter is on */
-#main { --hbtn: #2F7D72; }
-#main[data-band="dogs"] { --hbtn: #BA660C; }
-.shop-head .filter-btn, .shop-head .filter-btn.on { border-color: transparent; background: var(--hbtn); color: #fff; }
+/* Phones: the filter button melts into the title band: a faint see-through circle, no box inside the box; a small dot when a filter is on */
+#main { --hbtn: #2F7D72; --hico: var(--cat-t); }
+#main[data-band="dogs"] { --hbtn: var(--dog); --hico: var(--dog-t); }
+.shop-head .filter-btn, .shop-head .filter-btn.on { border: 0; border-radius: 50%; background: color-mix(in srgb, var(--hbtn) 16%, transparent); color: var(--hico); }
+.shop-head .filter-btn svg { width: 22px; height: 22px; }
 .shop-head .filter-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
-.shop-head .filter-btn.on::after { content: ""; position: absolute; top: -4px; inset-inline-end: -4px; width: 13px; height: 13px; border: 2px solid var(--hb); border-radius: 50%; background: var(--butter); }
+.shop-head .filter-btn.on::after { content: ""; position: absolute; top: 6px; inset-inline-end: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--hbtn); }
+/* Computers: brand and sort menus in the pet's colour */
+@media (min-width: 761px) {
+  .short-top .toolbar select { border-color: var(--hbtn); background-color: color-mix(in srgb, var(--hb) 45%, var(--surface)); font-weight: 600; }
+  .short-top .toolbar select option { background: var(--surface); color: var(--ink); }
+}
