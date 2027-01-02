@@ -1633,3 +1633,9 @@ html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
 .qn-item[data-qn="cats"]:is(.is-here, [aria-expanded="true"]) { color: var(--cat-t); }
 .qn-panel.dogs .qn-tile[aria-expanded="true"] { color: var(--dog-t); }
 .qn-panel.dogs .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--dog-t); }
+/* Phones: the filter button on the title band takes the pet's colour, like the Dogs / Cats switch; a yellow dot when a filter is on */
+#main { --hbtn: #2F7D72; }
+#main[data-band="dogs"] { --hbtn: #BA660C; }
+.shop-head .filter-btn, .shop-head .filter-btn.on { border-color: transparent; background: var(--hbtn); color: #fff; }
+.shop-head .filter-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+.shop-head .filter-btn.on::after { content: ""; position: absolute; top: -4px; inset-inline-end: -4px; width: 13px; height: 13px; border: 2px solid var(--hb); border-radius: 50%; background: var(--butter); }
