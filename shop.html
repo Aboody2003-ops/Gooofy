@@ -21,6 +21,7 @@
       <h1 id="title">Shop</h1>
       <div class="tabs" id="tabs"></div>
     </div>
+    <div class="shop-bar">
     <div class="chips-box"><div class="chips" id="cats"></div><div class="care-pop chips-pop" id="care-pop" hidden></div></div>
     <div class="toolbar" id="toolbar">
       <h2 id="list-title"></h2>
@@ -39,6 +40,7 @@
         </select>
         <button type="button" class="btn filters-done" id="filters-done" data-i18n="shop.filter.done">Show products</button>
       </div>
+    </div>
     </div>
     <div class="care-cards" id="care-cards" hidden></div>
     <div class="groups" id="groups" role="group" hidden></div>
@@ -116,6 +118,10 @@
   document.getElementById("tabs").innerHTML = ["dogs", "cats"].map(function (p) {
     return '<a class="tab" href="' + url({ pet: p, brand: brand }) + '"' + (pet === p ? ' aria-current="true"' : "") + '>' + S.petName(p) + '</a>';
   }).join("");
+
+  // Computers: a short top on the pages of a pet, so the products show without scrolling (css: .short-top)
+  document.getElementById("main").classList.toggle("short-top", !!(pet || set) && !q);
+  document.getElementById("main").classList.toggle("short-set", !!set);
 
   // Category pills (step 2)
   var catsEl = document.getElementById("cats");

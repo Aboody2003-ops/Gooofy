@@ -305,6 +305,21 @@ html[dir=rtl] .card-media .add { right: auto; left: 8px; }
 .shop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .brand-shop-logo { display: block; width: auto; max-width: min(82vw, 320px); max-height: 92px; object-fit: contain; object-position: left center; }
 html[dir="rtl"] .brand-shop-logo { object-position: right center; }
+.shop-bar { display: contents; }
+@media (min-width: 761px) { /* short top: small title, brand and sort on the line of the categories */
+  .short-top .stack { gap: 16px; }
+  .short-top .crumbs { display: none; }
+  .short-top .shop-head { padding-top: 26px; }
+  .short-top #title { font-size: 1.9rem; gap: 12px; }
+  .short-top .shop-pet-photo { width: 48px; height: 48px; }
+  .short-top:not(.short-set) .shop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; box-shadow: inset 0 -1px var(--line); }
+  .short-top:not(.short-set) .chips { box-shadow: none; }
+  .short-top .toolbar { padding: 0; }
+  .short-top:not(.short-set) .toolbar { padding-bottom: 6px; }
+  .short-top .toolbar select { height: 40px; }
+  .short-top .toolbar #s-q { display: none; }
+  .short-top:not(.short-set) .toolbar h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 6px; }
 .toolbar h2 { font-size: 1.35rem; }
 .toolbar select, .toolbar input { height: 44px; border: 1.5px solid var(--line-2); border-radius: var(--r-ctl); padding: 0 14px; font: 1rem var(--body); background: var(--surface); color: var(--ink); }
