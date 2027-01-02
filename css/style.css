@@ -324,6 +324,19 @@ html[dir="rtl"] .brand-shop-logo { object-position: right center; }
 .group-btn.has-pic[aria-pressed="true"], .group-btn.has-pic[aria-pressed="true"]:hover:not(:disabled) { background: var(--tint); border-color: var(--teal-t); box-shadow: inset 0 0 0 1.5px var(--teal-t); color: var(--ink-fixed); }
 .group-btn:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; }
 .group-btn:disabled { opacity: .45; cursor: default; }
+@media (min-width: 761px) { /* computers: a long list (Healthcare) fits in two full rows */
+  .groups.many { gap: 8px; }
+  .groups.many .group-btn, .groups.many .group-btn.has-pic { flex: 1 0 auto; justify-content: center; gap: 5px; padding-inline: 9px 5px; font-size: .88rem; }
+  .groups.many .group-btn:first-child { padding-inline: 12px; }
+  .groups.many .group-btn span { font-size: .76rem; }
+  .groups.many .group-btn img { width: 38px; }
+}
+@media (min-width: 761px) and (max-width: 1239px) { /* narrow computers: smaller again, without the counts */
+  .groups.many { gap: 6px; }
+  .groups.many .group-btn, .groups.many .group-btn.has-pic { gap: 3px; padding-inline: 7px 3px; font-size: .82rem; }
+  .groups.many .group-btn.has-pic span { display: none; }
+  .groups.many .group-btn img { width: 34px; }
+}
 @media (max-width: 760px) { /* phones: one row, swipe sideways */
   .groups { flex-wrap: nowrap; gap: 8px; overflow: auto hidden; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); }
   .groups::-webkit-scrollbar { display: none; }
@@ -1465,7 +1478,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0250) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0300) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
