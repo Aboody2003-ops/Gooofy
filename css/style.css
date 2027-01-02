@@ -243,26 +243,30 @@ html[lang="ar"] .hd-eyebrow { letter-spacing: 0; }
 .chip[aria-current="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--teal); }
 /* Dogs / Cats switch: the white circle slides, and the dog or cat comes up on the other side */
 .tabs { display: inline-flex; gap: 10px; flex: none; }
-.pet-switch, .tab { position: relative; display: block; height: 52px; border-radius: 99px; color: #fff; font: 700 1.1rem var(--display); }
-.pet-switch { width: 188px; transition: background-color .32s; }
+.pet-switch, .tab { position: relative; display: block; height: 44px; border-radius: 99px; color: #fff; font: 700 .95rem var(--display); }
+.pet-switch { width: 158px; transition: background-color .32s; }
 .pet-switch[data-pet="dogs"], .tab[data-pet="dogs"] { background: #BA660C; }
 .pet-switch[data-pet="cats"], .tab[data-pet="cats"] { background: #2F7D72; }
-.ps-side { position: absolute; inset: 0; clip-path: inset(-12px 0 0 0 round 0 0 26px 26px); opacity: 0; transition: opacity .2s; }
-.ps-side img, .tab img { position: absolute; bottom: 0; width: 100px; height: 64px; max-width: none; }
+.ps-side { position: absolute; inset: 0; clip-path: inset(-12px 0 0 0 round 0 0 22px 22px); opacity: 0; transition: opacity .2s; }
+.ps-side img, .tab img { position: absolute; bottom: 0; width: 84px; height: 54px; max-width: none; }
 .ps-side img { transform: translateY(100%); transition: transform .34s cubic-bezier(.3,1.3,.5,1); }
-.ps-side[data-side="dogs"] img { inset-inline-end: -8px; }
-.ps-side[data-side="cats"] img { inset-inline-start: -8px; }
+.ps-side[data-side="dogs"] img { inset-inline-end: -7px; }
+.ps-side[data-side="cats"] img { inset-inline-start: -7px; }
 .ps-side b, .tab b { position: absolute; top: 50%; transform: translateY(-50%); line-height: 1.2; font-weight: inherit; }
-.ps-side[data-side="dogs"] b { inset-inline-start: 56px; }
-.ps-side[data-side="cats"] b { inset-inline-end: 56px; }
+.ps-side[data-side="dogs"] b { inset-inline-start: 47px; }
+.ps-side[data-side="cats"] b { inset-inline-end: 47px; }
 .pet-switch[data-pet="dogs"] [data-side="dogs"], .pet-switch[data-pet="cats"] [data-side="cats"] { opacity: 1; }
 .pet-switch[data-pet="dogs"] [data-side="dogs"] img, .pet-switch[data-pet="cats"] [data-side="cats"] img { transform: none; }
-.ps-knob { position: absolute; top: 5px; inset-inline-start: 5px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #BA660C; box-shadow: 0 2px 6px rgba(0,0,0,.28); transition: inset-inline-start .32s cubic-bezier(.3,.9,.4,1), color .32s; }
-.pet-switch[data-pet="cats"] .ps-knob { inset-inline-start: calc(100% - 47px); color: #2F7D72; }
-.tab { min-width: 154px; clip-path: inset(-12px 0 0 0 round 0 0 26px 26px); }
-.tab img { inset-inline-start: -8px; }
-.tab b { inset-inline-end: 20px; }
-html[lang="ar"] :is(.ps-side, .tab) b { font-size: 1rem; }
+.ps-knob { position: absolute; top: 4px; inset-inline-start: 4px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #BA660C; box-shadow: 0 2px 6px rgba(0,0,0,.28); transition: inset-inline-start .32s cubic-bezier(.3,.9,.4,1), color .32s; }
+.pet-switch[data-pet="cats"] .ps-knob { inset-inline-start: calc(100% - 40px); color: #2F7D72; }
+.tab { min-width: 130px; clip-path: inset(-12px 0 0 0 round 0 0 22px 22px); }
+.tab img { inset-inline-start: -7px; }
+.tab b { inset-inline-end: 16px; }
+html[lang="ar"] :is(.ps-side, .tab) b { font-size: .88rem; }
+/* white text in every state (the general a:hover colour is teal) */
+a.pet-switch, a.pet-switch:is(:hover, :focus, :active), a.tab, a.tab:is(:hover, :focus, :active) { color: #fff; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.pet-switch:focus-visible { outline-color: var(--ink); }
+.tab:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .pet-switch:hover, .tab:hover { filter: brightness(1.06); }
 @media (prefers-reduced-motion: reduce) { .pet-switch, .ps-side, .ps-side img, .ps-knob { transition: none; } }
 .brand-search { position: relative; max-width: 460px; }
@@ -1514,7 +1518,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0415) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0430) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
