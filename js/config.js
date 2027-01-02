@@ -77,20 +77,12 @@ window.GOOFY = {
   hoursAr: "نعمل كل يوم",
 
   // Home-visit services shown on the Book a Visit page and the home page.
-  // Set price to a number when you decide it, e.g. price: 300.
-  // While price is null the site shows "Price on request".
+  // The site does not show visit prices anywhere for now; price is kept for later.
   services: [
-    { id: "checkup", name: "General check-up at home", nameAr: "كشف عام في المنزل", price: null },
+    { id: "checkup", name: "General check-up", nameAr: "كشف عام", price: null },
     { id: "vaccination", name: "Vaccination", nameAr: "التطعيم", price: null },
     { id: "deworming", name: "Deworming", nameAr: "جرعة الديدان", price: null },
     { id: "grooming", name: "Grooming", nameAr: "العناية والاستحمام", price: null }
-  ],
-
-  // Time choices on the Book a Visit form (kept inside your 2 PM to 10 PM hours).
-  visitSlots: [
-    { en: "2 PM to 5 PM", ar: "من 2 إلى 5 مساءً" },
-    { en: "5 PM to 8 PM", ar: "من 5 إلى 8 مساءً" },
-    { en: "8 PM to 10 PM", ar: "من 8 إلى 10 مساءً" }
   ],
 
   // Free delivery for shop orders above this total, in EGP. The home page slide, the cart, the WhatsApp

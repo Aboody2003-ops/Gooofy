@@ -17,7 +17,7 @@
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home">Home</a> &nbsp;/&nbsp; <b data-i18n="book.crumb">Book a visit</b></nav>
-    <div class="two-col">
+    <div class="two-col book-col">
       <div class="main-col">
         <div class="card-box has-peek book-box">
           <div class="peek" data-peek></div>
@@ -29,20 +29,15 @@
               <legend data-i18n="book.services">Services</legend>
               <div class="checks" id="svc-checks"></div>
             </fieldset>
-            <div class="row2">
-              <div class="field"><label for="b-species" data-i18n="book.pet">Pet</label>
-                <select id="b-species"><option data-i18n="book.dog">Dog</option><option data-i18n="book.cat">Cat</option><option data-i18n="book.other">Other</option></select></div>
-              <div class="field"><label for="b-pet" data-i18n="book.petname">Pet name</label><input id="b-pet" autocomplete="off"></div>
-            </div>
-            <div class="row2">
-              <div class="field"><label for="b-date" data-i18n="book.date">Preferred date</label><input id="b-date" type="date"></div>
-              <div class="field"><label for="b-time" data-i18n="book.time">Preferred time</label><select id="b-time"></select></div>
-            </div>
+            <fieldset class="field">
+              <legend data-i18n="book.pet">Pet type</legend>
+              <div class="checks pets" id="pet-checks"></div>
+            </fieldset>
             <div class="row2">
               <div class="field"><label for="b-name" data-i18n="f.name">Your name</label><input id="b-name" autocomplete="name"></div>
               <div class="field"><label for="b-phone" data-i18n="f.phone">Phone number</label><input id="b-phone" type="tel" autocomplete="tel"></div>
             </div>
-            <div class="field"><label for="b-area" data-i18n="book.area">Your address or area</label><input id="b-area" autocomplete="off"></div>
+            <div class="field"><label for="b-area" data-i18n="book.area">Your address</label><input id="b-area" autocomplete="off"></div>
             <div class="field"><label for="b-note" data-i18n="book.note">Anything we should know? (optional)</label><textarea id="b-note"></textarea></div>
             <div class="err" id="b-err" role="alert"></div>
             <button class="btn visit big" type="submit" data-i18n="book.btn">Request visit on WhatsApp</button>
@@ -50,21 +45,6 @@
           </form>
         </div>
       </div>
-      <aside class="side-col">
-        <div class="card-box">
-          <h2 style="font-size:1.4rem;margin-bottom:10px" data-i18n="book.how">How it works</h2>
-          <ol class="steps-list">
-            <li data-i18n="book.s1">Send your request.</li>
-            <li data-i18n="book.s2">We confirm a time on WhatsApp.</li>
-            <li data-i18n="book.s3">A vet visits your home.</li>
-            <li data-i18n="book.s4">We remind you when the next vaccine or deworming is due.</li>
-          </ol>
-        </div>
-        <div class="card-box">
-          <h2 style="font-size:1.4rem;margin-bottom:10px" data-i18n="book.services">Services</h2>
-          <ul id="svc-list" style="padding-inline-start:1.2em;margin:0"></ul>
-        </div>
-      </aside>
     </div>
   </div>
 </main>
@@ -81,18 +61,12 @@
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
 
   document.getElementById("svc-checks").innerHTML = G.services.map(function (s) {
-    return '<label class="check"><input type="checkbox" name="svc" value="' + S.esc(S.loc(s, "name")) + '"> ' + S.esc(S.loc(s, "name")) + '</label>';
+    return '<label class="check"><input type="checkbox" name="svc" value="' + S.esc(S.loc(s, "name")) + '"><span>' + S.esc(S.loc(s, "name")).replace(/\S+-\S+/g, "<span class=\"nowrap\">$&</span>") + '</span></label>';
   }).join("");
-  document.getElementById("svc-list").innerHTML = G.services.map(function (s) {
-    return "<li>" + S.esc(S.loc(s, "name")) + (s.price == null ? "" : " <span class=\"muted\">" + S.esc(T("book.svc.from", { p: S.price(s.price) })) + "</span>") + "</li>";
+  document.getElementById("pet-checks").innerHTML = ["dog", "cat", "other"].map(function (k) {
+    var n = S.esc(T("book." + k));
+    return '<label class="check"><input type="radio" name="pet" value="' + n + '"> ' + n + '</label>';
   }).join("");
-  document.getElementById("b-time").innerHTML = G.visitSlots.map(function (t) {
-    return "<option>" + S.esc(I18N.isAr ? t.ar : t.en) + "</option>";
-  }).join("");
-
-  var d = new Date();
-  var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  document.getElementById("b-date").min = iso;
 
   document.getElementById("book").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -102,11 +76,17 @@
     if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
     err.textContent = "";
 
-    var msg = T("msg.visit") + "\n\n" + (svcs.length ? T("msg.services") + svcs.join(I18N.isAr ? "، " : ", ") + "\n" : "") +
-      T("msg.pet") + v("b-species") + (v("b-pet") ? " (" + v("b-pet") + ")" : "") +
-      "\n" + T("msg.pref") + (v("b-date") || T("msg.anydate")) + (I18N.isAr ? "، " : ", ") + v("b-time") +
-      "\n" + (v("b-name") ? "\n" + T("msg.name") + v("b-name") : "") + (v("b-phone") ? "\n" + T("msg.phone") + v("b-phone") : "") +
-      (v("b-area") ? "\n" + T("msg.area") + v("b-area") : "") + (v("b-note") ? "\n" + T("msg.notes") + v("b-note") : "");
+    // Only what the client filled in goes into the message
+    var pet = document.querySelector('input[name="pet"]:checked');
+    var lines = [
+      ["msg.services", svcs.join(I18N.isAr ? "، " : ", ")],
+      ["msg.pet", pet ? pet.value : ""],
+      ["msg.name", v("b-name")],
+      ["msg.phone", v("b-phone")],
+      ["msg.addr", v("b-area")],
+      ["msg.notes", v("b-note")]
+    ].filter(function (l) { return l[1]; }).map(function (l) { return T(l[0]) + l[1]; });
+    var msg = T("msg.visit") + (lines.length ? "\n\n" + lines.join("\n") : "");
     window.open(S.waLink(msg), "_blank", "noopener");
   });
 })();
