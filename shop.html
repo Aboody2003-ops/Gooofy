@@ -115,9 +115,22 @@
   // Dogs / Cats tabs (step 1). On phones they show only on a brand's page: everywhere else
   // the row at the top of the site already has Dogs and Cats.
   document.getElementById("tabs").classList.toggle("tabs-brand", !!brand && !pet);
-  document.getElementById("tabs").innerHTML = ["dogs", "cats"].map(function (p) {
-    return '<a class="tab" href="' + url({ pet: p, brand: brand }) + '"' + (pet === p ? ' aria-current="true"' : "") + '>' + S.petName(p) + '</a>';
+  // A switch with the pet's photo: the coloured part slides to the chosen side, then the page opens
+  var tabsEl = document.getElementById("tabs");
+  tabsEl.dataset.pet = pet;
+  tabsEl.innerHTML = '<span class="ps-thumb"></span>' + ["dogs", "cats"].map(function (p) {
+    // Stay in the same category when the other pet has it too
+    var same = cat && C[p].some(function (c) { return c.slug === cat; }) ? cat : "";
+    return '<a class="tab" data-pet="' + p + '" href="' + url({ pet: p, cat: same, brand: brand }) + '"' + (pet === p ? ' aria-current="true"' : "") + '><img src="assets/pets/switch-' + (p === "dogs" ? "dog" : "cat") + '.webp" alt="" height="50"><span>' + S.petName(p) + '</span></a>';
   }).join("");
+  tabsEl.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.dataset.pet === tabsEl.dataset.pet || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    tabsEl.dataset.pet = a.dataset.pet;
+    setTimeout(function () { location.href = a.href; }, pet ? 300 : 0);
+  });
+  window.addEventListener("pageshow", function () { tabsEl.dataset.pet = pet; }); // back button
 
   // Computers: a short top on the pages of a pet, so the products show without scrolling (css: .short-top)
   document.getElementById("main").classList.toggle("short-top", !!(pet || set) && !q);

@@ -241,11 +241,18 @@ html[lang="ar"] .hd-eyebrow { letter-spacing: 0; }
 .chip { flex: none; padding: 12px 2px; font-weight: 600; border-bottom: 3px solid transparent; color: var(--ink-2); }
 .chip:hover { color: var(--ink); }
 .chip[aria-current="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--teal); }
-.tabs { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
-.tab { padding: 9px 26px; font: 700 1.05rem var(--display); }
-.tab + .tab { border-inline-start: 1.5px solid var(--ink); }
-.tab:hover { background: var(--wash); color: var(--ink); }
-.tab[aria-current="true"] { background: var(--ink-fill); color: #fff; }
+/* Dogs / Cats switch: a coloured part with the pet's photo slides to the chosen side */
+.tabs { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; padding: 3px; border-radius: 99px; background: var(--wash); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.ps-thumb { position: absolute; inset-block: 3px; inset-inline-start: 3px; width: calc(50% - 3px); border-radius: 99px; background: #BA660C; transition: inset-inline-start .28s cubic-bezier(.3,.9,.4,1), background-color .28s; }
+.tabs[data-pet="cats"] .ps-thumb { inset-inline-start: 50%; background: #2F7D72; }
+.tabs[data-pet=""] .ps-thumb { display: none; }
+.tab { position: relative; display: flex; align-items: center; justify-content: flex-end; min-width: 126px; height: 42px; padding-inline: 58px 20px; border-radius: 99px; font: 700 1.05rem var(--display); color: var(--ink-2); transition: color .2s; }
+.tab img { position: absolute; bottom: -3px; inset-inline-start: 8px; width: auto; height: 50px; clip-path: inset(-4px 0 3px 0 round 0 0 20px 20px); opacity: .55; filter: grayscale(.7); transform: scale(.86); transform-origin: 50% 100%; transition: transform .28s, opacity .28s, filter .28s; }
+.tab:hover { color: var(--ink); }
+.tab:hover img { opacity: .85; filter: none; }
+.tabs[data-pet="dogs"] .tab[data-pet="dogs"], .tabs[data-pet="cats"] .tab[data-pet="cats"] { color: #fff; }
+.tabs[data-pet="dogs"] .tab[data-pet="dogs"] img, .tabs[data-pet="cats"] .tab[data-pet="cats"] img, .tabs[data-pet=""] .tab img { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ps-thumb, .tab img { transition: none; } }
 .brand-search { position: relative; max-width: 460px; }
 .brand-search svg { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); color: var(--teal-t); pointer-events: none; }
 .brand-search input { width: 100%; height: 52px; border: 1.5px solid var(--line-2); border-radius: var(--r-ctl); padding: 0 16px; padding-inline-start: 46px; font: 1.05rem var(--body); color: var(--ink); background: var(--surface); }
@@ -1139,10 +1146,11 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .shop-head { flex-wrap: nowrap; gap: 10px; padding-top: 14px; }
   body[data-page="shop"] #title { font-size: 1.35rem; gap: 10px; }
   body[data-page="shop"] .shop-pet-photo { width: 42px; height: 42px; }
-  .brand-shop-logo { max-height: 48px; max-width: 46vw; }
+  .brand-shop-logo { max-height: 48px; max-width: clamp(80px, calc(100vw - 262px), 46vw); }
   .tabs { flex: none; }
   .tabs:not(.tabs-brand) { display: none; }
-  .tab { padding: 6px 14px; font-size: .95rem; }
+  .tab { min-width: 0; height: 38px; padding-inline: 46px 12px; font-size: .92rem; }
+  .tab img { inset-inline-start: 4px; height: 42px; }
   .toolbar { padding-top: 0; flex-wrap: nowrap; }
   .toolbar h2 { font-size: 1rem; }
   .lt-full { display: none; }
