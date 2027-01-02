@@ -470,7 +470,7 @@ window.GOOFY_CARDS = {
   "dry-food": { tile: { dogs: "alldog", cats: "allcat" }, name: "All dry food", nameAr: "كل الدراي فود" },
   "wet-food": { tile: "allwet", name: "All wet food", nameAr: "كل الويت فود" },
   "litter": { tile: "scent-allscent", name: "All litter", nameAr: "كل أنواع الرمل" },
-  "care": { page: true, tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية" }
+  "care": { tile: "allcare", name: "All Healthcare & Grooming", nameAr: "كل الصحة والعناية" }
 };
 
 /* Collections: the picture tiles on the home page and the "scratching" hero open one of these in the shop
