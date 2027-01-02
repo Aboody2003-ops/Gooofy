@@ -1529,7 +1529,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-2010) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-2025) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1689,17 +1689,18 @@ html.wait body { visibility: hidden; }
 /* "How ordering works" on phones: the three steps in one row, a drawing each, arrows between them */
 .how-art { display: none; }
 @media (max-width: 760px) {
-  .how-in { gap: 18px; padding-top: 28px; padding-bottom: 28px; }
+  .how-in { gap: 10px; padding-top: 16px; padding-bottom: 16px; }
+  .how-h { font-size: 1.25rem; }
   .how-h { text-align: center; }
   .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
-  .how-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-  .how-steps .how-art { display: block; width: 100%; max-width: 104px; height: auto; }
-  .how-steps li::before { position: absolute; top: -4px; inset-inline-start: max(-4px, calc(50% - 56px)); width: 28px; height: 28px; font-size: .95rem; border: 2.5px solid var(--ink-fill); box-sizing: border-box; }
-  .how-steps li:not(:last-child)::after { content: ""; position: absolute; top: 40px; inset-inline-start: calc(100% + 1px); width: 18px; height: 16px; background: var(--butter); -webkit-mask: var(--how-arrow) center / contain no-repeat; mask: var(--how-arrow) center / contain no-repeat; }
+  .how-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .how-steps .how-art { display: block; width: 100%; max-width: 72px; height: auto; }
+  .how-steps li::before { position: absolute; top: -3px; inset-inline-start: calc(50% - 42px); width: 24px; height: 24px; font-size: .8rem; border: 2px solid var(--ink-fill); box-sizing: border-box; }
+  .how-steps li:not(:last-child)::after { content: ""; position: absolute; top: 28px; inset-inline-start: calc(100% + 1px); width: 18px; height: 16px; background: var(--butter); -webkit-mask: var(--how-arrow) center / contain no-repeat; mask: var(--how-arrow) center / contain no-repeat; }
   .how-steps { --how-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h13M10 3l5 5-5 5'/%3E%3C/svg%3E"); }
   html[dir="rtl"] .how-steps li::after { transform: scaleX(-1); }
-  html[dir="rtl"] .how-steps li::before { inset-inline: auto max(-4px, calc(50% - 56px)); } /* the banknote is on the right side of the drawing */
-  html[lang="ar"] .how-steps b { font-size: .9rem; }
-  .how-steps b { font-size: .95rem; line-height: 1.25; }
+  html[dir="rtl"] .how-steps li::before { inset-inline: auto calc(50% - 42px); } /* the banknote is on the right side of the drawing */
+  html[lang="ar"] .how-steps b { font-size: .84rem; }
+  .how-steps b { font-size: .88rem; line-height: 1.2; }
   .how-steps li > span { display: none; }
 }
