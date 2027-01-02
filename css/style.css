@@ -1510,7 +1510,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1755) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1835) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1603,17 +1603,21 @@ html[data-theme="dark"] #main { --hb: #1F4F48; }
 .short-top #title { color: #fff; min-height: 48px; font-size: 2.3rem; font-weight: 700; letter-spacing: -.01em; }
 html[lang="en"] .short-top #title { font-family: var(--body); }
 html[lang="ar"] .short-top #title { font-size: 2.05rem; letter-spacing: 0; }
+.shop-pet-photo { display: none; }
 .shop-head .pet-switch { box-shadow: 0 0 0 2px #fff; }
 .shop-head .tab { box-shadow: inset 0 0 0 2px #fff; }
 @media (max-width: 760px) {
   /* phones: the same space above the strip (to the menu) as below it (to the category names) */
   .short-top .shop-head { margin-block: 16px -4px; padding: 6px 0; }
+  .short-top .shop-pet-photo { display: block; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 3px solid #fff; flex: none; }
   body[data-page="shop"] .short-top #title { min-height: 44px; font-size: 1.65rem; line-height: 1.1; }
   html[lang="ar"] body[data-page="shop"] .short-top #title { font-size: 1.5rem; line-height: 1.3; }
 }
-@media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.35rem; line-height: 1.05; } }
+@media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.25rem; line-height: 1.05; } }
 /* While the scripts finish the page (js/theme.js): nothing half-made is shown */
 html.wait body { visibility: hidden; }
+/* iPhone: covers the products under the bottom bar for the first moment (js/theme.js) */
+.bar-cover { position: absolute; inset-inline: 0; z-index: 69; background: var(--surface); pointer-events: none; }
 /* Phones: the filter button melts into the title band: a faint see-through circle, no box inside the box; a small dot when a filter is on */
 .shop-head .filter-btn, .shop-head .filter-btn.on { border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; }
 .shop-head .filter-btn svg { width: 22px; height: 22px; }
