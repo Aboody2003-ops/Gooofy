@@ -1686,9 +1686,23 @@ html.wait body { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .lang-btn .flag { transition: none; } }
 
-/* "How ordering works" on phones: the three steps in one row, a drawing each, arrows between them */
-.how-art { display: none; }
-@media (max-width: 760px) {
+/* "How ordering works": the three steps in one row, a drawing each, arrows between them.
+   Phones and small tablets: drawing above a short title. Computers: drawing beside the title and its sentence. */
+.how-steps { --how-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h13M10 3l5 5-5 5'/%3E%3C/svg%3E"); }
+@media (min-width: 901px) {
+  .how-in { display: block; padding-top: 30px; padding-bottom: 34px; }
+  .how-h { margin: 0 0 22px; text-align: center; }
+  .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(44px, 5.5vw, 84px); }
+  .how-steps li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(12px, 1.4vw, 20px); row-gap: 4px; align-content: center; }
+  .how-steps .how-art { grid-row: 1 / 3; grid-column: 1; align-self: center; width: clamp(80px, 8.2vw, 112px); height: auto; }
+  .how-steps b { grid-column: 2; grid-row: 1; align-self: end; }
+  .how-steps li > span { grid-column: 2; grid-row: 2; }
+  .how-steps li::before { position: absolute; top: calc(50% - clamp(40px, 4.1vw, 56px) - 4px); inset-inline-start: -6px; width: 34px; height: 34px; font-size: 1.05rem; border: 3px solid var(--ink-fill); box-sizing: border-box; }
+  .how-steps li:not(:last-child)::after { content: ""; position: absolute; top: calc(50% - 13px); inset-inline-start: calc(100% + clamp(44px, 5.5vw, 84px) / 2 - 18px); width: 30px; height: 26px; background: var(--butter); -webkit-mask: var(--how-arrow) center / contain no-repeat; mask: var(--how-arrow) center / contain no-repeat; }
+  html[dir="rtl"] .how-steps li::after { transform: scaleX(-1); }
+  html[dir="rtl"] .how-steps li::before { inset-inline: auto calc(100% - clamp(80px, 8.2vw, 112px) - 6px); } /* clear of the banknote */
+}
+@media (max-width: 900px) {
   .how-in { gap: 10px; padding-top: 16px; padding-bottom: 16px; }
   .how-h { font-size: 1.25rem; }
   .how-h { text-align: center; }
@@ -1697,7 +1711,6 @@ html.wait body { visibility: hidden; }
   .how-steps .how-art { display: block; width: 100%; max-width: 72px; height: auto; }
   .how-steps li::before { position: absolute; top: -3px; inset-inline-start: calc(50% - 42px); width: 24px; height: 24px; font-size: .8rem; border: 2px solid var(--ink-fill); box-sizing: border-box; }
   .how-steps li:not(:last-child)::after { content: ""; position: absolute; top: 28px; inset-inline-start: calc(100% + 1px); width: 18px; height: 16px; background: var(--butter); -webkit-mask: var(--how-arrow) center / contain no-repeat; mask: var(--how-arrow) center / contain no-repeat; }
-  .how-steps { --how-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h13M10 3l5 5-5 5'/%3E%3C/svg%3E"); }
   html[dir="rtl"] .how-steps li::after { transform: scaleX(-1); }
   html[dir="rtl"] .how-steps li::before { inset-inline: auto calc(50% - 42px); } /* the banknote is on the right side of the drawing */
   html[lang="ar"] .how-steps b { font-size: .84rem; }
