@@ -60,8 +60,8 @@
           '<span class="brand-text"><span class="brand-name">' + "Goofy" + '</span><span class="brand-sub">' + e(T("brand.sub")) + '</span></span></a>' +
         '<button class="menu-btn" aria-expanded="false" aria-controls="nav"><span>' + e(T("menu")) + '</span></button>' +
         '<nav id="nav" class="nav" aria-label="Main">' +
-          '<div class="has-sub"><a class="pill" href="shop.html?pet=dogs"' + cls("dogs") + '>' + e(T("nav.dogs")) + '</a><div class="sub">' + subLinks("dogs") + '</div></div>' +
-          '<div class="has-sub"><a class="pill" href="shop.html?pet=cats"' + cls("cats") + '>' + e(T("nav.cats")) + '</a><div class="sub">' + subLinks("cats") + '</div></div>' +
+          '<div class="has-sub" data-pet="dogs"><a class="pill" href="shop.html?pet=dogs"' + cls("dogs") + '>' + e(T("nav.dogs")) + '</a><div class="sub">' + subLinks("dogs") + '</div></div>' +
+          '<div class="has-sub" data-pet="cats"><a class="pill" href="shop.html?pet=cats"' + cls("cats") + '>' + e(T("nav.cats")) + '</a><div class="sub">' + subLinks("cats") + '</div></div>' +
           '<div class="has-brands"><a class="plain" href="brands.html"' + cls("brands") + '>' + e(T("nav.brands")) + '</a><div class="brand-pop"><div class="brand-pop-in">' + brandLinks() + '</div></div></div>' +
           '<a class="plain" href="book.html"' + cls("book") + '>' + e(T("nav.book")) + '</a>' +
           '<a class="plain" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + e(T("nav.contact")) + '</a>' +
@@ -366,6 +366,7 @@
     if (!home && page === "shop" && (pet === "dogs" || pet === "cats")) home = nav.querySelector('.pill[href="shop.html?pet=' + pet + '"]');
     function moveTo(el) {
       if (!el || window.innerWidth <= 960) { glide.classList.remove("on"); return; }
+      glide.dataset.pet = el.parentNode.dataset.pet || "";
       var n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
       glide.style.width = r.width + "px";
       glide.style.height = r.height + "px";

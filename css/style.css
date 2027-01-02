@@ -13,6 +13,10 @@
   --paper: #FFFFFF;
   --wash: #F1F7F6;
   --mint: #D8ECE8;
+  --dog-l: #EAD1AA;  /* one colour per pet: light brown for dogs, light green for cats (lighter than their switch) */
+  --cat-l: #C6E4DC;
+  --dog-t: #7E4413;  /* the same, for text */
+  --cat-t: #245A53;
   --butter: #E3A840;
   --butter-l: #F9E7C6;
   --teal: #34786F;
@@ -761,9 +765,11 @@ html[lang="ar"] .pet-panel h3 { line-height: 1.2; }
   .nav .pill:hover, .nav .plain:hover { background: transparent; }
   .nav [aria-current="page"] { box-shadow: none; border-radius: 8px; color: var(--teal-dt); }
   .nav-glide { position: absolute; left: 0; top: 0; height: 0; width: 0; z-index: 0; border-radius: 10px; background: var(--mint); opacity: 0; pointer-events: none;
-    transition: transform .32s cubic-bezier(.3,.8,.25,1), width .32s cubic-bezier(.3,.8,.25,1), opacity .2s; }
+    transition: transform .32s cubic-bezier(.3,.8,.25,1), width .32s cubic-bezier(.3,.8,.25,1), opacity .2s, background-color .25s; }
   .nav-glide::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--butter); }
   .nav-glide.on { opacity: 1; }
+  .nav-glide[data-pet="dogs"] { background: var(--dog-l); }
+  .nav-glide[data-pet="cats"] { background: var(--cat-l); }
 }
 @media (max-width: 960px) { .nav-glide { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-glide { transition: opacity .2s; } }
@@ -1125,7 +1131,8 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   /* Small round photos, all in one row */
   .qn-tile { flex: 1 1 0; min-width: 0; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font: 600 .72rem/1.25 var(--body); color: var(--ink); }
   .qn-tile span { width: 52px; height: 52px; max-width: 100%; border-radius: 50%; background: var(--butter-l); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .dogs .qn-tile span { background: var(--mint); }
+  .dogs .qn-tile span { background: #EAD1AA; }
+  .cats .qn-tile span { background: #C6E4DC; }
   .qn-tile img { width: 100%; height: 100%; object-fit: contain; padding: 9px; mix-blend-mode: multiply; }
   /* Cut-out photos: only the product shows, with no background */
   .qn-tile.qn-cut img { padding: 7px; mix-blend-mode: normal; }
@@ -1370,6 +1377,10 @@ html[data-theme="dark"] {
   --surface: #1B302D;
   --photo: #EFF4F2;
   --mint: #22463F;
+  --dog-l: #54391A;
+  --cat-l: #1F4D45;
+  --dog-t: #F0C48C;
+  --cat-t: #96D8CC;
   --butter-l: #463817;
   --ink: #EAF3F1;
   --ink-2: #A9C1BC;
@@ -1417,10 +1428,6 @@ html[data-theme="dark"] :is(.variant-option.is-out svg, .scent-need) { color: #F
 html[data-theme="dark"] .card:hover { border-color: var(--teal-logo); box-shadow: 0 12px 28px rgba(0,0,0,.4); }
 html[data-theme="dark"] .drawer-dim { background: #000; }
 html[data-theme="dark"] .drawer.show .drawer-dim { opacity: .6; }
-@media (max-width: 760px) {
-  html[data-theme="dark"] .qn-tile span { background: #F9E7C6; }
-  html[data-theme="dark"] .dogs .qn-tile span { background: #D8ECE8; }
-}
 
 /* ---------- Home: photo cards, picture tiles and small brand logos (Jan 2027) ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -1606,10 +1613,8 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
 }
 
 /* Title band of the shop's category pages: a light colour per pet behind the title row */
-#main { --hb: #DDEFEB; --ht: var(--ink); }
-#main[data-band="dogs"] { --hb: #FCE8CF; }
-html[data-theme="dark"] #main { --hb: #1D423C; }
-html[data-theme="dark"] #main[data-band="dogs"] { --hb: #4A3114; }
+#main { --hb: var(--cat-l); --ht: var(--ink); }
+#main[data-band="dogs"] { --hb: var(--dog-l); }
 .short-top .shop-head { margin-top: 18px; padding: 4px 16px 4px 10px; border-radius: 18px; background: var(--hb); }
 html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
 .short-top #title { color: var(--ht); }
@@ -1619,3 +1624,12 @@ html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
 }
 .short-top #title:not(:has(.shop-pet-photo)) { padding-inline-start: 8px; }
 @media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.22rem; line-height: 1.05; } }
+/* Dogs brown, cats green in the menus too */
+.has-sub[data-pet="dogs"] { --pl: var(--dog-l); --pt: var(--dog-t); }
+.has-sub[data-pet="cats"] { --pl: var(--cat-l); --pt: var(--cat-t); }
+.has-sub[data-pet] > .pill:is(:hover, [aria-current="page"]) { color: var(--pt); }
+.has-sub[data-pet] .sub > a:hover, .has-sub[data-pet] .sub-care:hover > a { background: var(--pl); color: var(--pt); }
+.qn-item[data-qn="dogs"]:is(.is-here, [aria-expanded="true"]) { color: var(--dog-t); }
+.qn-item[data-qn="cats"]:is(.is-here, [aria-expanded="true"]) { color: var(--cat-t); }
+.qn-panel.dogs .qn-tile[aria-expanded="true"] { color: var(--dog-t); }
+.qn-panel.dogs .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--dog-t); }
