@@ -1529,7 +1529,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-2025) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-2040) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1703,4 +1703,21 @@ html.wait body { visibility: hidden; }
   html[lang="ar"] .how-steps b { font-size: .84rem; }
   .how-steps b { font-size: .88rem; line-height: 1.2; }
   .how-steps li > span { display: none; }
+}
+
+.band-card { color: #fff; text-decoration: none; }
+.band-card:hover b { text-decoration: underline; text-underline-offset: 4px; }
+/* "A vet visit at home" on phones: shorter, the services two per row */
+@media (max-width: 760px) {
+  .band.has-peek { padding: 20px 20px 22px; gap: 16px; border-radius: 24px; }
+  .has-peek .band-text { gap: 10px; }
+  .has-peek .band-text h2 { font-size: clamp(1.3rem, 6.4vw, 1.65rem); }
+  .has-peek .band-text p { font-size: .98rem; line-height: 1.5; }
+  .has-peek .band-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 0; }
+  .has-peek .band-card { justify-content: center; align-items: center; min-height: 44px; padding: 6px 4px; box-sizing: border-box; text-align: center; white-space: nowrap; border: 1px solid rgba(255,255,255,.4); border-radius: 12px; background: rgba(255,255,255,.1); }
+  .has-peek .band-card b { font-size: min(1rem, 4.2vw); line-height: 1.25; }
+  .band-card:hover b { text-decoration: none; }
+  .has-peek .band-card:active { background: rgba(255,255,255,.25); }
+  html[lang="ar"] .has-peek .band-text h2 { font-size: clamp(1.1rem, 5.6vw, 1.45rem); }
+  html[lang="ar"] .has-peek .band-card b { font-size: min(.95rem, 3.8vw); }
 }
