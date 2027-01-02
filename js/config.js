@@ -35,6 +35,13 @@ window.GOOFY = {
   // Out-of-stock products stay hidden. Therapeutic diets are left out on purpose: a vet recommends those.
   homeFood: ["virbac-dog-adult-small-toy-1-5kg", "royal-canin-sterilised-37-2kg", "bestpet-adult-chicken-400g", "alpha-kittens-1kg", "virbac-dog-adult-large-medium", "purina-felix-chicken-jelly", "legends-kitten-1kg", "virbac-cat-adult-sterilised-1-5kg", "wanpy-creamy-tuna-shrimp-14g", "virbac-dog-baby-large-medium", "royal-canin-mother-baby-400g", "purina-friskies-chicken", "doodzy-cat-junior-1kg", "bestpet-kitten-chicken", "virbac-dog-adult-small-toy", "royal-canin-persian-pouch-85g"],
 
+  // More home page strips (Abdallah, 2 Jan 2027): product ids in the order shown. Out-of-stock products stay hidden,
+  // and an empty strip hides itself. Medicines a vet should recommend (ear drops for infection, antibacterial shampoo) are left out on purpose.
+  homeLitter: ["kiki-cat-lavender-5l", "mi-gato-jasmine-5l", "candy-cat-lemon-5l", "kiki-cat-baby-powder-5l", "mi-gato-lavender-5l", "kiki-cat-cleany-5l", "mi-gato-baby-powder-5l"],
+  homeShampoo: ["future-bublo-shampoo-scents-1", "cova-shampoo", "virbac-allermyl", "doodzy-marbella-dry-shampoo", "cova-foam-lavender", "vetalix-shampoo", "virbac-sebolytic", "omniguard-shampoo", "doodzy-foam-anti-ticks-fleas"],
+  homeVitamins: ["primigo-az-canine", "primigo-az-feline", "vetexpert-vetaminex", "caninua-multivitamin-liquid", "forvet-vetoplex", "primigo-boost-feline", "primigo-boost-canine", "pti-immunomax-cat", "calciron-p", "livisto-promovit-pet", "calciron-t", "calfos-pet", "vetplus-complivit"],
+  homeDaily: ["forvet-mento-fresh", "virbac-epiotic", "omniguard-eye-wipes", "virbac-vet-aquadent", "omniguard-ear-mite-drops", "vetexpert-caryodent", "vetexpert-eye-cleanser"],
+
   // Brand logos on the home page, in this order (names as in js/products.js). "See all brands" opens the rest.
   homeBrands: ["Royal Canin", "Virbac", "Legends", "Wanpy", "Purina", "Bestpet", "Kiki Cat", "Alpha"],
 
