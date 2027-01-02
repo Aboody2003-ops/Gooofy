@@ -1639,12 +1639,19 @@ html.wait :is(.bottom-bar, .buy-bar) { display: none; }
 .book-box .check { min-width: 0; min-height: 48px; padding: 8px 14px; gap: 8px; font-size: .95rem; line-height: 1.2; }
 .book-box .check input { flex: none; width: 18px; height: 18px; margin: 0; }
 .book-box .field legend { padding: 0; margin-bottom: 8px; }
-.book-box .check .nowrap { white-space: nowrap; }
+.book-box .check span { white-space: nowrap; }
+#b-other { margin-top: 4px; }
+#b-other[hidden] { display: none; }
 .book-box .err:empty { display: none; }
 @media (max-width: 760px) {
   .book-box { padding: 20px 16px; }
   .book-box .checks { grid-template-columns: 1fr 1fr; gap: 8px; }
   .book-box .checks.pets { gap: 8px; }
-  .book-box .check { padding-block: 8px; padding-inline: 10px 4px; gap: 7px; font-size: .88rem; }
+  .book-box .check { padding: 8px 4px; padding-inline-start: 10px; gap: 6px; font-size: clamp(.74rem, 3.45vw, .9rem); }
   .book-col { padding-bottom: 36px; }
+}
+@media (max-width: 380px) {
+  .book-box { padding-inline: 12px; }
+  .book-box .check { padding-inline-start: 8px; gap: 5px; font-size: clamp(.69rem, 3.4vw, .9rem); }
+  .book-box .check input { width: 16px; height: 16px; }
 }

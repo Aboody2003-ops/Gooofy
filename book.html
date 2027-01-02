@@ -32,6 +32,7 @@
             <fieldset class="field">
               <legend data-i18n="book.pet">Pet type</legend>
               <div class="checks pets" id="pet-checks"></div>
+              <input id="b-other" autocomplete="off" hidden>
             </fieldset>
             <div class="row2">
               <div class="field"><label for="b-name" data-i18n="f.name">Your name</label><input id="b-name" autocomplete="name"></div>
@@ -61,12 +62,24 @@
   var S = window.Store, G = window.GOOFY, T = window.I18N.t;
 
   document.getElementById("svc-checks").innerHTML = G.services.map(function (s) {
-    return '<label class="check"><input type="checkbox" name="svc" value="' + S.esc(S.loc(s, "name")) + '"><span>' + S.esc(S.loc(s, "name")).replace(/\S+-\S+/g, "<span class=\"nowrap\">$&</span>") + '</span></label>';
+    return '<label class="check"><input type="checkbox" name="svc" value="' + S.esc(S.loc(s, "name")) + '"><span>' + S.esc(S.loc(s, "name")) + '</span></label>';
   }).join("");
   document.getElementById("pet-checks").innerHTML = ["dog", "cat", "other"].map(function (k) {
     var n = S.esc(T("book." + k));
-    return '<label class="check"><input type="radio" name="pet" value="' + n + '"> ' + n + '</label>';
+    return '<label class="check"><input type="radio" name="pet" data-kind="' + k + '" value="' + n + '"><span>' + n + '</span></label>';
   }).join("");
+
+  // "Other" opens a box to type the kind of pet
+  var other = document.getElementById("b-other");
+  other.placeholder = T("book.otherph");
+  other.setAttribute("aria-label", T("book.otherph"));
+  function showOther(focus) {
+    var c = document.querySelector('input[name="pet"]:checked');
+    other.hidden = !(c && c.getAttribute("data-kind") === "other");
+    if (focus && !other.hidden) other.focus();
+  }
+  document.getElementById("pet-checks").addEventListener("change", function () { showOther(true); });
+  window.addEventListener("pageshow", function () { showOther(false); });
 
   document.getElementById("book").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -80,7 +93,7 @@
     var pet = document.querySelector('input[name="pet"]:checked');
     var lines = [
       ["msg.services", svcs.join(I18N.isAr ? "، " : ", ")],
-      ["msg.pet", pet ? pet.value : ""],
+      ["msg.pet", (!other.hidden && v("b-other")) || (pet ? pet.value : "")],
       ["msg.name", v("b-name")],
       ["msg.phone", v("b-phone")],
       ["msg.addr", v("b-area")],

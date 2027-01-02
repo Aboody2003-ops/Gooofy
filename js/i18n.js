@@ -357,6 +357,7 @@
     "book.dog": ["Dog", "كلب"],
     "book.cat": ["Cat", "قطة"],
     "book.other": ["Other", "آخر"],
+    "book.otherph": ["Type your pet, e.g. rabbit or bird", "اكتب نوع حيوانك، مثل أرنب أو طائر"],
     "book.area": ["Your address", "عنوانك"],
     "book.note": ["Anything we should know? (optional)", "هل هناك شيء تود إخبارنا به؟ (اختياري)"],
     "book.btn": ["Request visit on WhatsApp", "اطلب الزيارة عبر واتساب"],
