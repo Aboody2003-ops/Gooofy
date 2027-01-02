@@ -6,10 +6,10 @@
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
 <meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270102-0310">
-<script src="js/config.js?v=20270102-0310"></script>
-<script src="js/i18n.js?v=20270102-0310"></script>
-<script src="js/theme.js?v=20270102-0310"></script>
+<link rel="stylesheet" href="css/style.css?v=20270102-0320">
+<script src="js/config.js?v=20270102-0320"></script>
+<script src="js/i18n.js?v=20270102-0320"></script>
+<script src="js/theme.js?v=20270102-0320"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -49,10 +49,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270102-0310"></script>
-<script src="js/store.js?v=20270102-0310"></script>
-<script src="js/components.js?v=20270102-0310"></script>
-<script src="js/tips.js?v=20270102-0310"></script>
+<script src="js/products.js?v=20270102-0320"></script>
+<script src="js/store.js?v=20270102-0320"></script>
+<script src="js/components.js?v=20270102-0320"></script>
+<script src="js/tips.js?v=20270102-0320"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -213,7 +213,7 @@
       var on = g === group;
       var tile = g && g.tint && (typeof g.tile === "object" ? g.tile[pet] : g.tile);
       return '<button type="button" class="group-btn' + (tile ? ' has-pic" style="--tint:' + g.tint : "") + '" data-group="' + (g ? g.slug : "") + '" aria-pressed="' + on + '"' + (!n && !on && g ? " disabled" : "") + '>' +
-        S.esc(g && g.slug !== "all" ? S.loc(g, g.short ? "short" : "name") : T("shop.group.all")) + ' <span>' + n + '</span>' + (tile ? '<img src="assets/home/chip-' + tile + '.webp" alt="" width="48" height="38">' : "") + '</button>';
+        S.esc(g && g.slug !== "all" ? S.loc(g, g.short ? "short" : "name") : T("shop.group.all")) + ' <span>' + n + '</span>' + (tile ? '<img src="assets/home/chip-' + tile + '.webp?v=2" alt="" width="39" height="35">' : "") + '</button>';
     }).join("");
   }
 

@@ -55,7 +55,7 @@ window.GOOFY_CATEGORIES = {
      Dry food by type, wet food by pack, litter by scent, Healthcare by what it is for.
      tile = the picture on the card: assets/home/card-NAME.webp. It can be different for dogs and cats.
      tint = the colour of its filter button; the small picture on the button is assets/home/chip-NAME.webp
-     (transparent, 132 px tall). Without tint the button stays plain. short = a shorter name for the button.
+     (transparent, 148 x 132 px). Without tint the button stays plain. short = a shorter name for the button.
    "items" is the list of product ids in each group. A product can be in more than one
    group (example: a flea shampoo is in "Flea & tick" and in "Medicated shampoo").
    When you add a new product, add its id here too. If you forget, it still shows

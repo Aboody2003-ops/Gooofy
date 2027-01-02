@@ -14,7 +14,7 @@
     return S.cardsFor(pet, slug).map(function (g) {
       var tile = typeof g.tile === "object" ? g.tile[pet] : g.tile;
       var group = g.slug === "all" && !window.GOOFY_CARDS[slug].page ? "" : "&amp;group=" + g.slug;
-      return '<a class="ht" href="shop.html?pet=' + pet + "&amp;cat=" + slug + group + '"><img src="assets/home/card-' + tile + '.webp" alt="" width="534" height="960" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
+      return '<a class="ht" href="shop.html?pet=' + pet + "&amp;cat=" + slug + group + '"><img src="assets/home/card-' + tile + '.webp?v=2" alt="" width="534" height="960" loading="lazy"><b>' + S.esc(S.loc(g, "name")) + "</b></a>";
     }).join("");
   }
 
