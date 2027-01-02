@@ -14,7 +14,7 @@
   --wash: #F1F7F6;
   --mint: #D8ECE8;
   --dog: #C68010;    /* the brown of the dog in the Goofy logo */
-  --dog-l: #E7CA9A;  /* one colour per pet: light brown for dogs, light green for cats (lighter than their switch) */
+  --dog-l: #E7CA9A;  /* title band, one colour per pet: light brown for dogs, light green for cats (lighter than their switch) */
   --cat-l: #C6E4DC;
   --dog-t: #6E4505;  /* the same, for text */
   --cat-t: #245A53;
@@ -769,8 +769,6 @@ html[lang="ar"] .pet-panel h3 { line-height: 1.2; }
     transition: transform .32s cubic-bezier(.3,.8,.25,1), width .32s cubic-bezier(.3,.8,.25,1), opacity .2s, background-color .25s; }
   .nav-glide::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--butter); }
   .nav-glide.on { opacity: 1; }
-  .nav-glide[data-pet="dogs"] { background: var(--dog-l); }
-  .nav-glide[data-pet="cats"] { background: var(--cat-l); }
 }
 @media (max-width: 960px) { .nav-glide { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-glide { transition: opacity .2s; } }
@@ -1131,9 +1129,7 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   body:has([data-qn][aria-expanded="true"])::after { content: ""; position: fixed; inset: 0; z-index: 45; background: rgba(16,48,45,.42); }
   /* Small round photos, all in one row */
   .qn-tile { flex: 1 1 0; min-width: 0; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font: 600 .72rem/1.25 var(--body); color: var(--ink); }
-  .qn-tile span { width: 52px; height: 52px; max-width: 100%; border-radius: 50%; background: var(--butter-l); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .dogs .qn-tile span { background: #E7CA9A; }
-  .cats .qn-tile span { background: #C6E4DC; }
+  .qn-tile span { width: 52px; height: 52px; max-width: 100%; border-radius: 50%; background: #D8ECE8; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .qn-tile img { width: 100%; height: 100%; object-fit: contain; padding: 9px; mix-blend-mode: multiply; }
   /* Cut-out photos: only the product shows, with no background */
   .qn-tile.qn-cut img { padding: 7px; mix-blend-mode: normal; }
@@ -1526,7 +1522,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1715) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-1735) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1624,16 +1620,6 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
   .short-top .shop-head { margin-block: 16px -4px; padding: 6px 0; }
 }
 @media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.22rem; line-height: 1.05; } }
-/* Dogs brown, cats green in the menus too */
-.has-sub[data-pet="dogs"] { --pl: var(--dog-l); --pt: var(--dog-t); }
-.has-sub[data-pet="cats"] { --pl: var(--cat-l); --pt: var(--cat-t); }
-.has-sub[data-pet] > .pill:is(:hover, [aria-current="page"]) { color: var(--pt); }
-.has-sub[data-pet] .sub > a:hover, .has-sub[data-pet] .sub-care:hover > a { background: var(--pl); color: var(--pt); }
-.qn-item[data-qn="dogs"]:is(.is-here, [aria-expanded="true"]) { color: var(--dog-t); }
-.qn-item[data-qn="cats"]:is(.is-here, [aria-expanded="true"]) { color: var(--cat-t); }
-.qn-panel.dogs .qn-tile[aria-expanded="true"] { color: var(--dog-t); }
-.qn-panel.dogs .qn-tile[aria-expanded="true"] span { box-shadow: 0 0 0 2.5px var(--dog-t); }
-
 /* While the scripts finish the page (js/theme.js): nothing half-made is shown */
 html.wait body { visibility: hidden; }
 /* Phones: the filter button melts into the title band: a faint see-through circle, no box inside the box; a small dot when a filter is on */
