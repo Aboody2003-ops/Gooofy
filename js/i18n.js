@@ -403,11 +403,118 @@
     return nav.indexOf("ar") === 0 ? "ar" : "en";
   }
 
-  var lang = pick();
-  var isAr = lang === "ar";
-  var root = document.documentElement;
-  root.lang = lang;
-  root.dir = isAr ? "rtl" : "ltr";
+  var lang, isAr, root = document.documentElement;
+  function use(l) {
+    lang = l;
+    isAr = l === "ar";
+    root.lang = l;
+    root.dir = isAr ? "rtl" : "ltr";
+    if (window.I18N) { I18N.lang = l; I18N.isAr = isAr; }
+  }
+  use(pick());
+
+  /* Changing the language without opening the page again. Everything that fills a page is written as I18N.part(function () { ... }).
+     A part runs when the page opens, and once more when the language changes: the page goes back to how it was written in the
+     .html file, and the same parts fill it again in the other language. Nothing is asked from the server.
+     Listeners on window, document and screen sizes, and timers that repeat, are taken off before the parts run again. */
+  var parts = [], plain = null, bodyClass = "", undo = [], late = null, busy = false;
+  var work = 0; // how long this phone needs to fill the page, in milliseconds
+  var state = {}; // what a page wants to remember over the change, for example the quantity on a product page
+  function tracked(fn) {
+    var proto = EventTarget.prototype, listen = proto.addEventListener, every = window.setInterval;
+    proto.addEventListener = function (type, f, o) {
+      var on = this || window;
+      if (on instanceof Node && on !== document) return listen.call(on, type, f, o);
+      if (type === "DOMContentLoaded") {
+        if (late) { late.push(f); return; }
+        return listen.call(on, type, function () { tracked(f); }, o);
+      }
+      undo.push(function () { on.removeEventListener(type, f, o); });
+      return listen.call(on, type, f, o);
+    };
+    window.setInterval = function (f, ms) { var id = every.call(window, f, ms); undo.push(function () { clearInterval(id); }); return id; };
+    var start = performance.now();
+    try { fn(); } finally { proto.addEventListener = listen; window.setInterval = every; work += performance.now() - start; }
+  }
+  function part(fn) {
+    if (plain === null) {
+      bodyClass = document.body.className;
+      plain = Array.prototype.filter.call(document.body.children, function (el) { return el.tagName !== "SCRIPT"; }).map(function (el) { return el.outerHTML; }).join("\n");
+    }
+    parts.push(fn);
+    tracked(fn);
+  }
+
+  // What the visitor typed or ticked stays
+  function fields() { return Array.prototype.slice.call(document.querySelectorAll("#main input, #main textarea, #hq")); }
+  function place(el) { return el.id || el.name + fields().filter(function (x) { return x.name === el.name; }).indexOf(el); }
+  // The part of the page in front of the visitor stays in front, even when the words above it are longer or shorter
+  function blocks() { return document.querySelectorAll("#main section, #main .card, #main .cart-row, #main .brand-tile"); }
+
+  function rebuild(next) {
+    var typed = {}, y = window.scrollY, spot = -1, off = 0, focus = document.activeElement && document.activeElement.id === "lang-btn";
+    fields().forEach(function (el) { typed[place(el)] = /checkbox|radio/.test(el.type) ? el.checked : el.value; });
+    if (y > 0) Array.prototype.some.call(blocks(), function (b, i) {
+      var r = b.getBoundingClientRect();
+      if (r.height && r.bottom > 140) { spot = i; off = r.top; return true; }
+    });
+    undo.splice(0).forEach(function (f) { f(); });
+    use(next);
+    document.body.className = bodyClass;
+    document.body.innerHTML = plain;
+    late = [];
+    Object.defineProperty(document, "readyState", { value: "loading", configurable: true }); // the same order as when a page opens
+    try {
+      parts.forEach(tracked);
+      apply(true);
+      for (var i = 0; i < late.length; i++) tracked(late[i]);
+    } finally { delete document.readyState; late = null; }
+    fields().forEach(function (el) {
+      var v = typed[place(el)];
+      if (v === undefined) return;
+      if (typeof v === "boolean") el.checked = v; else el.value = v;
+    });
+    document.dispatchEvent(new CustomEvent("goofy:lang"));
+    var b = spot < 0 ? null : blocks()[spot];
+    window.scrollTo({ top: b ? window.scrollY + b.getBoundingClientRect().top - off : y, behavior: "instant" });
+    // Photos in view are already on the phone: draw them together with the words, so they do not blink
+    Array.prototype.forEach.call(document.images, function (img) {
+      var r = img.getBoundingClientRect();
+      if (r.width && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth) { img.decoding = "sync"; }
+    });
+    var btn = focus && document.getElementById("lang-btn");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  // The fonts of a language. Those of the other one are fetched quietly a little after the page opens, so the change has nothing to wait for.
+  function fonts(ar) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all((ar ? ["700 16px Alexandria", "400 16px Cairo"] : ["600 16px Fredoka", "400 16px Figtree"]).map(function (f) { return document.fonts.load(f, ar ? "a\u0623" : "a"); })).catch(function () {});
+  }
+  window.addEventListener("load", function () {
+    if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { fonts(!isAr); }, 1500);
+  });
+  function pause(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+  function change(next, wait) {
+    if (busy || next === lang) return;
+    busy = true;
+    // The page is filled while the flag is still sliding, so both end together (the browser moves the flag by itself meanwhile).
+    wait = Math.max(Math.min(wait, 70), wait - work);
+    // Fonts that are still on their way get a little more time, not more.
+    Promise.all([pause(wait), Promise.race([fonts(next === "ar"), pause(wait + 200)])]).then(function () {
+      busy = false;
+      var start = performance.now();
+      try { rebuild(next); work = performance.now() - start; } catch (e) { location.reload(); } // never leave a half-made page
+    });
+  }
+  // Back button: a page kept by the browser from before the language was changed
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (_) {}
+    if (saved === "ar" || saved === "en") change(saved, 0);
+  });
 
   // Ask for this language's two main fonts early, so the words do not change shape after the page shows.
   (isAr ? ["alexandria-arabic", "cairo-arabic"] : ["fredoka-latin", "figtree-latin"]).forEach(function (n) {
@@ -441,7 +548,7 @@
     return n <= 10 ? t("count.many", { n: n }) : t("count.big", { n: n });
   }
 
-  function setLang(next) {
+  function setLang(next, wait) { // wait: how long the button takes to slide, in milliseconds
     try { localStorage.setItem(KEY, next); } catch (e) {}
     try {
       var u = new URL(location.href);
@@ -450,10 +557,10 @@
         history.replaceState(null, "", u.pathname + u.search + u.hash);
       }
     } catch (e) {}
-    location.reload();
+    change(next, wait || 0);
   }
 
-  function apply() {
+  function apply(again) {
     var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
     if (!G.freeDeliveryOver) all("[data-free]", function (el) { el.remove(); });
     all("[data-i18n]", function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
@@ -471,14 +578,14 @@
       var m = document.querySelector('meta[name="description"]');
       if (m) m.setAttribute("content", t(dk));
     }
-    if (location.hash) {
+    if (location.hash && again !== true) {
       var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (target) target.scrollIntoView();
     }
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { apply(); });
   else apply();
 
-  window.I18N = { lang: lang, isAr: isAr, t: t, loc: loc, products: products, setLang: setLang, apply: apply };
+  window.I18N = { lang: lang, isAr: isAr, t: t, loc: loc, products: products, setLang: setLang, apply: apply, part: part, state: state };
 })();

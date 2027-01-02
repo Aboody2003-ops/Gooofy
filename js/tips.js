@@ -1,6 +1,6 @@
 /* Sales tips: free delivery bar, buy more pay less, promises, suggestions, sliding cart.
    Every one is switched on or off in js/config.js (tips). Loaded on every page that shows products. */
-(function () {
+I18N.part(function () {
   var G = window.GOOFY, S = window.Store, T = window.I18N.t, e = S.esc, tips = G.tips || {};
 
   function svg(path, size) {
@@ -185,4 +185,4 @@
     }
   }
   window.Tips = Tips;
-})();
+});
