@@ -218,7 +218,7 @@
     var h = document.getElementById("site-header");
     var f = document.getElementById("site-footer");
     if (h) h.innerHTML = header();
-    if (h && G.isNewYear) h.insertAdjacentHTML("afterend", '<div class="ny-lights" aria-hidden="true"></div>');
+    if (h && G.isNewYear && page === "home") h.insertAdjacentHTML("afterend", '<div class="ny-lights" aria-hidden="true"></div>');
     if (f) f.innerHTML = footer();
     updateCount();
 
