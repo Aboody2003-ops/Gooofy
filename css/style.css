@@ -1616,14 +1616,13 @@ html[dir="rtl"] .sub-care > a .arrow { transform: rotate(90deg); }
 /* Title band of the shop's category pages: a light colour per pet behind the title row */
 #main { --hb: var(--cat-l); --ht: var(--ink); }
 #main[data-band="dogs"] { --hb: var(--dog-l); }
-.short-top .shop-head { margin-top: 18px; padding: 4px 16px 4px 10px; border-radius: 18px; background: var(--hb); }
-html[dir="rtl"] .short-top .shop-head { padding: 4px 10px 4px 16px; }
+/* the colour runs across the whole page, from the header down (behind the New Year lights): a wide shadow cut to the row's height */
+.short-top .shop-head { margin-top: 20px; padding: 2px 0 6px; background: var(--hb); box-shadow: 0 0 0 100vmax var(--hb); clip-path: inset(-50px -100vmax 0); }
 .short-top #title { color: var(--ht); }
 .short-top .shop-pet-photo { box-shadow: none; }
 @media (max-width: 760px) {
-  .short-top .shop-head, html[dir="rtl"] .short-top .shop-head { margin-top: 5px; padding: 3px 6px; border-radius: 15px; }
+  .short-top .shop-head { margin-top: 5px; padding: 2px 0 5px; }
 }
-.short-top #title:not(:has(.shop-pet-photo)) { padding-inline-start: 8px; }
 @media (max-width: 380px) { body[data-page="shop"] .short-top #title { font-size: 1.22rem; line-height: 1.05; } }
 /* Dogs brown, cats green in the menus too */
 .has-sub[data-pet="dogs"] { --pl: var(--dog-l); --pt: var(--dog-t); }
