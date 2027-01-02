@@ -1151,6 +1151,13 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .buy-price.ask { font-size: .95rem; }
   .buy-price small { font: 600 .75rem var(--body); color: var(--ink-2); }
   body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
+  /* iPhone: Safari leaves its own space under the bar, so the bar is 10px lower and sits close to the address bar */
+  @supports (-webkit-touch-callout: none) {
+    .bb-item { min-height: 50px; justify-content: flex-end; padding-bottom: 1px; }
+    .bb-item .count { top: 0; }
+    body { padding-bottom: calc(51px + env(safe-area-inset-bottom)); }
+    body:has(.buy-bar) { padding-bottom: calc(71px + env(safe-area-inset-bottom)); }
+  }
   body:has(.buy-bar) { padding-bottom: calc(71px + env(safe-area-inset-bottom)); }
   .toast { bottom: calc(84px + env(safe-area-inset-bottom)); width: max-content; max-width: 88vw; }
   /* Shop: products show on the first screen */
