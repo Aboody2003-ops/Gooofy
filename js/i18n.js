@@ -252,8 +252,8 @@
     /* ---- shop page ---- */
     "shop.title": ["Shop", "المتجر"],
     "shop.h.both": ["{pet}: {cat}", "{pet}: {cat}"],
-    "shop.h.all.dogs": ["Everything for dogs", "كل شيء للكلاب"],
-    "shop.h.all.cats": ["Everything for cats", "كل شيء للقطط"],
+    "shop.h.all.dogs": ["All products for dogs", "جميع منتجات الكلاب"],
+    "shop.h.all.cats": ["All products for cats", "جميع منتجات القطط"],
     "shop.h.q": ["Results for \"{q}\"", "نتائج البحث عن \"{q}\""],
     "shop.t.dogs": ["Shop for dogs | Goofy Pet Shop", "تسوق للكلاب | Goofy Pet Shop"],
     "shop.t.cats": ["Shop for cats | Goofy Pet Shop", "تسوق للقطط | Goofy Pet Shop"],
