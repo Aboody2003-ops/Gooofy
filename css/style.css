@@ -1125,7 +1125,6 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .shop-head { flex-wrap: nowrap; gap: 10px; padding-top: 14px; }
   body[data-page="shop"] #title { font-size: 1.35rem; gap: 10px; }
   body[data-page="shop"] .shop-pet-photo { width: 42px; height: 42px; }
-  .title-pet { display: none; }
   .brand-shop-logo { max-height: 48px; max-width: 46vw; }
   .tabs { flex: none; }
   .tabs:not(.tabs-brand) { display: none; }
@@ -1478,7 +1477,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0300) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0310) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }

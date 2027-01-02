@@ -6,10 +6,10 @@
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
 <meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270102-0300">
-<script src="js/config.js?v=20270102-0300"></script>
-<script src="js/i18n.js?v=20270102-0300"></script>
-<script src="js/theme.js?v=20270102-0300"></script>
+<link rel="stylesheet" href="css/style.css?v=20270102-0310">
+<script src="js/config.js?v=20270102-0310"></script>
+<script src="js/i18n.js?v=20270102-0310"></script>
+<script src="js/theme.js?v=20270102-0310"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -49,10 +49,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270102-0300"></script>
-<script src="js/store.js?v=20270102-0300"></script>
-<script src="js/components.js?v=20270102-0300"></script>
-<script src="js/tips.js?v=20270102-0300"></script>
+<script src="js/products.js?v=20270102-0310"></script>
+<script src="js/store.js?v=20270102-0310"></script>
+<script src="js/components.js?v=20270102-0310"></script>
+<script src="js/tips.js?v=20270102-0310"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -96,7 +96,7 @@
   if (brandLogo) {
     titleEl.innerHTML = '<img class="brand-shop-logo" src="' + S.esc(brandLogo) + '" alt="' + S.esc(brand) + '">';
   } else {
-    titleEl.innerHTML = catLabel ? '<span class="title-pet">' + S.esc(petLabel) + ': </span>' + S.esc(catLabel) : S.esc(heading);
+    titleEl.innerHTML = S.esc(catLabel || heading); // the photo and the Dogs / Cats switch show the pet
     // Small round pet photo next to the Dogs / Cats title (same photos as the home page)
     if (pet) titleEl.insertAdjacentHTML("afterbegin", '<img class="shop-pet-photo" src="assets/pets/' + (pet === "dogs" ? "dog-corgi.webp" : "cat-orange.webp") + '" alt="" width="72" height="72">');
   }
