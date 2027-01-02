@@ -115,22 +115,32 @@
   // Dogs / Cats tabs (step 1). On phones they show only on a brand's page: everywhere else
   // the row at the top of the site already has Dogs and Cats.
   document.getElementById("tabs").classList.toggle("tabs-brand", !!brand && !pet);
-  // A switch with the pet's photo: the coloured part slides to the chosen side, then the page opens
+  // One switch with the pet's photo: a tap slides the white circle, then the other pet's page opens.
+  // Pages for both pets (a brand, a collection) show two buttons instead.
   var tabsEl = document.getElementById("tabs");
-  tabsEl.dataset.pet = pet;
-  tabsEl.innerHTML = '<span class="ps-thumb"></span>' + ["dogs", "cats"].map(function (p) {
-    // Stay in the same category when the other pet has it too
-    var same = cat && C[p].some(function (c) { return c.slug === cat; }) ? cat : "";
-    return '<a class="tab" data-pet="' + p + '" href="' + url({ pet: p, cat: same, brand: brand }) + '"' + (pet === p ? ' aria-current="true"' : "") + '><img src="assets/pets/switch-' + (p === "dogs" ? "dog" : "cat") + '.webp" alt="" height="50"><span>' + S.petName(p) + '</span></a>';
-  }).join("");
-  tabsEl.addEventListener("click", function (e) {
-    var a = e.target.closest("a");
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.dataset.pet === tabsEl.dataset.pet || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    e.preventDefault();
-    tabsEl.dataset.pet = a.dataset.pet;
-    setTimeout(function () { location.href = a.href; }, pet ? 300 : 0);
-  });
-  window.addEventListener("pageshow", function () { tabsEl.dataset.pet = pet; }); // back button
+  function petUrl(p) { // stay in the same category when the other pet has it too
+    return url({ pet: p, cat: cat && C[p].some(function (c) { return c.slug === cat; }) ? cat : "", brand: brand });
+  }
+  function petFace(p) { return '<img src="assets/pets/switch-' + (p === "dogs" ? "dog" : "cat") + '.webp?v=2" alt="" width="100" height="64">'; }
+  if (pet) {
+    var other = pet === "dogs" ? "cats" : "dogs";
+    tabsEl.innerHTML = '<a class="pet-switch" data-pet="' + pet + '" href="' + petUrl(other) + '" aria-label="' + S.esc(S.petName(pet) + " / " + S.petName(other)) + '" title="' + S.esc(S.petName(other)) + '">' +
+      ["dogs", "cats"].map(function (p) { return '<span class="ps-side" data-side="' + p + '">' + petFace(p) + '<b>' + S.esc(S.petName(p)) + '</b></span>'; }).join("") +
+      '<span class="ps-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="5" cy="11" rx="2.1" ry="2.8"/><ellipse cx="9.3" cy="6.3" rx="2.2" ry="3"/><ellipse cx="14.7" cy="6.3" rx="2.2" ry="3"/><ellipse cx="19" cy="11" rx="2.1" ry="2.8"/><path d="M12 11.5c-3.2 0-6 3.4-6 6 0 1.7 1.2 2.7 2.7 2.7 1.3 0 2.1-.6 3.300-.6s2 .6 3.300.6c1.5 0 2.7-1 2.7-2.7 0-2.600-2.800-6-6-6z"/></svg></span></a>';
+    var sw = tabsEl.firstChild;
+    sw.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      e.preventDefault();
+      if (sw.dataset.pet === other) return;
+      sw.dataset.pet = other;
+      setTimeout(function () { location.href = sw.href; }, 380);
+    });
+    window.addEventListener("pageshow", function () { sw.dataset.pet = pet; }); // back button
+  } else {
+    tabsEl.innerHTML = ["dogs", "cats"].map(function (p) {
+      return '<a class="tab" data-pet="' + p + '" href="' + petUrl(p) + '">' + petFace(p) + '<b>' + S.esc(S.petName(p)) + '</b></a>';
+    }).join("");
+  }
 
   // Computers: a short top on the pages of a pet, so the products show without scrolling (css: .short-top)
   document.getElementById("main").classList.toggle("short-top", !!(pet || set) && !q);
