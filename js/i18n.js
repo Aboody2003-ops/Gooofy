@@ -21,7 +21,7 @@
     "news.2s@ny": ["New Year offer: 25% off a home visit (first 10)", "عرض السنة الجديدة: خصم 25% على الزيارة (لأول 10)"],
     "ny.sticker": ["New Year\nOffer", "عرض\nالسنة\nالجديدة"],
     "hc.visit.p@ny": ["25% off first 10 visits", "خصم 25% لأول 10 زيارات"],
-    "offer.visit.h@ny": ["New Year offer: home vet visits", "عرض السنة الجديدة: زيارات منزلية"],
+    "offer.visit.h@ny": ["New Year offer", "عرض السنة الجديدة"],
 
     /* ---- shared: header, footer, buttons ---- */
     "top.open": ["Open every day", "نعمل كل يوم"],
