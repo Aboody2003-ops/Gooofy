@@ -1529,7 +1529,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-2130) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-2215) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }
@@ -1752,7 +1752,8 @@ html[dir="rtl"] .has-peek .band-card { padding: 10px 18px 10px 14px; }
   html[lang="ar"] .has-peek .band-card b { font-size: min(.95rem, 3.55vw); }
 }
 @media (max-width: 359px) { .has-peek .band-card img { width: 36px; height: 36px; } }
-/* New Year: the title of the 25% card is short, so it can be big, on one line */
-html.ny #offer-visit h3 { font-size: min(2.05rem, 8.8vw); line-height: 1.2; white-space: nowrap; }
-html.ny[lang="ar"] #offer-visit h3 { font-size: min(1.72rem, 6.25vw); line-height: 1.35; }
-@media (min-width: 761px) { html.ny #offer-visit h3 { font-size: 2rem; } html.ny[lang="ar"] #offer-visit h3 { font-size: 1.68rem; } }
+/* Offers: big card titles, on one line when they are short (New Year offer, Free delivery) */
+.offers-row .offer-text h3 { font-size: min(2.05rem, 8.8vw); line-height: 1.2; }
+html[lang="ar"] .offers-row .offer-text h3 { font-size: min(1.72rem, 6.25vw); line-height: 1.35; }
+:is(html.ny #offer-visit, .offer-free) h3 { white-space: nowrap; }
+@media (min-width: 761px) { .offers-row .offer-text h3 { font-size: 2rem; } html[lang="ar"] .offers-row .offer-text h3 { font-size: 1.68rem; } }
