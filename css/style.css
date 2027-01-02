@@ -1163,8 +1163,8 @@ html[dir="rtl"] .news-item.is-out { transform: translateX(100%); }
   .tabs:not(.tabs-brand) { display: none; }
   .tabs { gap: 6px; }
   .tab { min-width: 104px; height: 40px; font-size: .9rem; clip-path: inset(-12px 0 0 0 round 0 0 20px 20px); }
-  .tab img { inset-inline-start: -14px; width: 78px; height: 50px; }
-  .tab b { inset-inline-end: 12px; }
+  .tab img { inset-inline-start: -17px; width: 78px; height: 50px; }
+  .tab b { inset-inline-end: 9px; }
   html[lang="ar"] .tab b { font-size: .84rem; }
   .toolbar { padding-top: 0; flex-wrap: nowrap; }
   .toolbar h2 { font-size: 1rem; }
@@ -1514,7 +1514,7 @@ html[lang="ar"] .ht b { font-size: 1.25rem; }
 
 /* New Year look (newYear in js/config.js). Everything here works only while <html> has the class "ny". */
 /* A still picture on purpose: blinking lights flickered on phones */
-.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0340) repeat-x center top; }
+.ny-lights { position: relative; z-index: 1; height: 50px; margin-bottom: -22px; pointer-events: none; background: url(../assets/season/lights.svg?v=20270102-0415) repeat-x center top; }
 .ny-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .band .peek .art { overflow: visible; }
 @media (min-width: 1200px) { .ny-tall { display: none; } .ny-hero { inset-inline: 0 auto; width: calc(100% + 48px); } }

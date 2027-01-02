@@ -6,10 +6,10 @@
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
 <meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" type="image/png" href="assets/favicon-96.png">
-<link rel="stylesheet" href="css/style.css?v=20270102-0340">
-<script src="js/config.js?v=20270102-0340"></script>
-<script src="js/i18n.js?v=20270102-0340"></script>
-<script src="js/theme.js?v=20270102-0340"></script>
+<link rel="stylesheet" href="css/style.css?v=20270102-0415">
+<script src="js/config.js?v=20270102-0415"></script>
+<script src="js/i18n.js?v=20270102-0415"></script>
+<script src="js/theme.js?v=20270102-0415"></script>
 </head>
 <body data-page="shop" data-desc="d.shop">
 <div id="site-header"></div>
@@ -51,10 +51,10 @@
 
 <div id="site-footer"></div>
 
-<script src="js/products.js?v=20270102-0340"></script>
-<script src="js/store.js?v=20270102-0340"></script>
-<script src="js/components.js?v=20270102-0340"></script>
-<script src="js/tips.js?v=20270102-0340"></script>
+<script src="js/products.js?v=20270102-0415"></script>
+<script src="js/store.js?v=20270102-0415"></script>
+<script src="js/components.js?v=20270102-0415"></script>
+<script src="js/tips.js?v=20270102-0415"></script>
 <script>
 (function () {
   var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
@@ -121,7 +121,7 @@
   function petUrl(p) { // stay in the same category when the other pet has it too
     return url({ pet: p, cat: cat && C[p].some(function (c) { return c.slug === cat; }) ? cat : "", brand: brand });
   }
-  function petFace(p) { return '<img src="assets/pets/switch-' + (p === "dogs" ? "dog" : "cat") + '.webp?v=2" alt="" width="100" height="64">'; }
+  function petFace(p) { return '<img src="assets/pets/switch-' + (p === "dogs" ? "dog" : "cat") + '.webp?v=3" alt="" width="100" height="64">'; }
   if (pet) {
     var other = pet === "dogs" ? "cats" : "dogs";
     tabsEl.innerHTML = '<a class="pet-switch" data-pet="' + pet + '" href="' + petUrl(other) + '" aria-label="' + S.esc(S.petName(pet) + " / " + S.petName(other)) + '" title="' + S.esc(S.petName(other)) + '">' +
